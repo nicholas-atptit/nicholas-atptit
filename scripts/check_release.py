@@ -34,6 +34,8 @@ def main():
             match = PROVENANCE.search(text)
             if match:
                 errors.append(f'{p.relative_to(ROOT)}: provenance phrase {match.group(0)}')
+            if any(marker in text for marker in ('\u00c2\u00b7', '\u00e2\u20ac\u201d', '\u00e2\u2020\u2019', '\u00ce\u00b5')):
+                errors.append(f'{p.relative_to(ROOT)}: UTF-8 text corruption')
         if p in built_paths and PRIVATE_PATH.search(p.relative_to(ROOT / 'dist').as_posix()):
             errors.append(f'{p.relative_to(ROOT)}: private output path')
     # Verify deterministic generation using actual final output bytes.

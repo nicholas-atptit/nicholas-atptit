@@ -89,10 +89,10 @@ def render_assets(root: Path, data: dict):
                 z = math.sin(x * .9) * math.cos(y * .7)
                 points.append(f'{925 + (x-y)*25:.1f},{177 + (x+y)*10-z*34:.1f}')
             mesh.append(f'<polyline points="{" ".join(points)}" fill="none" stroke="{PALETTE["blue"]}" stroke-width="1" opacity=".45"/>')
-    hero = label("Nicholas / Luong Minh Quan") + text(38, 109, "Turning data", 58, weight=400, family="serif") + text(38, 174, "into evidence.", 58, "blue", 400, "serif") + text(40, 220, p["nativeName"] + " Â· Hanoi, Vietnam", 19, "muted") + text(40, 272, "DATA ENGINEERING / TRUSTWORTHY ML / FINANCIAL DATA SCIENCE", 12, "muted", family="mono", letter_spacing="1")
+    hero = label("Nicholas / Luong Minh Quan") + text(38, 109, "Turning data", 58, weight=400, family="serif") + text(38, 174, "into evidence.", 58, "blue", 400, "serif") + text(40, 220, p["nativeName"] + " · Hanoi, Vietnam", 19, "muted") + text(40, 272, "DATA ENGINEERING / TRUSTWORTHY ML / FINANCIAL DATA SCIENCE", 12, "muted", family="mono", letter_spacing="1")
     hero += "".join(mesh) + '<circle class="breath" cx="925" cy="177" r="8" fill="#087f76"/>' + text(925, 291, "ABSTRACT RESEARCH LANDSCAPE", 11, "muted", family="mono", text_anchor="middle")
     for dark in (False, True):
-        assets[f'hero-{"dark" if dark else "light"}.svg'] = canvas(p["name"] + " â€” Turning data into evidence", "Original abstract computational surface. No empirical results are depicted.", hero, 332, dark)
+        assets[f'hero-{"dark" if dark else "light"}.svg'] = canvas(p["name"] + " — Turning data into evidence", "Original abstract computational surface. No empirical results are depicted.", hero, 332, dark)
     ident = label("Research identity") + lines(38, 91, identity["title"], 56, 37, 46, weight=400, family="serif") + lines(38, 199, identity["subtitle"], 95, 19, color="muted")
     stages = ["Temporal integrity", "Statistical learning", "Forecast evaluation", "Transferability"]
     for i, stage in enumerate(stages):
@@ -118,7 +118,7 @@ def render_assets(root: Path, data: dict):
         body += text(38, y, track["id"], 32, "blue", 600) + text(94, y-3, track["title"], 23, weight=600)
         body += lines(94, y+28, track["positioning"], 105, 15, 22, "muted")
         body += f'<path d="M38 {y+62}H1162" stroke="{PALETTE["line"]}"/>'
-    assets["research-tracks.svg"] = canvas("Four research tracks", "Current development priority D, A, B, C is separate from demonstrated expertise.", body + text(38, 511, "DEVELOPMENT PRIORITY  D â†’ A â†’ B â†’ C  /  QUALITATIVE, NOT A COMPETENCY SCORE", 12, "muted", family="mono"), 548)
+    assets["research-tracks.svg"] = canvas("Four research tracks", "Current development priority D, A, B, C is separate from demonstrated expertise.", body + text(38, 511, "DEVELOPMENT PRIORITY  D → A → B → C  /  QUALITATIVE, NOT A COMPETENCY SCORE", 12, "muted", family="mono"), 548)
 
     body = label("Research alignment / Qualitative relationships")
     for i, pillar in enumerate(data["research_pillars"]):
@@ -139,23 +139,23 @@ def render_assets(root: Path, data: dict):
         body += f'<circle cx="58" cy="{y-8}" r="18" fill="{PALETTE["surface"]}" stroke="{PALETTE["blue"]}"/>' + text(58, y-3, f"{i+1:02}", 12, "blue", 600, "mono", text_anchor="middle")
         if i < 4:
             body += f'<path class="flow" d="M58 {y+12}V{y+58}" stroke="{PALETTE["blue"]}"/>'
-        body += text(98, y, stage["title"], 23, weight=600) + text(98, y+29, " Â· ".join(stage["themes"]), 15, "muted")
+        body += text(98, y, stage["title"], 23, weight=600) + text(98, y+29, " · ".join(stage["themes"]), 15, "muted")
     assets["research-progression.svg"] = canvas("Research progression", "Research roadmap rather than claims of completed stages or dated achievements.", body, 498)
-    assets["publications-header.svg"] = header("Publications & research records", "ACCEPTANCE â‰  PROCEEDINGS PUBLICATION")
+    assets["publications-header.svg"] = header("Publications & research records", "ACCEPTANCE ≠ PROCEEDINGS PUBLICATION")
     for i, pub in enumerate((p for p in data["publications"] if p["publicVisibility"]), 1):
         title_lines = wrap(pub["title"], 78)
         title_bottom = 99 + (len(title_lines)-1)*32
         height = title_bottom+143
         body = label(f'{pub["year"]} / {pub["venueShort"]} / {pub["contributionRole"]}')
         body += lines(38, 99, pub["title"], 78, 26, 32, weight=600)
-        body += text(38, title_bottom+43, pub.get("acceptanceDescription", "Accepted").upper() + (" Â· PRESENTED" if pub["presentationStatus"] == "presented" else ""), 13, "teal", 600, "mono")
-        body += text(38, title_bottom+75, " / ".join(pub["pillars"]) + "  Â·  Tracks " + ", ".join(pub["tracks"]), 14, "muted", family="mono")
+        body += text(38, title_bottom+43, pub.get("acceptanceDescription", "Accepted").upper() + (" · PRESENTED" if pub["presentationStatus"] == "presented" else ""), 13, "teal", 600, "mono")
+        body += text(38, title_bottom+75, " / ".join(pub["pillars"]) + "  ·  Tracks " + ", ".join(pub["tracks"]), 14, "muted", family="mono")
         assets[f"publication-{i:02}.svg"] = canvas(pub["title"], f'{pub["contributionRole"]}; {pub.get("acceptanceDescription", "Accepted")}.', body, height)
     body = label("Technical stack / Demonstrated toolkit")
     y = 89
     for skill in data["skills"]:
         body += text(38, y, skill["category"], 21, weight=600)
-        entries = wrap(" Â· ".join(skill["items"]), 110)
+        entries = wrap(" · ".join(skill["items"]), 110)
         for j, entry in enumerate(entries):
             body += text(38, y+31+j*26, entry, 16, "muted")
         y += 81+(len(entries)-1)*26
@@ -191,39 +191,39 @@ def render_readme(root: Path, data: dict):
     pubs = [x for x in data["publications"] if x["publicVisibility"]]
     accepted = sum(x["acceptanceStatus"] == "accepted" for x in pubs)
     first = sum(x["acceptanceStatus"] == "accepted" and x["ownerAuthorPosition"] == 1 for x in pubs)
-    md = ["<!-- Generated by scripts/generate_profile.py. Edit data/*.json, then rebuild. -->", "", '<picture><source media="(prefers-color-scheme: dark)" srcset="assets/github/hero-dark.svg"><img src="assets/github/hero-light.svg" alt="Luong Minh Quan â€” Turning data into evidence. An abstract computational landscape." width="1200"></picture>', "", f'# {p["name"]} â€” {p["nativeName"]}', "", f'**{p["professionalIdentity"]}**', "", f'[Academic website]({site}) Â· [Academic CV]({site}cv/) Â· [Research statement]({site}research/statement/) Â· [LinkedIn](https://linkedin.com/in/minhquanluong) Â· [Email](mailto:{p["email"]})', "", "## About me", "", p["introduction"], "", p["summary"], "", f'Based in {p["location"]}. Preferred name: **{p["preferredName"]}**.', "", "## Research identity", "", "![Research identity and conceptual flow from temporal integrity to transferability](assets/github/research-identity.svg)", "", f'**{ri["title"]}**', "", ri["subtitle"], "", "### Central research question", "", "> " + ri["question"], "", "My work investigates the conditions under which financial machine learning evidence can be considered temporally valid, reproducible, statistically reliable, and transferable.", "", "| Complementary discipline | Contribution to the research program |", "|---|---|"]
+    md = ["<!-- Generated by scripts/generate_profile.py. Edit data/*.json, then rebuild. -->", "", '<picture><source media="(prefers-color-scheme: dark)" srcset="assets/github/hero-dark.svg"><img src="assets/github/hero-light.svg" alt="Luong Minh Quan — Turning data into evidence. An abstract computational landscape." width="1200"></picture>', "", f'# {p["name"]} — {p["nativeName"]}', "", f'**{p["professionalIdentity"]}**', "", f'[Academic website]({site}) · [Academic CV]({site}cv/) · [Research statement]({site}research/statement/) · [LinkedIn](https://linkedin.com/in/minhquanluong) · [Email](mailto:{p["email"]})', "", "## About me", "", p["introduction"], "", p["summary"], "", f'Based in {p["location"]}. Preferred name: **{p["preferredName"]}**.', "", "## Research identity", "", "![Research identity and conceptual flow from temporal integrity to transferability](assets/github/research-identity.svg)", "", f'**{ri["title"]}**', "", ri["subtitle"], "", "### Central research question", "", "> " + ri["question"], "", "My work investigates the conditions under which financial machine learning evidence can be considered temporally valid, reproducible, statistically reliable, and transferable.", "", "| Complementary discipline | Contribution to the research program |", "|---|---|"]
     for d in ri["disciplines"]:
         md.append(f'| {d["name"]} | {d["contribution"]} |')
     md += ["", "## Research pillars", "", "![Three research pillars: temporal data integrity, forecast reliability, cross-market generalization](assets/github/research-pillars.svg)", ""]
     for pillar in data["research_pillars"]:
-        md += [f'### {pillar["id"]} â€” {pillar["title"]}', "", pillar["question"], "", " Â· ".join(pillar["themes"]), ""]
-    md += ["## Research tracks", "", "![Four methodological research tracks with evidence-aware positioning](assets/github/research-tracks.svg)", "", "Research development priority: **D â†’ A â†’ B â†’ C**. This is a development agenda, not a ranking of demonstrated expertise.", ""]
+        md += [f'### {pillar["id"]} — {pillar["title"]}', "", pillar["question"], "", " · ".join(pillar["themes"]), ""]
+    md += ["## Research tracks", "", "![Four methodological research tracks with evidence-aware positioning](assets/github/research-tracks.svg)", "", "Research development priority: **D → A → B → C**. This is a development agenda, not a ranking of demonstrated expertise.", ""]
     for track in data["research_tracks"]:
-        md += [f'### Track {track["id"]} â€” {track["title"]}', "", f'**{track["positioning"]}**', "", track["status"], "", track["question"], "", " Â· ".join(track["themes"]), "", f'Representative direction: {track["direction"]}', "", "Literature anchors: " + "; ".join(track["anchors"]) + ". These are intellectual references, not collaborators, supervisors, or affiliations.", ""]
+        md += [f'### Track {track["id"]} — {track["title"]}', "", f'**{track["positioning"]}**', "", track["status"], "", track["question"], "", " · ".join(track["themes"]), "", f'Representative direction: {track["direction"]}', "", "Literature anchors: " + "; ".join(track["anchors"]) + ". These are intellectual references, not collaborators, supervisors, or affiliations.", ""]
     md += ["## Research alignment", "", "![Qualitative research alignment matrix](assets/github/research-alignment.svg)", "", "| Research track | P1: Temporal integrity | P2: Forecast reliability | P3: Cross-market generalization |", "|---|---|---|---|"]
     for row in data["research_alignment"]:
         track = next(t for t in data["research_tracks"] if t["id"] == row["track"])
-        md.append(f'| {row["track"]} â€” {track["shortTitle"]} | {row["P1"]} | {row["P2"]} | {row["P3"]} |')
+        md.append(f'| {row["track"]} — {track["shortTitle"]} | {row["P1"]} | {row["P2"]} | {row["P3"]} |')
     md += ["", "Primary, Secondary and Supporting are qualitative research-design categories.", "", "## Selected research projects", ""]
     for project in data["projects"]:
         if not project["publicVisibility"]:
             continue
-        md += [f'### [{project["title"]}]({site}projects/{project["slug"]}/)', "", f'**{project["status"]}** Â· {project["category"]}', "", project["summary"], ""]
+        md += [f'### [{project["title"]}]({site}projects/{project["slug"]}/)', "", f'**{project["status"]}** · {project["category"]}', "", project["summary"], ""]
         if project["scope"]:
             md += ["Scope: " + "; ".join(project["scope"]) + ".", ""]
         md += ["Limitations: " + " ".join(project["limitations"]), "", "Availability: " + project["availability"], ""]
     md += ["## Publications and working papers", "", "![Publication records, with acceptance distinguished from proceedings publication](assets/github/publications-header.svg)", "", f'**{accepted} accepted conference research records in 2026; {first} first-author accepted records.**', "", "Accepted conference research and presentation status.", ""]
     for i, pub in enumerate(pubs, 1):
         authors = "; ".join(pub["authors"]) if pub["authors"] else ""
-        md += [f'<a href="{site}publications/#{pub["id"]}"><img src="assets/github/publication-{i:02}.svg" alt="{ESC(pub["title"])} â€” accepted research record" width="1200"></a>', "", f'### {pub["title"]}', "", authors, "", f'**{pub["contributionRole"]}** Â· {pub["venue"]} Â· {pub["year"]}', "", pub.get("acceptanceDescription", "Accepted") + (". Presented." if pub["presentationStatus"] == "presented" else "."), ""]
+        md += [f'<a href="{site}publications/#{pub["id"]}"><img src="assets/github/publication-{i:02}.svg" alt="{ESC(pub["title"])} — accepted research record" width="1200"></a>', "", f'### {pub["title"]}', "", authors, "", f'**{pub["contributionRole"]}** · {pub["venue"]} · {pub["year"]}', "", pub.get("acceptanceDescription", "Accepted") + (". Presented." if pub["presentationStatus"] == "presented" else "."), ""]
         if pub.get("presentationStatus") == "scheduled":
             from datetime import date
             scheduled = date.fromisoformat(pub["presentationDate"]).strftime("%B %d, %Y").replace(" 0", " ") if pub.get("presentationDate") else pub.get("presentationSchedule", "")
             md += ["Presentation scheduled" + (": " + scheduled if scheduled else "") + ".", ""]
         if pub.get("summary"):
             md += [pub["summary"], ""]
-        md += [f'Research alignment: {", ".join(pub["pillars"])} Â· Tracks {", ".join(pub["tracks"])}.', ""]
-    md += [f'[Search and filter the publication library]({site}publications/).', "", "## Research software and data infrastructure", "", "![Conceptual research infrastructure architecture](assets/github/research-infrastructure.svg)", "", "Data sources â†’ Ingestion â†’ Temporal contracts â†’ Quality gates â†’ Canonical records â†’ Information-set validation â†’ ML benchmark â†’ Reproducible evidence.", "", "This is a technical architecture, not an empirical performance visualization.", "", "## Research agenda and progression", "", "![Undated intellectual progression from empirical financial ML to trustworthy financial learning systems](assets/github/research-progression.svg)", "", "This progression is an intellectual roadmap. Prospective stages are not dated accomplishments.", "", "| Research direction | Current status |", "|---|---|"]
+        md += [f'Research alignment: {", ".join(pub["pillars"])} · Tracks {", ".join(pub["tracks"])}.', ""]
+    md += [f'[Search and filter the publication library]({site}publications/).', "", "## Research software and data infrastructure", "", "![Conceptual research infrastructure architecture](assets/github/research-infrastructure.svg)", "", "Data sources → Ingestion → Temporal contracts → Quality gates → Canonical records → Information-set validation → ML benchmark → Reproducible evidence.", "", "This is a technical architecture, not an empirical performance visualization.", "", "## Research agenda and progression", "", "![Undated intellectual progression from empirical financial ML to trustworthy financial learning systems](assets/github/research-progression.svg)", "", "This progression is an intellectual roadmap. Prospective stages are not dated accomplishments.", "", "| Research direction | Current status |", "|---|---|"]
     for agenda in data["research_agenda"]:
         md += [f'| {agenda["title"]} | {agenda["status"]} |']
     md += ["", "Research candidates are proposed investigations, not completed contributions or verified novelty claims. Closed and deferred directions remain visible to avoid selective reporting.", "", "## Technical stack", "", "![Technical research toolkit](assets/github/tech-stack.svg)", ""]
@@ -231,7 +231,7 @@ def render_readme(root: Path, data: dict):
         md += [f'**{skill["category"]}:** ' + ", ".join(skill["items"]), ""]
     md += ["## Academic background", "", "![Both undergraduate degrees: PTIT and NEU](assets/github/academic-background.svg)", ""]
     for degree in data["education"]:
-        md += [f'### {degree["institution"]} â€” {degree["abbreviation"]}', "", degree["degree"], ""]
+        md += [f'### {degree["institution"]} — {degree["abbreviation"]}', "", degree["degree"], ""]
         if degree.get("specialization"):
             md += [degree["specialization"], ""]
         md += ["Expected graduation: " + friendly_graduation(degree["expectedGraduation"]), ""]
@@ -239,14 +239,14 @@ def render_readme(root: Path, data: dict):
             md += ["Relevant coursework: " + ", ".join(degree["coursework"]) + ".", ""]
     md += ["## Professional experience, research and leadership", ""]
     for exp in data["experience"]:
-        md += [f'### {exp["title"]}', "", f'{exp["organization"]} Â· {exp["period"]}', ""]
+        md += [f'### {exp["title"]}', "", f'{exp["organization"]} · {exp["period"]}', ""]
         md += ["- " + r for r in exp["responsibilities"]]
         md += [""]
         if exp.get("statusNote"):
             md += [exp["statusNote"], ""]
     md += ["### Research affiliations", ""]
     for aff in data["affiliations"]:
-        md += [f'**{aff["title"]} â€” {aff["organization"]}** Â· {aff["period"]}', "", aff["description"], ""]
+        md += [f'**{aff["title"]} — {aff["organization"]}** · {aff["period"]}', "", aff["description"], ""]
     md += ["### Languages and qualifications", ""]
     for language in ("Vietnamese", "English", "French"):
         items = [c["qualification"] + (f' ({c["year"]})' if c.get("year") else "") for c in data["certifications"] if c["language"] == language]
