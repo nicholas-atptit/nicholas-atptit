@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { pillars } from '../../lib/content';
+---
+
+<Layout title="Research projects & infrastructure">
+  <div class="page-intro">
+    <p class="eyebrow">PROJECTS / RESEARCH IN PRACTICE</p>
+    <h1>
+      The systems behind
+      <br />
+      <span>reliable conclusions.</span>
+    </h1>
+    <p class="page-deck">Data infrastructure, temporal benchmarks, and evaluation workflows.</p>
+    <p>
+      Case studies connect financial data engineering with time-aware evaluation and research methodology.
+    </p>
+  </div>
+  <div class="project-filter" role="group" aria-label="Filter projects by pillar">
+    <button data-project-filter="" aria-pressed="true">
+      All projects
+    </button>
+    {pillars.map((p) => (
+      <button data-project-filter={p.id} aria-pressed="false">
+        {p.id} · {p.shortTitle}
+      </button>
+    ))}
+  </div>
+  <ProjectList />
+  <aside class="source-note">
+    <h2>Research infrastructure in development</h2>
+    <p>
+      Dataset release drift and versioning is a prospective research-infrastructure direction.
+    </p>
+  </aside>
+</Layout>

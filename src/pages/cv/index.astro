@@ -1,0 +1,275 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  profile,
+  identity,
+  education,
+  experience,
+  affiliations,
+  publications,
+  projects,
+  tracks,
+  pillars,
+  alignment,
+  progression,
+  agenda,
+  principles,
+  presentationLabel,
+  skills,
+  certifications,
+  links,
+  metrics,
+  monthYear,
+  url,
+} from '../../lib/content';
+---
+
+<Layout title="Academic CV">
+  <div class="cv-toolbar">
+    <p class="eyebrow">ACADEMIC CV / PUBLIC EDITION</p>
+    <div>
+      <a class="button primary" href={url('cv/Luong-Minh-Quan-Academic-CV.pdf')} download>
+        Download PDF ↓
+      </a>
+      <button class="button secondary" data-print>
+        Print CV ↗
+      </button>
+    </div>
+  </div>
+  <article class="cv-document">
+    <header class="cv-header">
+      <p class="eyebrow">CURRICULUM VITAE / DECEMBER 2026</p>
+      <h1>{profile.name}</h1>
+      <p class="cv-native">{profile.nativeName} · Nicholas</p>
+      <p>
+        {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+      <p>
+        {links
+          .filter((l) => l.url.startsWith('https:'))
+          .map((l) => (
+            <a href={l.url}>{l.label} ↗ </a>
+          ))}
+      </p>
+      <h2>{identity.title}</h2>
+      <p>{identity.subtitle}</p>
+      <p>{profile.professionalIdentity}</p>
+    </header>
+    <section>
+      <h2>Research summary</h2>
+      <p>{profile.introduction}</p>
+      <p>{profile.summary}</p>
+      <p>{profile.cvProfile}</p>
+      <p>
+        {`${metrics.accepted} accepted conference records in 2026, including ${metrics.firstAuthor} first-authored records.`}
+      </p>
+    </section>
+    <section>
+      <h2>Education</h2>
+      {education.map((e) => (
+        <div class="cv-entry">
+          <h3>
+            {e.institution} ({e.abbreviation})
+          </h3>
+          <p>
+            <strong>{e.degree}</strong> · Expected {monthYear(e.expectedGraduation)}
+          </p>
+          {e.specialization && <p>{e.specialization}</p>}
+          {e.coursework.length > 0 && <p>Relevant coursework: {e.coursework.join('; ')}.</p>}
+        </div>
+      ))}
+    </section>
+    {['professional', 'research'].map((cat) => (
+      <section>
+        <h2>{cat === 'professional' ? 'Professional experience' : 'Research experience'}</h2>
+        {experience
+          .filter((e) => e.category === cat)
+          .map((e) => (
+            <div class="cv-entry">
+              <h3>{e.title}</h3>
+              <p>
+                <strong>{e.organization}</strong> · {e.period}
+              </p>
+              {e.statusNote && <p class="small">{e.statusNote}</p>}
+              <ul>
+                {e.responsibilities.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+      </section>
+    ))}
+    <section>
+      <h2>Research affiliations</h2>
+      {affiliations.map((a) => (
+        <div class="cv-entry">
+          <h3>
+            {a.title} — {a.organization}
+          </h3>
+          <p>
+            {a.period} · {a.status}
+          </p>
+          <p>{a.description}</p>
+        </div>
+      ))}
+    </section>
+    <section>
+      <h2>Publications & accepted conference records</h2>
+
+      {publications
+        .filter((p) => p.publicVisibility)
+        .map((p, i) => (
+          <div class="cv-entry cv-publication">
+            <h3>
+              {i + 1}. {p.title}
+            </h3>
+            <p>
+              <strong>{p.venue}</strong> · {p.year} · {p.contributionRole}
+            </p>
+            <p>
+              {p.authors?.join('; ')}
+            </p>
+            <p>
+              {p.acceptanceDescription || 'Accepted'}. {presentationLabel(p)}
+            </p>
+            <p>{p.summary}</p>
+          </div>
+        ))}
+    </section>
+    <section>
+      <h2>Selected research projects</h2>
+      {projects
+        .filter((p) => p.publicVisibility)
+        .map((p) => (
+          <div class="cv-entry">
+            <h3>{p.title}</h3>
+            <p>{p.summary}</p>
+            <ul>
+              {p.scope.map((x) => (
+                <li>{x}</li>
+              ))}
+              {p.methodology.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+            <p class="small">
+              {p.status}. {p.limitations[0]}
+            </p>
+          </div>
+        ))}
+    </section>
+    <section>
+      <h2>Research mentoring</h2>
+      {experience
+        .filter((e) => e.category === 'mentoring')
+        .map((e) => (
+          <div class="cv-entry">
+            <h3>{e.title}</h3>
+            <p>
+              {e.organization} · {e.period}
+            </p>
+            {e.statusNote && <p>{e.statusNote}</p>}
+            <ul>
+              {e.responsibilities.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+    </section>
+    <section>
+      <h2>Research software & infrastructure</h2>
+      <p>
+        Point-in-time benchmarks, repeatable data-quality checks, reproducible evaluation workflows,
+        and fail-closed event-registry construction form the research infrastructure
+        portfolio. Dataset release drift and versioning is a research-infrastructure direction.
+      </p>
+    </section>
+    <section>
+      <h2>Four research tracks</h2>
+      <p>{identity.question}</p>
+      {tracks.map((t) => (
+        <div class="cv-entry">
+          <h3>{t.title}</h3>
+          <p>
+            {t.positioning}. {t.status}
+          </p>
+          <p>{t.themes.join('; ')}.</p>
+        </div>
+      ))}
+    </section>
+    <section>
+      <h2>Three research pillars</h2>
+      {pillars.map((p) => <div class="cv-entry"><h3>{p.id} · {p.title}</h3><p>{p.question}</p></div>)}
+    </section>
+    <section>
+      <h2>Research alignment matrix</h2>
+      <p>Qualitative relationships between the four research tracks and three pillars.</p>
+      {alignment.map((row) => <p><strong>Track {row.track}:</strong> P1 — {row.P1}; P2 — {row.P2}; P3 — {row.P3}.</p>)}
+    </section>
+    <section>
+      <h2>Research progression</h2>
+      <p>{progression.map((p) => p.title).join(' → ')}.</p>
+      <p>This is an intellectual roadmap; prospective stages are research directions.</p>
+    </section>
+    <section>
+      <h2>Research agenda</h2>
+      {agenda.map((a) => <p><strong>{a.title}.</strong> {a.status}. {a.description}</p>)}
+    </section>
+    <section>
+      <h2>Research principles</h2>
+      <ol>{principles.map((p) => <li>{p}</li>)}</ol>
+    </section>
+    <section>
+      <h2>Technical skills</h2>
+      {skills.map((s) => (
+        <p>
+          <strong>{s.category}:</strong> {s.items.join('; ')}.
+        </p>
+      ))}
+    </section>
+    <section>
+      <h2>Leadership & activities</h2>
+      {experience
+        .filter((e) => e.category === 'leadership')
+        .map((e) => (
+          <div class="cv-entry">
+            <h3>
+              {e.title} — {e.organization}
+            </h3>
+            <p>{e.period}</p>
+            <ul>
+              {e.responsibilities.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+    </section>
+    <section>
+      <h2>Languages &amp; qualifications</h2>
+      <ul>
+        {['Vietnamese', 'English', 'French'].map((language) => {
+          const items = certifications.filter((c) => c.language === language);
+          if (!items.length) return null;
+          return (
+            <li>
+              <strong>{language}:</strong>{' '}
+              {items
+                .map((c) => `${c.qualification}${c.year ? ` (${c.year})` : ''}`)
+                .join('; ')}.
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+    <section>
+      <h2>Academic direction</h2>
+      <p>{profile.academicDirection}</p>
+    </section>
+    <footer class="cv-end small">
+      {profile.name} · {profile.location} · {profile.email}
+    </footer>
+  </article>
+</Layout>

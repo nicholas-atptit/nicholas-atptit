@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.cache
+playwright-report
+test-results
+evidence
+screenshots
+assets
+public
+README.md

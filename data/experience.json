@@ -1,0 +1,53 @@
+[
+  {
+    "id": "viettel-global",
+    "category": "professional",
+    "title": "Fresher Data Scientist & Financial Engineer",
+    "organization": "Big Data Research, Development and Application Center | Viettel Global",
+    "period": "Present",
+    "responsibilities": [
+      "Support applied data-science work through Python and SQL data preparation, exploratory data analysis, and reproducible model experiments.",
+      "Perform data validation and document analytical assumptions, evaluation criteria, and experiment outputs for technical review."
+    ],
+    "statusNote": null
+  },
+  {
+    "id": "independent-research",
+    "category": "research",
+    "title": "Independent Researcher — Financial Data Science and Machine Learning",
+    "organization": "Independent research",
+    "period": "2026–Present",
+    "responsibilities": [
+      "Build and audit financial datasets across five ASEAN equity markets, checking price adjustments, corporate actions, ticker mapping, missing data, and exchange calendars.",
+      "Design walk-forward evaluations with consistent baselines, time-aware splits, paired statistical tests, and transparent reporting to assess predictive reliability and model-selection risk.",
+      "Develop reproducible empirical research workflows.",
+      "Lead or co-author accepted research on ASEAN equity ranking, point-in-time benchmarking, and VN30 forecasting reliability."
+    ],
+    "statusNote": null
+  },
+  {
+    "id": "research-mentoring",
+    "category": "mentoring",
+    "title": "Research Mentor — Data Science and Economics",
+    "organization": "Undergraduate research mentoring",
+    "period": "Ongoing",
+    "responsibilities": [
+      "Mentor first- and second-year undergraduate students conducting interdisciplinary research in Data Science, Applied Economics, Quantitative Research, Financial Machine Learning, and Research Methodology.",
+      "Support research-question formulation, literature review, dataset preparation, methodology selection, and empirical analysis.",
+      "Guide interpretation of findings, research reproducibility, and academic writing."
+    ],
+    "statusNote": null
+  },
+  {
+    "id": "faculty-youth-union",
+    "category": "leadership",
+    "title": "Communications & Events Committee",
+    "organization": "Faculty Youth Union, PTIT",
+    "period": "October 2024 – Present",
+    "responsibilities": [
+      "Produce faculty-event photography and communication materials.",
+      "Assist with event planning, venue logistics, participant coordination, and on-site operations."
+    ],
+    "statusNote": null
+  }
+]

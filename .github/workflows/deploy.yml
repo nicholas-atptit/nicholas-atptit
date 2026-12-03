@@ -1,0 +1,67 @@
+name: Publish approved academic portfolio
+
+# Public deployment is deliberately manual. Validation never deploys.
+on:
+  workflow_dispatch:
+    inputs:
+      approve_public_content:
+        description: 'I reviewed this exact revision, public CV and website, and approve public deployment.'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ inputs.approve_public_content == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify generated profile
+        run: git diff --exit-code -- README.md assets/github
+      - run: npm run cv
+      - run: npm run links
+      - run: npm run test:release
+      - run: npm test
+      - run: npm run test:consistency
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: ${{ inputs.approve_public_content == true }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v5
+        id: deployment

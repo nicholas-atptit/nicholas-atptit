@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/content';
+---
+
+<Layout title="Page not found">
+  <div class="page-intro">
+    <p class="eyebrow">404 / INFORMATION NOT FOUND</p>
+    <h1>
+      This path needs
+      <br />
+      <span>a new direction.</span>
+    </h1>
+    <p>The page may have moved. Explore the research program or return home.</p>
+    <a class="button primary" href={url()}>
+      Return home ↗
+    </a>
+  </div>
+</Layout>

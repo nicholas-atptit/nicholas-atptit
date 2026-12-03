@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { projects, publications, url } from '../../lib/content';
+export function getStaticPaths() {
+  return projects
+    .filter((p) => p.publicVisibility)
+    .map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+type Project = (typeof projects)[number];
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<Layout title={p.title} description={p.summary}>
+  <div class="page-intro project-intro">
+    <a class="eyebrow" href={url('projects/')}>
+      ← RESEARCH CASE STUDIES
+    </a>
+    <p class="eyebrow">{p.category}</p>
+    <h1>{p.title}</h1>
+    <p class="page-deck">{p.summary}</p>
+    <div class="tags">
+      <span>{p.status}</span>
+      {p.pillars.map((x) => (
+        <a href={url(`research/pillars/#${x}`)}>{x}</a>
+      ))}
+      {p.tracks.map((x) => (
+        <a href={url(`research/tracks/#${x}`)}>Track {x}</a>
+      ))}
+    </div>
+  </div>
+  <div class="case-layout">
+    <aside class="case-nav">
+      <p class="eyebrow">IN THIS CASE STUDY</p>
+      {[
+        'Research problem',
+        'Dataset and scope',
+        'Data architecture',
+        'Methodology',
+        'Evaluation framework',
+        'Findings and limitations',
+        'Reproducibility',
+      ].map((x, i) => (
+        <a href={`#section-${i + 1}`}>
+          {String(i + 1).padStart(2, '0')} / {x}
+        </a>
+      ))}
+    </aside>
+    <div class="case-content">
+      <section id="section-1">
+        <p class="eyebrow">01 / THE QUESTION</p>
+        <h2>Research problem</h2>
+        <p>{p.problem}</p>
+        <h3>Scientific motivation</h3>
+        <p>{p.motivation}</p>
+        <blockquote>{p.question}</blockquote>
+      </section>
+      <section id="section-2">
+        <p class="eyebrow">02 / INPUTS</p>
+        <h2>Dataset and scope</h2>
+        <ul>
+          {p.scope.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+
+      </section>
+      <section id="section-3">
+        <p class="eyebrow">03 / ARCHITECTURE</p>
+        <h2>From inputs to evidence</h2>
+        <figure class="architecture-diagram">
+          <ol>
+            {p.architecture.map((x, i) => (
+              <li>
+                <span class="mono">0{i + 1}</span>
+                {x}
+              </li>
+            ))}
+          </ol>
+          <figcaption>Technical architecture diagram based on the project description.</figcaption>
+        </figure>
+      </section>
+      <section id="section-4">
+        <p class="eyebrow">04 / METHODS</p>
+        <h2>Methodology</h2>
+        <ul>
+          {p.methodology.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </section>
+      <section id="section-5">
+        <p class="eyebrow">05 / VALIDATION</p>
+        <h2>Evaluation framework</h2>
+        <ul>
+          {p.evaluation.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </section>
+      <section id="section-6">
+        <p class="eyebrow">06 / EVIDENCE BOUNDARY</p>
+        <h2>Findings and limitations</h2>
+        {p.findings.length ? (
+          <ul>
+            {p.findings.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            The case study describes the research design and evaluation framework. Experimental scope
+            alone does not establish predictive performance, statistical significance or investment returns.
+          </p>
+        )}
+        <ul>
+          {p.limitations.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </section>
+      <section id="section-7">
+        <p class="eyebrow">07 / REPRODUCIBILITY</p>
+        <h2>Artifacts and availability</h2>
+        <p>{p.reproducibility}</p>
+        <p>{p.availability}</p>
+        <h3>Related conference records</h3>
+        {publications
+          .filter((x) => p.relatedPublications.includes(x.id))
+          .map((x) => (
+            <p>
+              <a href={url(`publications/#${x.id}`)}>{x.title} ↗</a>
+            </p>
+          ))}
+      </section>
+    </div>
+  </div>
+</Layout>

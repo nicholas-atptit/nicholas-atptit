@@ -1,0 +1,84 @@
+---
+import { alignment, tracks, pillars, publications, projects, url } from '../lib/content';
+---
+
+<div class="alignment-module" data-alignment>
+  <div class="alignment-controls">
+    <span class="mono">SELECT A RELATIONSHIP</span>
+    <button data-reset>Reset selection ↺</button>
+  </div>
+  <div class="table-scroll">
+    <table class="alignment-table">
+      <caption class="sr-only">
+        Qualitative research alignment. Select a track or pillar to highlight relationships and
+        related work.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Research track</th>
+          {pillars.map((p) => (
+            <th scope="col">
+              <button data-pillar={p.id} aria-pressed="false">
+                <span>{p.id}</span>
+                {p.shortTitle}
+              </button>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {alignment.map((row) => (
+          <tr data-track-row={row.track}>
+            <th scope="row">
+              <button data-track={row.track} aria-pressed="false">
+                <span class="track-letter">{row.track}</span>
+                {tracks.find((t) => t.id === row.track)?.shortTitle}
+              </button>
+            </th>
+            {pillars.map((p) => (
+              <td data-cell-pillar={p.id} data-cell-track={row.track}>
+                <span
+                  class:list={['alignment-level', row[p.id as 'P1' | 'P2' | 'P3'].toLowerCase()]}
+                >
+                  <i aria-hidden="true"></i>
+                  {row[p.id as 'P1' | 'P2' | 'P3']}
+                </span>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Qualitative research-design categories. Primary, secondary and supporting relationships describe
+    the research program.
+  </p>
+  <div class="relationship-results">
+    <p id="alignment-status" role="status">
+      Select a pillar or track to trace its research connections.
+    </p>
+    <div class="related-links">
+      {publications.map((p) => (
+        <a
+          data-related-pillars={p.pillars.join(' ')}
+          data-related-tracks={p.tracks.join(' ')}
+          href={url(`publications/#${p.id}`)}
+        >
+          {p.venueShort} · {p.title}
+        </a>
+      ))}
+      {projects
+        .filter((p) => p.publicVisibility)
+        .map((p) => (
+          <a
+            data-related-pillars={p.pillars.join(' ')}
+            data-related-tracks={p.tracks.join(' ')}
+            href={url(`projects/${p.slug}/`)}
+          >
+            {p.title}
+          </a>
+        ))}
+    </div>
+  </div>
+</div>

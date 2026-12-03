@@ -1,0 +1,52 @@
+[
+  {
+    "id": "stage-01",
+    "title": "Empirical Financial Machine Learning",
+    "themes": [
+      "Financial forecasting",
+      "Equity ranking",
+      "Asset-return predictability"
+    ],
+    "status": "Existing empirical portfolio"
+  },
+  {
+    "id": "stage-02",
+    "title": "Financial Data Engineering",
+    "themes": [
+      "Point-in-Time datasets",
+      "Temporal integrity",
+      "Data provenance"
+    ],
+    "status": "Existing engineering portfolio"
+  },
+  {
+    "id": "stage-03",
+    "title": "Trustworthy Model Evaluation",
+    "themes": [
+      "Validation design",
+      "Statistical reliability",
+      "Model risk"
+    ],
+    "status": "Existing portfolio and continuing development"
+  },
+  {
+    "id": "stage-04",
+    "title": "Statistical Methodology",
+    "themes": [
+      "Decision consistency",
+      "Robust inference",
+      "Missing-data diagnostics"
+    ],
+    "status": "Developing and prospective methodological research"
+  },
+  {
+    "id": "stage-05",
+    "title": "Trustworthy Financial Learning Systems",
+    "themes": [
+      "Integration of data integrity",
+      "Statistical validity",
+      "Cross-market generalization"
+    ],
+    "status": "Long-term integrative research direction"
+  }
+]

@@ -1,0 +1,39 @@
+---
+import { pillars, url } from '../lib/content';
+import Diagram from './PillarDiagram.astro';
+interface Props {
+  detailed?: boolean;
+}
+const { detailed = false } = Astro.props;
+---
+
+<div class="pillar-list">
+  {pillars.map((p, i) => (
+    <article id={p.id} class:list={['pillar-row', p.id.toLowerCase()]}>
+      <div class="pillar-index">
+        <span class="mono">P{String(i + 1).padStart(2, '0')}</span>
+        <div class="pillar-symbol" aria-hidden="true">
+          {['⌁', '∿', '⋈'][i]}
+        </div>
+      </div>
+      <div class="pillar-copy">
+        <h3>
+          <a href={url(`research/pillars/#${p.id}`)}>{p.title}</a>
+        </h3>
+        <p>{p.question}</p>
+        <div class="tags">
+          {p.themes.slice(0, detailed ? 99 : 3).map((t) => (
+            <span>{t}</span>
+          ))}
+        </div>
+        {detailed && (
+          <p class="mono">
+            <a href={url(`publications/?pillar=${p.id}`)}>Explore related publications ↗</a> ·{' '}
+            <a href={url(`projects/?pillar=${p.id}`)}>Projects ↗</a>
+          </p>
+        )}
+      </div>
+      <Diagram id={p.id} />
+    </article>
+  ))}
+</div>

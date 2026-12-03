@@ -1,0 +1,7 @@
+---
+import {publications, url, academicDate} from '../lib/content';
+const dates = publications.filter(p => p.publicVisibility && p.presentationDate && ['presented', 'scheduled'].includes(p.presentationStatus)).sort((a,b) => String(a.presentationDate).localeCompare(String(b.presentationDate)));
+---
+<div class="recorded-timeline">
+  {dates.map(p => <article class="agenda-item"><div><time class="mono" datetime={p.presentationDate!}>{academicDate(p.presentationDate!)}</time><p class="small muted">{p.venueShort}</p></div><div><h3><a href={url(`publications/#${p.id}`)}>{p.title}</a></h3><p class="agenda-status">{p.presentationStatus === 'presented' ? 'Presented' : 'Scheduled presentation'}</p></div></article>)}
+</div>

@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Progression from '../../components/Progression.astro';
+import { agenda, tracks, profile } from '../../lib/content';
+---
+
+<Layout title="Research agenda">
+  <div class="page-intro">
+    <p class="eyebrow">RESEARCH / AGENDA</p>
+    <h1>
+      The next questions.
+      <br />
+      <span>With the limits in view.</span>
+    </h1>
+    <p class="page-deck">
+      Existing work, developing methods, research infrastructure, and conditional future directions.
+    </p>
+    <p>{profile.academicDirection}</p>
+  </div>
+  <div class="agenda-list">
+    {agenda.map((a) => (
+      <article class="agenda-item">
+        <div>
+          <span class="status-label">{a.maturity}</span>
+          <p class="mono">
+            Track {a.tracks.join(' · ')} / {a.pillars.join(' · ')}
+          </p>
+        </div>
+        <div>
+          <h2>{a.title}</h2>
+          <p class="agenda-status">{a.status}</p>
+          <p>{a.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <section class="section">
+    <h2>Research progression</h2>
+    <Progression />
+  </section>
+  <section class="section">
+    <h2>Explore by methodological track</h2>
+    {tracks.map((t) => (
+      <div id={`track-${t.id}`} class="agenda-track">
+        <h3>{t.title}</h3>
+        {agenda
+          .filter((a) => a.tracks.includes(t.id))
+          .map((a) => (
+            <p>
+              <strong>{a.title}</strong> — {a.status}
+            </p>
+          ))}
+      </div>
+    ))}
+  </section>
+</Layout>

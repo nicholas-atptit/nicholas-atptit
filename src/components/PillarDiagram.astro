@@ -1,0 +1,101 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<figure class:list={['pillar-diagram', id.toLowerCase()]}>
+  {id === 'P1' ? (
+    <>
+      <div class="pipeline">
+        <span>
+          Observations<small>event time</small>
+        </span>
+        <i>→</i>
+        <span>
+          Availability<small>publication time</small>
+        </span>
+        <i>→</i>
+        <span>
+          PIT gate<small>decision time</small>
+        </span>
+        <i>→</i>
+        <span>
+          Model input<small>valid information</small>
+        </span>
+      </div>
+      <div class="time-axis">
+        <span>ingestion time recorded separately</span>
+        <span>t(available) ≤ t(decision)</span>
+      </div>
+    </>
+  ) : id === 'P2' ? (
+    <svg
+      viewBox="0 0 460 110"
+      role="img"
+      aria-label="Illustrative forecasts and uncertainty, not empirical results"
+    >
+      <path d="M15 90H450M15 10V90" stroke="currentColor" opacity=".2" fill="none" />
+      <path
+        d="M15 65L65 43L115 50L165 20L215 42L265 25L315 15L365 20L445 5V70L365 62L315 58L265 65L215 78L165 55L115 83L65 78L15 85Z"
+        fill="currentColor"
+        opacity=".1"
+      />
+      <path
+        class="draw-line"
+        d="M15 75L65 60L115 68L165 37L215 60L265 45L315 35L365 40L445 32"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+      <path
+        d="M15 78L65 57L115 75L165 35L215 69L265 40L315 50L365 32L445 46"
+        stroke="currentColor"
+        stroke-dasharray="3 6"
+        fill="none"
+      />
+    </svg>
+  ) : (
+    <svg
+      viewBox="0 0 460 110"
+      role="img"
+      aria-label="Conceptual network of Vietnam, Thailand, Indonesia, Malaysia and the Philippines; transferability is a research question"
+    >
+      <g stroke="currentColor" stroke-opacity=".25" fill="none">
+        <path
+          class="draw-line"
+          d="M60 65L150 25L240 70L330 30L405 75L150 25M60 65L330 30M240 70L405 75"
+        />
+      </g>
+      {[
+        [60, 65, 'VN'],
+        [150, 25, 'TH'],
+        [240, 70, 'ID'],
+        [330, 30, 'MY'],
+        [405, 75, 'PH'],
+      ].map(([x, y, t]) => (
+        <g>
+          <circle cx={x} cy={y} r="18" fill="var(--surface)" stroke="currentColor" />
+          <text
+            x={x}
+            y={Number(y) + 4}
+            fill="currentColor"
+            font-size="26"
+            text-anchor="middle"
+            font-family="monospace"
+          >
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )}
+  <figcaption>
+    {id === 'P1'
+      ? 'TECHNICAL ARCHITECTURE'
+      : id === 'P2'
+        ? 'ILLUSTRATIVE / SYNTHETIC FORECAST'
+        : 'CONCEPTUAL NETWORK / TRANSFER NOT ASSUMED'}
+  </figcaption>
+</figure>

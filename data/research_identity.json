@@ -1,0 +1,27 @@
+{
+  "title": "Trustworthy Data-Centric Machine Learning for Financial Markets",
+  "subtitle": "Point-in-Time Data Integrity, Forecast Reliability, and Cross-Market Generalization.",
+  "question": "How can financial machine learning systems produce temporally valid, reproducible, statistically reliable, and transferable empirical evidence when financial data, information sets, and market conditions evolve over time?",
+  "disciplines": [
+    {
+      "name": "Data Engineering",
+      "contribution": "Data infrastructure, provenance, temporal integrity, reproducibility"
+    },
+    {
+      "name": "Data Science",
+      "contribution": "Empirical analysis, data-driven methodology, model development"
+    },
+    {
+      "name": "Computer Science & Machine Learning",
+      "contribution": "Algorithms, learning systems, generalization"
+    },
+    {
+      "name": "Statistics & Econometrics",
+      "contribution": "Statistical inference, forecast evaluation, empirical validity"
+    },
+    {
+      "name": "Finance & Risk Management",
+      "contribution": "Financial applications, economic decisions, uncertainty and risk"
+    }
+  ]
+}

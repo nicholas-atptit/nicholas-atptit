@@ -1,0 +1,26 @@
+[
+  {
+    "track": "A",
+    "P1": "Supporting",
+    "P2": "Primary",
+    "P3": "Secondary"
+  },
+  {
+    "track": "B",
+    "P1": "Supporting",
+    "P2": "Primary",
+    "P3": "Primary"
+  },
+  {
+    "track": "C",
+    "P1": "Primary",
+    "P2": "Primary",
+    "P3": "Secondary"
+  },
+  {
+    "track": "D",
+    "P1": "Primary",
+    "P2": "Primary",
+    "P3": "Secondary"
+  }
+]

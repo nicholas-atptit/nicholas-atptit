@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ptit",
+    "institution": "Posts and Telecommunications Institute of Technology",
+    "abbreviation": "PTIT",
+    "degree": "Bachelor of Engineering in Data Engineering",
+    "specialization": null,
+    "expectedGraduation": "2029-06",
+    "coursework": []
+  },
+  {
+    "id": "neu",
+    "institution": "National Economics University",
+    "abbreviation": "NEU",
+    "degree": "Bachelor of Banking and Finance",
+    "specialization": "Financial Technology and Digital Banking",
+    "expectedGraduation": "2027-09",
+    "coursework": [
+      "Econometrics",
+      "Statistical Analysis",
+      "Database Systems",
+      "Data Structures and Algorithms",
+      "Macroeconomics"
+    ]
+  }
+]

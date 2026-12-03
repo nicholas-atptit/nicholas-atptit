@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /nicholas-atptit/
+Sitemap: https://nicholas-atptit.github.io/nicholas-atptit/sitemap.xml

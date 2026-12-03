@@ -1,0 +1,113 @@
+[
+  {
+    "id": "N01",
+    "title": "Decision-consistent ranking evaluation",
+    "status": "Methodological note drafted; literature audit pending",
+    "maturity": "developing methodology",
+    "description": "Investigate decision consistency, economic regret, and score dominance for return-ranking forecasts. The literature audit is incomplete; no completed novelty or peer-reviewed methodological claim is made.",
+    "pillars": [
+      "P2"
+    ],
+    "tracks": [
+      "A"
+    ]
+  },
+  {
+    "id": "N02",
+    "title": "Missingness diagnostics in latent factor models",
+    "status": "Long-term conditional research",
+    "maturity": "prospective",
+    "description": "A conditional direction on missingness diagnostics for financial factor models, dependent on further mathematical and statistical preparation.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "C"
+    ]
+  },
+  {
+    "id": "N03",
+    "title": "Robust inference under ε-contamination",
+    "status": "Advanced research candidate",
+    "maturity": "prospective",
+    "description": "Candidate investigation of robust inference with missing covariates under ε-contamination. Proposed work, not a completed contribution.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "C"
+    ]
+  },
+  {
+    "id": "D01",
+    "title": "Task-aware temporal data contracts",
+    "status": "Provisional research candidate",
+    "maturity": "prospective",
+    "description": "Explore how temporal data contracts can connect information availability, task-aware validation, and downstream financial machine-learning conclusions.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D"
+    ]
+  },
+  {
+    "id": "I13",
+    "title": "Dataset release drift and versioning",
+    "status": "Research infrastructure",
+    "maturity": "infrastructure",
+    "description": "Research infrastructure direction for tracing dataset releases, version changes, and downstream reproducibility. No public software release or completed empirical finding is asserted.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D"
+    ]
+  },
+  {
+    "id": "PIT",
+    "title": "Point-in-time financial benchmarks",
+    "status": "Existing research portfolio",
+    "maturity": "established portfolio",
+    "description": "Historical universe reconstruction, survivorship-bias evaluation, temporal data validity, and cross-market comparison, as recorded in the existing research portfolio.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D",
+      "B"
+    ]
+  },
+  {
+    "id": "I01",
+    "title": "Out-of-sample Sharpe decay and forecast breakdown",
+    "status": "Closed; negative findings preserved",
+    "maturity": "closed",
+    "description": "Closed research direction. Negative findings are retained in the research history; no numerical or causal conclusion is asserted here.",
+    "pillars": [
+      "P2"
+    ],
+    "tracks": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "id": "I10",
+    "title": "Cross-market heterogeneity extension",
+    "status": "Deferred",
+    "maturity": "deferred",
+    "description": "Deferred extension on market heterogeneity and cross-market transferability. This is not represented as completed research or successful transfer.",
+    "pillars": [
+      "P3"
+    ],
+    "tracks": [
+      "B"
+    ]
+  }
+]

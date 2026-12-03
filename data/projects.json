@@ -1,0 +1,222 @@
+[
+  {
+    "id": "asean-data-audit",
+    "slug": "asean-equity-data-audit",
+    "title": "ASEAN Equity Data Engineering & Quality Audit",
+    "category": "Research data engineering",
+    "status": "Research project",
+    "summary": "Repeatable quality checks and standardized OHLCV inputs across five ASEAN equity markets.",
+    "problem": "Cross-market financial experiments depend on data consistency, historical universe construction, and the validity of corporate-action and calendar treatment.",
+    "motivation": "Comparable evaluations require documented inputs and explicit data-quality checks before interpreting model differences.",
+    "question": "How can multi-market equity inputs be audited and standardized for comparable financial forecasting experiments?",
+    "scope": [
+      "2026",
+      "Five ASEAN equity markets: Vietnam, Thailand, Indonesia, Malaysia, and the Philippines",
+      "170 equity constituents",
+      "OHLCV observations",
+      "Data consistency and survivorship-bias risks"
+    ],
+    "architecture": [
+      "Market observations",
+      "Ticker and calendar checks",
+      "Price-adjustment and corporate-action validation",
+      "Missing-data diagnostics",
+      "Standardized experimental inputs"
+    ],
+    "methodology": [
+      "Prepare OHLCV inputs across the five markets.",
+      "Validate price adjustments, corporate actions, ticker mapping, missing data, and exchange calendars.",
+      "Assess data consistency and survivorship-bias risks.",
+      "Build repeatable quality checks and standardized experiment inputs."
+    ],
+    "evaluation": [
+      "Comparable cross-market model evaluation using standardized inputs.",
+      "Data integrity checks before model interpretation."
+    ],
+    "findings": [],
+    "limitations": [
+      "A 170-constituent scope does not by itself establish a survivorship-free historical universe.",
+      "Dataset coverage and adjustment assumptions constrain how far results generalize across markets."
+    ],
+    "reproducibility": "Repeatable quality checks and standardized experiment inputs support comparable cross-market evaluation.",
+    "availability": "Research artifacts are not publicly distributed.",
+    "pillars": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "tracks": [
+      "D",
+      "B"
+    ],
+    "relatedPublications": [
+      "paper-01",
+      "paper-02",
+      "paper-04"
+    ],
+    "publicVisibility": true,
+    "year": 2026
+  },
+  {
+    "id": "vn30-benchmark",
+    "slug": "vn30-daily-forecasting",
+    "title": "VN30 Daily Forecasting Benchmark",
+    "category": "Financial machine learning",
+    "status": "Research project",
+    "summary": "Walk-forward forecasting evaluation with consistent baselines and security-, horizon-, model-family-, and coverage-level diagnostics.",
+    "problem": "Forecasting conclusions can depend on horizon, model family, security, and prediction coverage, while market conditions evolve.",
+    "motivation": "A consistent benchmark provides a basis for evaluating predictive reliability and model-selection risk.",
+    "question": "How stable are forecasting comparisons across VN30 securities, horizons, model families, and market conditions?",
+    "scope": [
+      "2026",
+      "30 VN30 equities",
+      "Five forecast horizons",
+      "94 model configurations",
+      "Approximately 7.5 million out-of-sample predictions"
+    ],
+    "architecture": [
+      "Prepared VN30 inputs",
+      "Time-aware splits",
+      "Walk-forward model experiments",
+      "Predefined baselines",
+      "Security, horizon, model-family, and coverage diagnostics"
+    ],
+    "methodology": [
+      "Develop daily forecasting experiments with walk-forward evaluation.",
+      "Compare methods against predefined baselines.",
+      "Report prediction coverage and security-, horizon-, and model-family-level diagnostics.",
+      "Use time-aware validation and paired comparisons in the broader research workflow."
+    ],
+    "evaluation": [
+      "Walk-forward out-of-sample evaluation.",
+      "Predefined baseline comparisons.",
+      "Diagnostic reporting by security, forecast horizon, model family, and prediction coverage."
+    ],
+    "findings": [],
+    "limitations": [
+      "Scale figures describe experimental scope, not model performance.",
+      "No investment performance, statistical significance, or universally reliable model is claimed."
+    ],
+    "reproducibility": "A reproducible experimental workflow with predefined baselines, consistent splits and standardized scoring.",
+    "availability": "Research artifacts are not publicly distributed.",
+    "pillars": [
+      "P2",
+      "P3"
+    ],
+    "tracks": [
+      "B"
+    ],
+    "relatedPublications": [
+      "paper-03"
+    ],
+    "publicVisibility": true,
+    "year": 2026
+  },
+  {
+    "id": "pit-benchmark",
+    "slug": "point-in-time-financial-benchmark",
+    "title": "Point-in-Time Financial Benchmark",
+    "category": "Temporal data integrity",
+    "status": "Research project · accepted conference paper",
+    "summary": "Historical universe reconstruction and time-aware benchmarking across five ASEAN equity markets.",
+    "problem": "Evaluating historical equity forecasts using only current constituents can change the information set and introduce survivorship or selection bias.",
+    "motivation": "Point-in-time benchmarking makes historical universe assumptions explicit before comparing forecast performance.",
+    "question": "How does using current-constituent rather than point-in-time universes affect equity-forecasting evidence?",
+    "scope": [
+      "Five ASEAN equity markets",
+      "Historical universe reconstruction",
+      "Current-constituent versus point-in-time benchmark design"
+    ],
+    "architecture": [
+      "Historical constituent evidence",
+      "Availability and universe checks",
+      "Point-in-time information set",
+      "Consistent forecasting benchmarks",
+      "Dataset-construction sensitivity assessment"
+    ],
+    "methodology": [
+      "Contrast current-constituent universes with point-in-time benchmarks.",
+      "Assess survivorship and universe-selection bias.",
+      "Use time-aware validation and comparable cross-market experimental inputs."
+    ],
+    "evaluation": [
+      "Compare reported model evidence under different universe-construction assumptions.",
+      "Distinguish data validity from predictive performance."
+    ],
+    "findings": [],
+    "limitations": [
+      "The magnitude and direction of any benchmark difference is an empirical question addressed by the paper.",
+      "Historical universe reconstruction does not by itself resolve every source of information leakage."
+    ],
+    "reproducibility": "Reproducibility is a design objective: the benchmark is specified so that historical universes can be reconstructed consistently.",
+    "availability": "Research artifacts are not publicly distributed.",
+    "pillars": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "tracks": [
+      "D",
+      "B"
+    ],
+    "relatedPublications": [
+      "paper-02"
+    ],
+    "publicVisibility": true,
+    "year": 2026
+  },
+  {
+    "id": "event-registry",
+    "slug": "fail-closed-event-registry",
+    "title": "Fail-Closed Financial Event Registry",
+    "category": "Financial data integrity",
+    "status": "Research project · accepted conference paper (DEFI 2026)",
+    "summary": "Explicit disclosure evidence and missingness semantics for point-in-time financial event records.",
+    "problem": "An unavailable disclosure cannot safely be interpreted as a verified zero-event observation.",
+    "motivation": "Financial learning systems need explicit evidence requirements and temporal information semantics before an event record becomes a model input.",
+    "question": "How can an event registry distinguish unavailable disclosure evidence from verified financial events while respecting historical information availability?",
+    "scope": [
+      "Four ASEAN equity markets",
+      "Corporate-disclosure event records",
+      "Evidence requirements and missingness semantics"
+    ],
+    "architecture": [
+      "Disclosure sources",
+      "Ingestion evidence",
+      "Temporal information availability",
+      "Fail-closed quality controls",
+      "Canonical records",
+      "Valid information set",
+      "Reproducible evidence"
+    ],
+    "methodology": [
+      "Define evidence requirements for canonical records.",
+      "Represent missing or unavailable disclosures explicitly.",
+      "Validate information availability before admitting records into downstream analysis.",
+      "Apply fail-closed quality controls."
+    ],
+    "evaluation": [
+      "Registry validity and evidence completeness are distinct from downstream forecast accuracy.",
+      "No empirical registry coverage or performance figures are asserted."
+    ],
+    "findings": [],
+    "limitations": [
+      "Treatment of absent disclosures depends on assumptions about the disclosure process itself.",
+      "No causal findings or novelty claims are asserted on this page."
+    ],
+    "reproducibility": "The registry is designed to fail closed: a missing disclosure is represented as an explicit unknown state rather than imputed as a zero event.",
+    "availability": "Research artifacts are not publicly distributed.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D"
+    ],
+    "relatedPublications": [
+      "paper-05"
+    ],
+    "publicVisibility": true,
+    "year": 2026
+  }
+]

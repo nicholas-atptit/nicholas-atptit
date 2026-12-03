@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+import { profile, identity, links, url } from '../lib/content';
+interface Props {
+  title?: string;
+  description?: string;
+  wide?: boolean;
+}
+const {
+  title = 'Research & Academic Portfolio',
+  description = identity.subtitle,
+  wide = false,
+} = Astro.props;
+const nav = [
+  ['About', 'about/'],
+  ['Research', 'research/'],
+  ['Publications', 'publications/'],
+  ['Projects', 'projects/'],
+  ['Experience', 'experience/'],
+];
+const canonical = new URL(
+  Astro.url.pathname.endsWith('/404/') ? url('404.html') : Astro.url.pathname,
+  Astro.site,
+);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.nativeName,
+  url: new URL(url(), Astro.site).href,
+  sameAs: links.filter((l) => l.url.startsWith('https:')).map((l) => l.url),
+  description: profile.professionalIdentity,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — {profile.name}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F8FAFC" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${title} — ${profile.name}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(url('social-preview.png'), Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <noscript>
+      <style>
+        #navigation {
+          display: flex !important;
+          position: static !important;
+          flex-wrap: wrap;
+          flex-direction: row !important;
+          box-shadow: none !important;
+        }
+        .site-header {
+          height: auto;
+          flex-wrap: wrap;
+          padding-top: 15px;
+          padding-bottom: 15px;
+        }
+        .site-header nav {
+          order: 3;
+          width: 100%;
+          font-size: 11px;
+        }
+        .header-actions button {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <a class="brand" href={url()} aria-label={`${profile.preferredName} ${profile.name.toUpperCase()} home`}>
+        <span class="brand-mark" aria-hidden="true">
+          n<span>↗</span>
+        </span>
+        <span>
+          {profile.preferredName}<span class="brand-sub">{profile.name.toUpperCase()}</span>
+        </span>
+      </a>
+      <nav id="navigation" aria-label="Primary navigation">
+        {nav.map(([label, path]) => (
+          <a
+            href={url(path)}
+            aria-current={Astro.url.pathname.includes(`/${path}`) ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+        <a class="mobile-only" href={url('cv/')}>
+          Academic CV
+        </a>
+        <a class="mobile-only" href={url('contact/')}>
+          Contact
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="icon-button"
+          id="theme-toggle"
+          aria-label="Use dark theme"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">◐</span>
+        </button>
+        <a class="header-cv" href={url('cv/')}>
+          Academic CV <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          id="menu-toggle"
+          class="icon-button mobile-only"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Open navigation"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class:list={['main-shell', { wide: wide }]}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a href={url()} class="footer-name">
+          {profile.tagline.split(' ').slice(0, 2).join(' ')}
+          <br />
+          {profile.tagline.split(' ').slice(2).join(' ').replace(/\.$/, '')}<span>.</span>
+        </a>
+        <div>
+          <p class="eyebrow">LET’S ASK BETTER QUESTIONS</p>
+          <a class="footer-email" href={`mailto:${profile.email}`}>
+            {profile.email} ↗
+          </a>
+          <p class="muted">Research conversations, collaborations & opportunities.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>
+          {profile.name} · {profile.location}
+        </span>
+        <div>
+          {links.map((l) => (
+            <a href={l.url}>{l.label} ↗</a>
+          ))}
+          <a href={url('research/statement/')}>Research statement</a>
+        </div>
+        <span class="mono">DATA → EVIDENCE / 2026</span>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

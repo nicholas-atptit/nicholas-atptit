@@ -1,0 +1,34 @@
+---
+import { projects, url } from '../lib/content';
+---
+
+<div class="case-study-list">
+  {projects
+    .filter((p) => p.publicVisibility)
+    .map((p, i) => (
+      <article data-project data-pillars={p.pillars.join(' ')} class="case-study-row">
+        <span class="mono case-number">0{i + 1}</span>
+        <div>
+          <p class="eyebrow">{p.category}</p>
+          <h2>
+            <a href={url(`projects/${p.slug}/`)}>{p.title}</a>
+          </h2>
+          <p>{p.summary}</p>
+          <div class="tags">
+            {p.pillars.map((x) => (
+              <span>{x}</span>
+            ))}
+            {p.tracks.map((x) => (
+              <span>Track {x}</span>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p class="small muted">{p.status}</p>
+          <a class="text-link" href={url(`projects/${p.slug}/`)}>
+            Read case study ↗
+          </a>
+        </div>
+      </article>
+    ))}
+</div>

@@ -1,0 +1,112 @@
+---
+const rows = Array.from({ length: 23 }, (_, i) => {
+  const j = (i - 11) / 11;
+  const points = Array.from({ length: 65 }, (_, k) => {
+    const x = (k - 32) / 8;
+    const z = 55 * Math.sin(x * 0.8 + j) * Math.exp((-x * x) / 25) * (1 - j * j * 0.2);
+    return `${k ? 'L' : 'M'}${(290 + x * 45 + j * 75).toFixed(2)},${(240 + j * 55 + x * 8 - z).toFixed(2)}`;
+  });
+  return points.join(' ');
+});
+---
+
+<figure class="evidence-visual" data-pointer-visual>
+  <div class="visual-top">
+    <span class="mono">FIG. 01 / FROM DATA TO EVIDENCE</span>
+    <span class="live-dot" aria-hidden="true"></span>
+  </div>
+  <div class="visual-stage">
+    <svg
+      class="evidence-svg"
+      viewBox="0 0 600 420"
+      role="img"
+      aria-labelledby="evidence-title evidence-desc"
+    >
+      <title id="evidence-title">From Data to Evidence</title>
+      <desc id="evidence-desc">
+        Illustrative computational graph: temporal integrity connects data observations to
+        statistical learning, forecast evaluation, and cross-market transferability. The
+        mathematical surface is abstract branding, not an empirical result.
+      </desc>
+      <defs>
+        <linearGradient id="mesh" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#2563eb" />
+          <stop offset="1" stop-color="#0d9488" />
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop stop-color="#2563eb" stop-opacity=".12" />
+          <stop offset="1" stop-color="#2563eb" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="300" cy="228" rx="260" ry="150" fill="url(#glow)" />
+      <g class="mesh-surface" fill="none" stroke="url(#mesh)" stroke-width=".9" opacity=".68">
+        {rows.map((d) => (
+          <path d={d} />
+        ))}
+      </g>
+      <g class="flow-paths" fill="none" stroke="currentColor" stroke-opacity=".25">
+        <path d="M100 118L245 68L490 130L480 310L300 360L100 278Z" />
+        <path d="M100 118L300 360M245 68L480 310M490 130L100 278" stroke-dasharray="3 6" />
+      </g>
+      <g class="flow-particles" fill="#2563eb">
+        <circle r="3">
+          <animateMotion
+            dur="9s"
+            repeatCount="indefinite"
+            path="M100 118L245 68L490 130L480 310L300 360L100 278Z"
+          />
+        </circle>
+        <circle r="3" fill="#0d9488">
+          <animateMotion
+            dur="12s"
+            repeatCount="indefinite"
+            path="M490 130L100 278L100 118L300 360L480 310Z"
+          />
+        </circle>
+      </g>
+      {[
+        [100, 118, '01'],
+        [245, 68, '02'],
+        [490, 130, '03'],
+        [480, 310, '04'],
+      ].map(([x, y, n]) => (
+        <g>
+          <circle cx={x} cy={y} r="15" class="node-fill" />
+          <circle cx={x} cy={y} r="15" fill="none" stroke="#2563eb" stroke-opacity=".4" />
+          <text
+            x={x}
+            y={Number(y) + 4}
+            text-anchor="middle"
+            font-size="22"
+            font-family="monospace"
+            fill="currentColor"
+          >
+            {n}
+          </text>
+        </g>
+      ))}
+    </svg>
+    <div class="visual-label label-one">
+      <span>01</span> Temporal integrity
+    </div>
+    <div class="visual-label label-two">
+      <span>02</span> Statistical learning
+    </div>
+    <div class="visual-label label-three">
+      <span>03</span> Forecast evaluation
+    </div>
+    <div class="visual-label label-four">
+      <span>04</span> Transferability
+    </div>
+  </div>
+  <div class="visual-equations">
+    <span>t(event) ≤ t(available)</span><span>ℒ(ŷ, y) → evidence</span>
+    <span>Valid information set</span><span>P(source) ≠ P(target)</span>
+  </div>
+  <figcaption>
+    <span class="diagram-key">ABSTRACT SCIENTIFIC VISUALIZATION</span>
+    <span>
+      Interact to explore <span aria-hidden="true">↗</span>
+    </span>
+  </figcaption>
+</figure>

@@ -1,0 +1,64 @@
+[
+  {
+    "category": "Programming & Analytics",
+    "items": [
+      "Python",
+      "SQL",
+      "C++",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "Data Cleaning",
+      "Exploratory Data Analysis",
+      "Statistical Testing"
+    ]
+  },
+  {
+    "category": "Data Engineering",
+    "items": [
+      "PostgreSQL",
+      "FastAPI",
+      "Redis",
+      "Docker",
+      "Git",
+      "GitHub",
+      "API Ingestion",
+      "Data Validation",
+      "Reproducible Data Pipelines",
+      "Automated Testing"
+    ]
+  },
+  {
+    "category": "Machine Learning & Evaluation",
+    "items": [
+      "LightGBM",
+      "XGBoost",
+      "Classification",
+      "Regression",
+      "Ensembles",
+      "Walk-Forward Validation",
+      "Benchmark Design",
+      "Model Diagnostics"
+    ]
+  },
+  {
+    "category": "Statistics & Econometrics",
+    "items": [
+      "OLS",
+      "Fixed Effects",
+      "Difference-in-Differences",
+      "IV/2SLS",
+      "Empirical Research Design",
+      "Paired Comparisons",
+      "Statistical Inference",
+      "Reproducibility"
+    ]
+  },
+  {
+    "category": "Tools",
+    "items": [
+      "Jupyter Notebook",
+      "Visual Studio Code"
+    ]
+  }
+]

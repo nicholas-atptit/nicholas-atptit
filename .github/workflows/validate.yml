@@ -1,0 +1,56 @@
+name: Validate academic portfolio
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify committed generated profile matches the registry
+        run: git diff --exit-code -- README.md assets/github
+      - run: npm run cv
+      - run: npm run links
+      - run: npm run test:release
+      - run: npm test
+      - run: npm run test:consistency
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: academic-portfolio-verification
+          path: |
+            .cache/screenshots/
+            .cache/evidence/
+            playwright-report/
+            test-results/
+            public/cv/Luong-Minh-Quan-Academic-CV.pdf
+          retention-days: 14
+          if-no-files-found: warn

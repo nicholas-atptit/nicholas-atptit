@@ -1,0 +1,18 @@
+[
+  {
+    "id": "datcom",
+    "title": "Research Member",
+    "organization": "DATCOM Lab, National Economics University",
+    "period": "September 2025 – Present",
+    "description": "Contribute to research-oriented activities and technical discussions involving data analytics, quantitative methods, and interdisciplinary applications.",
+    "status": "current"
+  },
+  {
+    "id": "daisy",
+    "title": "Former Member",
+    "organization": "DAISY Lab, PTIT",
+    "period": "2025 – September 2026",
+    "description": "Participated in laboratory technical activities related to data, artificial intelligence, and applied computing.",
+    "status": "former"
+  }
+]

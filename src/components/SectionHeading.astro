@@ -1,0 +1,26 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  title: string;
+  description?: string;
+  href?: string;
+  linkText?: string;
+}
+const { number, label, title, description, href, linkText = 'Explore all' } = Astro.props;
+---
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">
+      <span>{number}</span> / {label}
+    </p>
+    <h2>{title}</h2>
+    {description && <p class="section-description">{description}</p>}
+  </div>
+  {href && (
+    <a class="text-link" href={href}>
+      {linkText} <span aria-hidden="true">↗</span>
+    </a>
+  )}
+</div>

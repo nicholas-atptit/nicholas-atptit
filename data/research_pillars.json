@@ -1,0 +1,90 @@
+[
+  {
+    "id": "P1",
+    "title": "Temporal Data Integrity & Information-Set Validity",
+    "shortTitle": "Temporal integrity",
+    "question": "How can financial datasets and information sets be constructed so that empirical evaluations respect the information actually available at each historical decision point?",
+    "themes": [
+      "Point-in-Time Data",
+      "Temporal Data Architecture",
+      "Data Provenance",
+      "Data Lineage",
+      "Look-Ahead Bias",
+      "Survivorship Bias",
+      "Missing Data",
+      "Information Availability",
+      "Temporal Data Contracts",
+      "Financial Data Quality",
+      "Reproducible Data Engineering"
+    ],
+    "color": "blue",
+    "relatedPublications": [
+      "paper-02",
+      "paper-05"
+    ],
+    "relatedProjects": [
+      "asean-data-audit",
+      "pit-benchmark",
+      "event-registry"
+    ]
+  },
+  {
+    "id": "P2",
+    "title": "Forecast Reliability & Model Robustness",
+    "shortTitle": "Forecast reliability",
+    "question": "Under which evaluation criteria, statistical assumptions, and market conditions can financial forecasts be considered reliable?",
+    "themes": [
+      "Forecast Evaluation",
+      "Model Risk",
+      "Statistical Inference",
+      "Decision Consistency",
+      "Uncertainty Quantification",
+      "Robustness",
+      "Model Selection",
+      "Consistent Scoring Functions",
+      "Predictive Reliability",
+      "Economic Regret"
+    ],
+    "color": "teal",
+    "relatedPublications": [
+      "paper-01",
+      "paper-02",
+      "paper-03",
+      "paper-04",
+      "paper-05"
+    ],
+    "relatedProjects": [
+      "asean-data-audit",
+      "vn30-benchmark",
+      "pit-benchmark",
+      "event-registry"
+    ]
+  },
+  {
+    "id": "P3",
+    "title": "Cross-Market Generalization & Heterogeneity",
+    "shortTitle": "Cross-market generalization",
+    "question": "To what extent can predictive relationships learned in one financial market or market condition transfer to another?",
+    "themes": [
+      "Distribution Shift",
+      "Market Heterogeneity",
+      "Domain Generalization",
+      "Transferability",
+      "Regime Dependence",
+      "Cross-Market Learning",
+      "Cross-Sectional Return Predictability",
+      "Heterogeneous Financial Panels"
+    ],
+    "color": "violet",
+    "relatedPublications": [
+      "paper-01",
+      "paper-03",
+      "paper-04"
+    ],
+    "relatedProjects": [
+      "asean-data-audit",
+      "vn30-benchmark",
+      "pit-benchmark"
+    ]
+  }
+]

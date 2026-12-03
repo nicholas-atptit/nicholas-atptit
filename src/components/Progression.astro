@@ -1,0 +1,18 @@
+---
+import { progression } from '../lib/content';
+---
+
+<ol class="progression">
+  {progression.map((s, i) => (
+    <li>
+      <span class="progress-number">{String(i + 1).padStart(2, '0')}</span>
+      <h3>{s.title}</h3>
+      <p>{s.themes.join(' · ')}</p>
+      <small>{s.status}</small>
+    </li>
+  ))}
+</ol>
+<p class="small muted">
+  An intellectual progression and research roadmap; later stages describe directions, not dated
+  achievements.
+</p>

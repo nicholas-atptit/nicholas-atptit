@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Pillars from '../../components/Pillars.astro';
+import Heading from '../../components/SectionHeading.astro';
+import Alignment from '../../components/Alignment.astro';
+import Progression from '../../components/Progression.astro';
+import ResearchTimeline from '../../components/ResearchTimeline.astro';
+import { identity, tracks, principles, url } from '../../lib/content';
+---
+
+<Layout title="Research architecture">
+  <div class="page-intro">
+    <p class="eyebrow">RESEARCH / THE SCIENTIFIC PROGRAM</p>
+    <h1>
+      Trust starts with
+      <br />
+      <span>the information set.</span>
+    </h1>
+    <p class="page-deck">{identity.title}</p>
+    <p>{identity.subtitle}</p>
+    <div class="subnav">
+      <a href={url('research/pillars/')}>Three pillars ↗</a>
+      <a href={url('research/tracks/')}>Four tracks ↗</a>
+      <a href={url('research/agenda/')}>Research agenda ↗</a>
+      <a href={url('research/statement/')}>Research statement ↗</a>
+    </div>
+  </div>
+  <section class="question-panel">
+    <p class="eyebrow">CENTRAL RESEARCH QUESTION</p>
+    <blockquote>{identity.question}</blockquote>
+  </section>
+  <section class="section">
+    <Heading number="01" label="SCIENTIFIC FOUNDATIONS" title="Three research pillars" />
+    <Pillars detailed />
+  </section>
+  <section class="section">
+    <Heading
+      number="02"
+      label="METHODOLOGICAL APPROACHES"
+      title="Four connected research tracks"
+      href={url('research/tracks/')}
+      linkText="Read all tracks"
+    />
+    <div class="track-overview">
+      {['D', 'A', 'B', 'C'].map((id) => {
+        const t = tracks.find((t) => t.id === id)!;
+        return (
+          <a href={url(`research/tracks/#${id}`)}>
+            <span class="track-letter">{id}</span>
+            <h3>{t.title}</h3>
+            <p>{t.positioning}</p>
+            <span aria-hidden="true">↗</span>
+          </a>
+        );
+      })}
+    </div>
+    <p class="small muted">
+      Development priority: D → A → B → C. Priority describes the agenda; current evidence and
+      prospective interests are labelled separately.
+    </p>
+  </section>
+  <section class="section">
+    <Heading number="03" label="RELATIONSHIP MAP" title="Research alignment" />
+    <Alignment />
+  </section>
+  <section class="section">
+    <Heading
+      number="04"
+      label="INTELLECTUAL PROGRESSION"
+      title="From prediction to reliable evidence"
+    />
+    <Progression />
+  </section>
+  <section class="section">
+    <Heading number="05" label="RESEARCH SCHEDULE & CURRENT WORK" title="Research, in time" />
+    <ResearchTimeline />
+  </section>
+  <section class="section">
+    <Heading number="06" label="RESEARCH PRINCIPLES" title="Rigor before claims" />
+    <ol class="principles">
+      {principles.map((p, i) => (
+        <li>
+          <span class="mono">0{i + 1}</span>
+          {p}
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>

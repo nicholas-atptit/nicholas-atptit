@@ -1,0 +1,116 @@
+[
+  {
+    "id": "A",
+    "title": "Statistical Decision Theory & Forecast Evaluation",
+    "shortTitle": "Decision theory",
+    "question": "What makes one forecasting method preferable to another, and are statistical evaluation criteria consistent with the underlying economic decision problem?",
+    "themes": [
+      "Statistical Decision Theory",
+      "Forecast Evaluation and Comparison",
+      "Consistent Scoring Functions",
+      "Elicitability",
+      "Ranking Metrics",
+      "Decision Consistency",
+      "Economic Regret",
+      "Score Dominance",
+      "Sequential Forecast Evaluation",
+      "Statistical Model Selection"
+    ],
+    "positioning": "Developing methodological research",
+    "status": "Methodological note drafted; literature audit remains incomplete.",
+    "direction": "Decision Consistency, Economic Regret and Score Dominance for Return-Ranking Forecasts",
+    "anchors": [
+      "Johanna Ziegel",
+      "Timo Dimitriadis",
+      "Tobias Fissler",
+      "Dick van Dijk",
+      "Yannick Hoga"
+    ]
+  },
+  {
+    "id": "B",
+    "title": "Financial Econometrics & Quantitative Risk",
+    "shortTitle": "Econometrics & risk",
+    "question": "How reliable are financial models when market conditions, return distributions, and risk structures evolve?",
+    "themes": [
+      "Financial Econometrics",
+      "Financial Risk Management",
+      "Empirical Asset Pricing",
+      "Cross-Sectional Return Forecasting",
+      "Financial Time-Series Analysis",
+      "Market Regime Dependence",
+      "Predictive Uncertainty",
+      "Model Risk",
+      "Forecast Breakdown",
+      "Cross-Market Predictive Ability"
+    ],
+    "positioning": "Existing empirical research evidence",
+    "status": "Existing portfolio in VN30 forecasting and ASEAN equity ranking.",
+    "direction": "Forecast reliability, market-condition dependence, and cross-market predictive ability",
+    "anchors": [
+      "Ruodu Wang",
+      "Andrew Patton",
+      "Natalia Nolde",
+      "Marius Hofert",
+      "Zhenlin Yang"
+    ]
+  },
+  {
+    "id": "C",
+    "title": "Missing Data, Robust Statistics & High-Dimensional Inference",
+    "shortTitle": "Robust statistics",
+    "question": "How can statistical inference remain valid when observations are incomplete, assumptions are violated, or data collection mechanisms introduce bias?",
+    "themes": [
+      "Missing Data Mechanisms: MCAR, MAR, MNAR",
+      "Robust Statistical Inference",
+      "High-Dimensional Statistics",
+      "Latent Factor Models",
+      "Matrix Completion",
+      "Tensor Completion",
+      "Measurement Error",
+      "Generated-Regressor Inference",
+      "Partial Identification",
+      "Semiparametric Statistics",
+      "Robust Learning under ε-Contamination"
+    ],
+    "positioning": "Long-term research direction",
+    "status": "Prospective methodological interest requiring further mathematical and statistical foundations; not established expertise.",
+    "direction": "Missingness Diagnostics for Financial Factor Models; Robust Inference with Missing Covariates under ε-Contamination",
+    "anchors": [
+      "Clifford Lam",
+      "Tengyao Wang",
+      "Thomas Berrett",
+      "Richard Samworth",
+      "Po-Ling Loh",
+      "Dong Xia"
+    ]
+  },
+  {
+    "id": "D",
+    "title": "Data Engineering & Trustworthy Machine Learning",
+    "shortTitle": "Trustworthy data systems",
+    "question": "How can data systems and machine learning evaluation pipelines provide verifiable guarantees about information availability, data validity, and downstream empirical conclusions?",
+    "themes": [
+      "Temporal and Bitemporal Data Modelling",
+      "Point-in-Time Data Architecture",
+      "Data Provenance and Lineage",
+      "Task-Aware Data Validation",
+      "Temporal Data Contracts",
+      "Information Availability Semantics",
+      "Data Quality and Integrity Testing",
+      "Information Leakage Detection",
+      "Reproducible Research Infrastructure",
+      "Downstream Impact of Data Defects",
+      "Trustworthy ML Systems"
+    ],
+    "positioning": "Existing research and engineering evidence",
+    "status": "Existing point-in-time benchmarking and financial data-audit portfolio; temporal contracts are a provisional research candidate.",
+    "direction": "Task-Aware Temporal Data Contracts for Financial Machine Learning",
+    "anchors": [
+      "Sebastian Schelter",
+      "Ke-Wei Huang",
+      "Stefan Zohren",
+      "Wenxi Jiang"
+    ]
+  }
+]

@@ -1,0 +1,78 @@
+---
+import { type publications, presentationLabel, incompleteReference, url } from '../lib/content';
+interface Props {
+  paper: (typeof publications)[number];
+  compact?: boolean;
+}
+const { paper: p, compact = false } = Astro.props;
+---
+
+<article
+  id={p.id}
+  itemscope
+  itemtype="https://schema.org/ScholarlyArticle"
+  class:list={['publication', { compact: compact }]}
+  data-publication
+  data-year={p.year}
+  data-venue={p.venueShort}
+  data-role={p.contributionRole}
+  data-status={p.publicationStatus}
+  data-pillars={p.pillars.join(' ')}
+  data-tracks={p.tracks.join(' ')}
+  data-search={`${p.title} ${p.venue} ${p.contributionRole} ${p.authors?.join(' ') || ''} ${p.keywords.join(' ')} ${p.summary}`.toLowerCase()}
+>
+  <meta itemprop="creativeWorkStatus" content="Accepted conference record" />
+  <div class="publication-margin">
+    <span class="pub-year mono">{p.year}</span>
+    <span class="pub-status">{p.acceptanceDescription || 'Accepted'}</span>
+  </div>
+  <div class="publication-body">
+    <p class="publication-venue mono">
+      {p.venueShort} <span> / {p.contributionRole}</span>
+    </p>
+    <h3>
+      <a itemprop="url" href={url(`publications/#${p.id}`)}><span itemprop="name">{p.title}</span></a>
+    </h3>
+    <p class="pub-authors">
+      {p.authors?.join('; ')}
+    </p>
+    <div class="pub-meta">
+      <span>
+        {presentationLabel(p)}
+      </span>
+      <span>
+        {p.pillars.join(' · ')} / Track {p.tracks.join(', ')}
+      </span>
+    </div>
+    {!compact && (
+      <details>
+        <summary>
+          Research details & reference <span aria-hidden="true">＋</span>
+        </summary>
+        <div class="paper-details">
+          <p>{p.summary}</p>
+          <div class="tags">
+            {p.keywords.map((k) => (
+              <span>{k}</span>
+            ))}
+          </div>
+
+          <div class="publication-actions">
+            <button class="copy-reference" data-reference={incompleteReference(p)}>
+              Copy reference
+            </button>
+
+            {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI ↗</a>}
+            {p.officialUrl && <a href={p.officialUrl}>Official record ↗</a>}
+            {p.authorizedPdf && <a href={p.authorizedPdf}>Paper PDF ↗</a>}
+            {p.codeRepository && <a href={p.codeRepository}>Code ↗</a>}
+          </div>
+          <span class="copy-status" role="status"></span>
+          <p class="small mono">
+            <a href={`#${p.id}`}>Permanent link ↗</a>
+          </p>
+        </div>
+      </details>
+    )}
+  </div>
+</article>

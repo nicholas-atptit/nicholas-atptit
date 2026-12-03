@@ -1,0 +1,15 @@
+{
+  "name": "Luong Minh Quan",
+  "nativeName": "Lương Minh Quân",
+  "preferredName": "Nicholas",
+  "username": "nicholas-atptit",
+  "location": "Hanoi, Vietnam",
+  "email": "luongminhquan.working.research@gmail.com",
+  "introduction": "I am a Data Engineering and Banking and Finance undergraduate, and a research-oriented developer working at the intersection of Data Science, Machine Learning, Financial Econometrics, and Quantitative Finance.",
+  "summary": "My research focuses on building trustworthy, reproducible, and statistically reliable machine learning systems for financial markets, with particular attention to temporal data integrity, forecast evaluation, and cross-market generalization.",
+  "cvProfile": "Early-career Data Scientist and Data Engineer with practical experience in financial data analytics, machine learning, and reproducible research. Skilled in developing Python/SQL data workflows, validating multi-market equity datasets, and evaluating predictive models through walk-forward testing and statistical analysis. Research spans five ASEAN equity markets, including forecasting benchmarks, model-reliability assessment, and data-quality auditing.",
+  "professionalIdentity": "Data Engineering | Trustworthy Machine Learning | Financial Data Science",
+  "tagline": "Turning data into evidence.",
+  "academicDirection": "My long-term objective is to pursue postgraduate research in Data Science, Statistics, Financial Econometrics, Quantitative Risk, or Trustworthy Machine Learning, with an emphasis on methodological rigor and reliable financial data systems.",
+  "publicVisibility": true
+}
