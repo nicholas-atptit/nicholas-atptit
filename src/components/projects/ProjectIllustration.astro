@@ -1,0 +1,45 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+import { url } from '../../lib/content';
+const images: Record<string, { file: string; alt: string }> = {
+  'marketlab-vn30': {
+    file: 'marketlab-erd',
+    alt: 'MarketLab relational model: dataset calendars and prices, historical membership, and forecast runs linked through ForecastOrigin.',
+  },
+  'radarbase-kubernetes': {
+    file: 'radarbase-architecture',
+    alt: 'Proposed IoMT devices to RADAR-base, Kafka, custom Kafka Connect sink, MongoDB and ECG dashboard, inside Kubernetes and LAN trust layers.',
+  },
+  'ris-6g': {
+    file: 'ris-propagation',
+    alt: 'Conceptual illustration of direct and reflected propagation paths from base station through tunable RIS elements to a receiver.',
+  },
+};
+const image = images[id];
+---
+
+{image && (
+  <figure class:list={['project-illustration', { 'ris-illustration': id === 'ris-6g' }]}>
+    <div
+      class="diagram-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Technical illustration; scroll horizontally on narrow screens"
+    >
+      <img src={url(`projects/${image.file}.svg`)} alt={image.alt} width="1200" height="520" />
+    </div>
+    <figcaption>
+      <span class="diagram-scroll-hint">
+        Scroll the illustration horizontally to read every component.{' '}
+      </span>
+      {id === 'ris-6g'
+        ? 'Conceptual scientific illustration. Animated paths illustrate propagation and phase control; they are not a simulation result.'
+        : id === 'radarbase-kubernetes'
+          ? 'Proposed research architecture; planned deliverables are not presented as completed implementation.'
+          : 'Conceptual overview of the documented relational schema. Expand the full model below.'}
+    </figcaption>
+  </figure>
+)}

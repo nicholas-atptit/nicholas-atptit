@@ -1,0 +1,156 @@
+{
+  "projectId": "marketlab-vn30",
+  "tables": [
+    {
+      "name": "Market",
+      "key": "MarketId",
+      "role": "Market reference"
+    },
+    {
+      "name": "Industry",
+      "key": "IndustryId",
+      "role": "Industry reference; unknown values remain NULL"
+    },
+    {
+      "name": "Stock",
+      "key": "StockId; UNIQUE(MarketId, Ticker)",
+      "role": "Security within a market; optional industry"
+    },
+    {
+      "name": "Dataset",
+      "key": "DatasetId",
+      "role": "Source, units and observed-through scope"
+    },
+    {
+      "name": "TradingDay",
+      "key": "(DatasetId, TradeDate)",
+      "role": "Dataset-specific session calendar"
+    },
+    {
+      "name": "DailyPrice",
+      "key": "(DatasetId, StockId, TradeDate)",
+      "role": "OHLCV with calendar and security relationships"
+    },
+    {
+      "name": "StockIndex",
+      "key": "IndexId",
+      "role": "Index reference"
+    },
+    {
+      "name": "IndexMembership",
+      "key": "(IndexId, StockId, ValidFrom)",
+      "role": "Effective-dated membership"
+    },
+    {
+      "name": "ForecastModel",
+      "key": "ModelId",
+      "role": "Existing forecasting method"
+    },
+    {
+      "name": "TargetDefinition",
+      "key": "TargetId",
+      "role": "Target and horizon semantics"
+    },
+    {
+      "name": "ModelRun",
+      "key": "RunId",
+      "role": "Dataset, target and model configuration"
+    },
+    {
+      "name": "ForecastOrigin",
+      "key": "(RunId, OriginDate)",
+      "role": "Determines TargetDate without per-security repetition"
+    },
+    {
+      "name": "Prediction",
+      "key": "(RunId, StockId, OriginDate)",
+      "role": "Probability linked to the run, security and forecast origin"
+    }
+  ],
+  "normalization": "(RunId, OriginDate) determines TargetDate. Separating ForecastOrigin removes a partial dependency from Prediction and retains a composite foreign key.",
+  "uniqueValidationCases": 44,
+  "historicalExecutions": 176,
+  "historicalDatabases": 4,
+  "relationships": [
+    {
+      "parent": "Stock",
+      "child": "DailyPrice",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "TradingDay",
+      "child": "DailyPrice",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "Market",
+      "child": "Dataset",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "ModelRun",
+      "child": "ForecastOrigin",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "StockIndex",
+      "child": "IndexMembership",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "Stock",
+      "child": "IndexMembership",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "Dataset",
+      "child": "ModelRun",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "ForecastModel",
+      "child": "ModelRun",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "TargetDefinition",
+      "child": "ModelRun",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "ForecastOrigin",
+      "child": "Prediction",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "ModelRun",
+      "child": "Prediction",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "Stock",
+      "child": "Prediction",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "Industry",
+      "child": "Stock",
+      "cardinality": "0..1 → 0..N"
+    },
+    {
+      "parent": "Market",
+      "child": "Stock",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "Market",
+      "child": "StockIndex",
+      "cardinality": "1 → 0..N"
+    },
+    {
+      "parent": "Dataset",
+      "child": "TradingDay",
+      "cardinality": "1 → 0..N"
+    }
+  ]
+}

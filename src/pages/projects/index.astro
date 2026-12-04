@@ -2,9 +2,19 @@
 import Layout from '../../layouts/Layout.astro';
 import ProjectList from '../../components/ProjectList.astro';
 import { pillars } from '../../lib/content';
+const categories = [
+  'Flagship Engineering',
+  'Financial Research',
+  'University Research',
+  'Database Engineering',
+  'Cloud Computing',
+  'Distributed Systems',
+  'Telecommunications',
+  'Coursework',
+];
 ---
 
-<Layout title="Research projects & infrastructure">
+<Layout title="Engineering & research projects">
   <div class="page-intro">
     <p class="eyebrow">PROJECTS / RESEARCH IN PRACTICE</p>
     <h1>
@@ -12,9 +22,12 @@ import { pillars } from '../../lib/content';
       <br />
       <span>reliable conclusions.</span>
     </h1>
-    <p class="page-deck">Data infrastructure, temporal benchmarks, and evaluation workflows.</p>
+    <p class="page-deck">
+      Financial research, cloud systems, database engineering and university research.
+    </p>
     <p>
-      Case studies connect financial data engineering with time-aware evaluation and research methodology.
+      Case studies connect financial data engineering with time-aware evaluation and research
+      methodology.
     </p>
   </div>
   <div class="project-filter" role="group" aria-label="Filter projects by pillar">
@@ -27,11 +40,22 @@ import { pillars } from '../../lib/content';
       </button>
     ))}
   </div>
+  <div class="engineering-controls" role="group" aria-label="Filter projects by category">
+    <button data-category-filter="" aria-pressed="true">
+      All
+    </button>
+    {categories.map((c) => (
+      <button data-category-filter={c} aria-pressed="false">
+        {c}
+      </button>
+    ))}
+  </div>
+  <p class="small muted" data-project-count aria-live="polite">
+    Eight projects. Multiple classifications, one record per project.
+  </p>
   <ProjectList />
   <aside class="source-note">
     <h2>Research infrastructure in development</h2>
-    <p>
-      Dataset release drift and versioning is a prospective research-infrastructure direction.
-    </p>
+    <p>Dataset release drift and versioning is a prospective research-infrastructure direction.</p>
   </aside>
 </Layout>

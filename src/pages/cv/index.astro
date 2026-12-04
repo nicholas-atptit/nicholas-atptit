@@ -8,6 +8,7 @@ import {
   affiliations,
   publications,
   projects,
+  vnfinlake,
   tracks,
   pillars,
   alignment,
@@ -127,9 +128,7 @@ import {
             <p>
               <strong>{p.venue}</strong> · {p.year} · {p.contributionRole}
             </p>
-            <p>
-              {p.authors?.join('; ')}
-            </p>
+            <p>{p.authors?.join('; ')}</p>
             <p>
               {p.acceptanceDescription || 'Accepted'}. {presentationLabel(p)}
             </p>
@@ -138,9 +137,9 @@ import {
         ))}
     </section>
     <section>
-      <h2>Selected research projects</h2>
+      <h2>Selected financial research projects</h2>
       {projects
-        .filter((p) => p.publicVisibility)
+        .filter((p) => p.publicVisibility && p.classifications?.includes('Financial Research'))
         .map((p) => (
           <div class="cv-entry">
             <h3>{p.title}</h3>
@@ -155,6 +154,92 @@ import {
             </ul>
             <p class="small">
               {p.status}. {p.limitations[0]}
+            </p>
+          </div>
+        ))}
+    </section>
+    <section>
+      <h2>Flagship Engineering Project</h2>
+      {projects
+        .filter((p) => p.flagship)
+        .map((p) => (
+          <div class="cv-entry cv-project-group">
+            <h3>{p.title}</h3>
+            <p>
+              <strong>{p.role}</strong> · {p.year} · PTIT · Cloud Computing ({p.courseCode})
+            </p>
+            <p>
+              {p.status} · Lecturer: {p.supervisor}
+            </p>
+            <ul>
+              {p.cvBullets?.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+            <p>
+              {vnfinlake.snapshotLabel}:{' '}
+              {vnfinlake.metrics
+                .map((m) => `${m.value.toLocaleString('en-US')} ${m.label}`)
+                .join('; ')}
+              . The candle count spans six resolutions; the registry contains{' '}
+              {vnfinlake.secondaryMetrics.algorithms} ML algorithms and{' '}
+              {vnfinlake.secondaryMetrics.baselines} baselines;{' '}
+              {vnfinlake.secondaryMetrics.eligibleSecurities} securities were forecast-eligible.
+            </p>
+            <p>
+              Random Walk had the lowest independent-test regression MAE at all four horizons.
+              Scheduled primary EOD after fixes remained unobserved at the report cutoff; browser
+              freshness exceeded the target. Recovery measurements are component-level.
+            </p>
+            <p>
+              <a href={p.repositoryUrl}>Repository: {p.repositoryUrl}</a>
+              <br />
+              <a href={p.applicationUrl}>Application: {p.applicationUrl}</a>
+              <br />
+              <a href={url(`projects/${p.slug}/`)}>Full engineering case study</a>
+            </p>
+          </div>
+        ))}
+    </section>
+    <section class="cv-project-group">
+      <h2>Selected University Research Projects</h2>
+      {projects
+        .filter((p) => p.classifications?.includes('University Research'))
+        .map((p) => (
+          <div class="cv-entry">
+            <h3>{p.title}</h3>
+            <p>
+              <strong>{p.role}</strong> · {p.projectCode} · {p.year}
+            </p>
+            <p>
+              {p.institution} · {p.faculty}
+            </p>
+            <p>Academic supervisor: {p.supervisor}</p>
+            <p>
+              {p.status}. {p.summary}
+            </p>
+            <p>{p.scope.join('; ')}</p>
+            <p>{p.methodology.join(' ')}</p>
+            <p class="small">{p.limitations.join(' ')}</p>
+          </div>
+        ))}
+    </section>
+    <section class="cv-project-group">
+      <h2>Selected Engineering &amp; Coursework Projects</h2>
+      {projects
+        .filter((p) => p.id === 'marketlab-vn30')
+        .map((p) => (
+          <div class="cv-entry">
+            <h3>{p.title}</h3>
+            <p>
+              <strong>{p.role}</strong> · {p.year} · {p.course}
+            </p>
+            <p>{p.summary}</p>
+            <p>{p.scope.join('; ')}. The 176 executions repeat 44 cases.</p>
+            <p>{p.methodology.join(' ')}</p>
+            <p class="small">{p.limitations.slice(0, 2).join(' ')}</p>
+            <p>
+              <a href={p.repositoryUrl}>{p.repositoryUrl}</a>
             </p>
           </div>
         ))}
@@ -182,8 +267,8 @@ import {
       <h2>Research software & infrastructure</h2>
       <p>
         Point-in-time benchmarks, repeatable data-quality checks, reproducible evaluation workflows,
-        and fail-closed event-registry construction form the research infrastructure
-        portfolio. Dataset release drift and versioning is a research-infrastructure direction.
+        and fail-closed event-registry construction form the research infrastructure portfolio.
+        Dataset release drift and versioning is a research-infrastructure direction.
       </p>
     </section>
     <section>
@@ -201,12 +286,23 @@ import {
     </section>
     <section>
       <h2>Three research pillars</h2>
-      {pillars.map((p) => <div class="cv-entry"><h3>{p.id} · {p.title}</h3><p>{p.question}</p></div>)}
+      {pillars.map((p) => (
+        <div class="cv-entry">
+          <h3>
+            {p.id} · {p.title}
+          </h3>
+          <p>{p.question}</p>
+        </div>
+      ))}
     </section>
     <section>
       <h2>Research alignment matrix</h2>
       <p>Qualitative relationships between the four research tracks and three pillars.</p>
-      {alignment.map((row) => <p><strong>Track {row.track}:</strong> P1 — {row.P1}; P2 — {row.P2}; P3 — {row.P3}.</p>)}
+      {alignment.map((row) => (
+        <p>
+          <strong>Track {row.track}:</strong> P1 — {row.P1}; P2 — {row.P2}; P3 — {row.P3}.
+        </p>
+      ))}
     </section>
     <section>
       <h2>Research progression</h2>
@@ -215,11 +311,19 @@ import {
     </section>
     <section>
       <h2>Research agenda</h2>
-      {agenda.map((a) => <p><strong>{a.title}.</strong> {a.status}. {a.description}</p>)}
+      {agenda.map((a) => (
+        <p>
+          <strong>{a.title}.</strong> {a.status}. {a.description}
+        </p>
+      ))}
     </section>
     <section>
       <h2>Research principles</h2>
-      <ol>{principles.map((p) => <li>{p}</li>)}</ol>
+      <ol>
+        {principles.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ol>
     </section>
     <section>
       <h2>Technical skills</h2>
@@ -256,9 +360,7 @@ import {
           return (
             <li>
               <strong>{language}:</strong>{' '}
-              {items
-                .map((c) => `${c.qualification}${c.year ? ` (${c.year})` : ''}`)
-                .join('; ')}.
+              {items.map((c) => `${c.qualification}${c.year ? ` (${c.year})` : ''}`).join('; ')}.
             </li>
           );
         })}

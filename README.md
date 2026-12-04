@@ -185,6 +185,77 @@ Limitations: Treatment of absent disclosures depends on assumptions about the di
 
 Availability: Research artifacts are not publicly distributed.
 
+## Flagship Engineering — VNFinLake
+
+![VNFinLake system scope and owner role](assets/github/vnfinlake-hero.svg)
+
+**End-to-End System Architect & Developer** · V5.0 · University Coursework Project — Cloud Computing
+
+Designed and implemented the complete technical system end-to-end, spanning cloud infrastructure, historical and streaming data pipelines, backend services, machine learning orchestration, frontend development, security controls, deployment and operational testing.
+
+An integrated AWS platform for historical and streaming market data, validated datasets, financial analytics, machine learning orchestration and immutable forecast releases.
+
+System snapshot — December 3, 2026
+
+| Recorded metric | Scope |
+|---|---|
+| 30 VN30 securities | market-data coverage |
+| 703,868 intraday candles | six resolutions; 64 sessions |
+| 48,644 validated release-dataset rows | December 3 forecast dataset |
+| 183 WebSocket streams | 30 securities |
+| 16 models and baselines | 11 ML algorithms + 5 baselines |
+| 1,792 forecast records | 28 eligible securities × 4 horizons × 16 entries |
+
+![Hanoi Local Zone REST acquisition and Singapore streaming, processing and delivery](assets/github/vnfinlake-architecture.svg)
+
+The architecture combines AWS Hanoi Local Zone and the Singapore Region, separating historical REST acquisition from persistent WebSocket streaming according to observed provider connectivity. It combines IaaS, serverless containers, functions, managed storage, workflow orchestration and CDN delivery.
+
+Technology: AWS; Python; React; TypeScript; Docker; AWS SAM; Step Functions; ECS Fargate.
+
+Random Walk had the lowest independent-test regression MAE at all four horizons. Component recovery, scheduled automation and browser freshness retain their documented limitations. Forecasts are research outputs and do not constitute investment recommendations.
+
+[Engineering case study](https://nicholas-atptit.github.io/nicholas-atptit/projects/vnfinlake/) · [Repository](https://github.com/nicholas-atptit/btl-AWS) · [Live application](https://d14bruohc2b0ht.cloudfront.net/)
+
+## Selected Engineering Projects
+
+### [MarketLab VN30 — Financial Database Management System](https://nicholas-atptit.github.io/nicholas-atptit/projects/marketlab-vn30/)
+
+![Conceptual Data & Database Engineering architecture](assets/github/marketlab-erd.svg)
+
+A relational system for market observations and existing directional forecast records, emphasizing temporal integrity, transactional consistency and reproducible evaluation.
+
+13 relational tables; 73 columns; 16 foreign keys; 16 business queries; four stored procedures; three functions; four views; 44 distinct SQL validation cases; 176 successful historical executions across four databases.
+
+Manages existing forecasts; does not train machine learning models. Public demonstration data are synthetic; the repository uses a custom restricted academic license.
+
+[Repository](https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026)
+
+## University Research Projects
+
+### [Automated Deployment and Operational Scaling of RADAR-base on Kubernetes](https://nicholas-atptit.github.io/nicholas-atptit/projects/radarbase-kubernetes/)
+
+![Distributed Systems, IoMT & Research Infrastructure conceptual illustration](assets/github/radarbase-architecture.svg)
+
+**Student Research Project Lead** · 06 – SV – 2026 – VT1 · 2026
+
+Posts and Telecommunications Institute of Technology (PTIT) · Faculty of Telecommunications 1. Academic supervisor: MSc. Nguyen Huu Cam — ThS. Nguyễn Hữu Cầm.
+
+University Student Research Project — Proposal. A student research proposal for reproducible RADAR-base deployment, secure lab connectivity and an ECG data path from Kafka to MongoDB.
+
+Implementation and formal acceptance are not established by the supplied proposal. No clinical validation, medical-device certification or verified patient outcomes are claimed.
+
+### [Reconfigurable Intelligent Surfaces and Their Applications in 6G Networks](https://nicholas-atptit.github.io/nicholas-atptit/projects/ris-6g/)
+
+![Wireless Communications & Telecommunications Research conceptual illustration](assets/github/ris-propagation.svg)
+
+**Student Researcher** · 29 – SV – 2025 – VT1 · 2025
+
+Posts and Telecommunications Institute of Technology (PTIT) · Faculty of Telecommunications 1. Academic supervisor: MSc. Nguyen Viet Dam — ThS. Nguyễn Viết Đảm.
+
+Research Report — 2025. A literature-based investigation of programmable wireless environments, RIS-assisted communications, imperfect channel estimation and spectral-efficiency trade-offs.
+
+Literature-derived findings are not independently generated experiments. No peer-reviewed publication, award or formal project acceptance is asserted.
+
 ## Publications and working papers
 
 ![Publication records, with acceptance distinguished from proceedings publication](assets/github/publications-header.svg)
@@ -311,6 +382,18 @@ Research candidates are proposed investigations, not completed contributions or 
 **Statistics & Econometrics:** OLS, Fixed Effects, Difference-in-Differences, IV/2SLS, Empirical Research Design, Paired Comparisons, Statistical Inference, Reproducibility
 
 **Tools:** Jupyter Notebook, Visual Studio Code
+
+**Cloud & Infrastructure — VNFinLake implementation:** Amazon EC2, AWS Local Zones, Amazon ECS Fargate, Amazon S3, Amazon DynamoDB, AWS Lambda, AWS Step Functions, Amazon API Gateway, Amazon EventBridge Scheduler, Amazon CloudFront, Amazon Cognito, Amazon CloudWatch, AWS IAM, AWS Secrets Manager, Amazon ECR, Amazon VPC, AWS SAM, AWS CloudFormation, AWS Systems Manager
+
+**Software Engineering — VNFinLake implementation:** Python, FastAPI, React, TypeScript, Vite, Pydantic, boto3, Docker, Git/GitHub, pytest, Vitest, Playwright
+
+**Data Engineering — VNFinLake implementation:** REST APIs, WebSocket, Data lakes, Event-driven architecture, Data validation, Data provenance, Immutable data artifacts, SHA-256 integrity verification, Versioned datasets, Streaming data processing
+
+**Machine Learning & MLOps — VNFinLake implementation:** scikit-learn, NumPy, SciPy, XGBoost, Temporal validation, Benchmark design, Feature engineering, Model artifact management, Model runtime verification, Workflow orchestration, Forecast release management
+
+**Database Engineering — coursework:** Microsoft SQL Server, T-SQL, SSMS, Python, Git/GitHub
+
+**Distributed Systems — research project exposure and proposed scope:** Kubernetes, Helm, Apache Kafka, Kafka Connect, MongoDB, Avro, RADAR-base, IoMT
 
 ## Academic background
 

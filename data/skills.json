@@ -60,5 +60,100 @@
       "Jupyter Notebook",
       "Visual Studio Code"
     ]
+  },
+  {
+    "category": "Cloud & Infrastructure — VNFinLake implementation",
+    "items": [
+      "Amazon EC2",
+      "AWS Local Zones",
+      "Amazon ECS Fargate",
+      "Amazon S3",
+      "Amazon DynamoDB",
+      "AWS Lambda",
+      "AWS Step Functions",
+      "Amazon API Gateway",
+      "Amazon EventBridge Scheduler",
+      "Amazon CloudFront",
+      "Amazon Cognito",
+      "Amazon CloudWatch",
+      "AWS IAM",
+      "AWS Secrets Manager",
+      "Amazon ECR",
+      "Amazon VPC",
+      "AWS SAM",
+      "AWS CloudFormation",
+      "AWS Systems Manager"
+    ]
+  },
+  {
+    "category": "Software Engineering — VNFinLake implementation",
+    "items": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Pydantic",
+      "boto3",
+      "Docker",
+      "Git/GitHub",
+      "pytest",
+      "Vitest",
+      "Playwright"
+    ]
+  },
+  {
+    "category": "Data Engineering — VNFinLake implementation",
+    "items": [
+      "REST APIs",
+      "WebSocket",
+      "Data lakes",
+      "Event-driven architecture",
+      "Data validation",
+      "Data provenance",
+      "Immutable data artifacts",
+      "SHA-256 integrity verification",
+      "Versioned datasets",
+      "Streaming data processing"
+    ]
+  },
+  {
+    "category": "Machine Learning & MLOps — VNFinLake implementation",
+    "items": [
+      "scikit-learn",
+      "NumPy",
+      "SciPy",
+      "XGBoost",
+      "Temporal validation",
+      "Benchmark design",
+      "Feature engineering",
+      "Model artifact management",
+      "Model runtime verification",
+      "Workflow orchestration",
+      "Forecast release management"
+    ]
+  },
+  {
+    "category": "Database Engineering — coursework",
+    "items": [
+      "Microsoft SQL Server",
+      "T-SQL",
+      "SSMS",
+      "Python",
+      "Git/GitHub"
+    ]
+  },
+  {
+    "category": "Distributed Systems — research project exposure and proposed scope",
+    "items": [
+      "Kubernetes",
+      "Helm",
+      "Apache Kafka",
+      "Kafka Connect",
+      "MongoDB",
+      "Avro",
+      "RADAR-base",
+      "IoMT"
+    ]
   }
 ]

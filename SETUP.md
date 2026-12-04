@@ -22,6 +22,8 @@ npm run links
 npm run test:release
 npm test
 npm run test:consistency
+npm run test:engineering
+npm run test:privacy
 npm run preview
 ```
 
@@ -44,3 +46,13 @@ The static deployment directory is `dist/`. Serve it over HTTP; direct `file://`
 Review the exact source revision and generated website before publishing. The Pages workflow runs manually with an explicit approval input and deploys only `dist/`; validation on push does not deploy. Select GitHub Actions as the Pages source and protect the deployment environment as appropriate. Verify the deployed revision, deep links and CV download after an approved deployment.
 
 Only reviewed public content belongs in this repository, `data/`, `public/` or `dist/`. Keep credentials, personal source documents, research datasets and private materials outside the public repository. Before integrating a local development branch, inspect both the snapshot and its reachable Git history. Integrate reviewed files onto the approved remote base when development history cannot be published.
+
+## Engineering content (V4.2)
+
+`data/projects.json` holds one stable record per project, with multiple classifications. `data/projects/vnfinlake.json` holds scoped December 3, 2026 metrics, model identifiers, architectural evolution and experiments. `data/projects/marketlab-vn30.json` holds the relational model. `data/project_preservation.json` locks the original research and publication records by canonical hashes.
+
+`generate_profile.py` and `generate_engineering.py` generate the profile and modular original SVGs from these records. Astro uses the same records for the homepage, case studies and CV. Distinguish implemented VNFinLake skills from proposed RADAR-base scope. Source report documents and audit records stay outside this repository.
+
+The V5.0 report describes a newer system than the historical public AWS README. All system figures are report-cutoff snapshots, not live counters. The portfolio is static: diagrams make no operational API requests. Gallery images document the model catalog and unavailable forecasts; provider price records and private cloud identifiers are excluded.
+
+No public deployment occurs on ordinary pushes. Review the exact source, generated profile, website and CV before explicitly dispatching the deployment workflow.

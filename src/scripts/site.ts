@@ -134,8 +134,7 @@ $$<HTMLButtonElement>('.copy-reference').forEach((button) =>
     const status = $('.copy-status', button.closest('.paper-details')!)!;
     try {
       await navigator.clipboard.writeText(button.dataset.reference || '');
-      status.textContent =
-        'Reference copied.';
+      status.textContent = 'Reference copied.';
       button.textContent = 'Copied ✓';
       setTimeout(() => (button.textContent = 'Copy incomplete reference'), 2200);
     } catch {
@@ -207,14 +206,32 @@ $$<HTMLElement>('[data-alignment]').forEach((module) => {
 });
 
 const projectButtons = $$<HTMLButtonElement>('[data-project-filter]');
+let selectedPillar = '';
+let selectedCategory = '';
+const categoryButtons = $$<HTMLButtonElement>('[data-category-filter]');
 function filterProjects(pillar: string) {
+  selectedPillar = pillar;
   projectButtons.forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.projectFilter === pillar)),
   );
-  $$<HTMLElement>('[data-project]').forEach(
-    (p) => (p.hidden = Boolean(pillar && !p.dataset.pillars?.split(' ').includes(pillar))),
-  );
+  $$<HTMLElement>('[data-project]').forEach((p) => {
+    const categories: string[] = JSON.parse(p.dataset.categories || '[]');
+    p.hidden = Boolean(
+      (selectedPillar && !p.dataset.pillars?.split(' ').includes(selectedPillar)) ||
+      (selectedCategory && !categories.includes(selectedCategory)),
+    );
+  });
+  const count = $('[data-project-count]');
+  if (count)
+    count.textContent = `${$$<HTMLElement>('[data-project]').filter((p) => !p.hidden).length} projects shown`;
 }
+categoryButtons.forEach((b) =>
+  b.addEventListener('click', () => {
+    selectedCategory = b.dataset.categoryFilter || '';
+    categoryButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    filterProjects(selectedPillar);
+  }),
+);
 projectButtons.forEach((b) =>
   b.addEventListener('click', () => filterProjects(b.dataset.projectFilter || '')),
 );
@@ -291,3 +308,58 @@ if (visual && window.matchMedia('(pointer:fine)').matches) {
     visual.style.setProperty('--ry', '0deg');
   });
 }
+
+// Local-only architecture and experiment controls; no external data requests.
+$$<HTMLElement>('[data-explorer]').forEach((root) => {
+  const paths: Record<string, string> = {
+    rest: 'DNSE REST → EC2 in Hanoi → SHA-256 verification → S3 in Singapore',
+    stream: 'DNSE WebSocket → Fargate → validation → queue → S3; latest state → DynamoDB',
+    lake: 'Raw → curated → validated datasets → features → models → forecasts → reports',
+    ml: 'EventBridge → Step Functions → Lambda / ECR → runtime verification → immutable release',
+    api: 'Browser ↔ CloudFront ↔ API Gateway ↔ Lambda ↔ approved S3 / DynamoDB outputs',
+    security: 'IAM + Secrets Manager + Cognito → separate public and private boundaries',
+    recovery:
+      'S3 previous version → restore copy → SHA-256 verification; previous-release pointer retained',
+  };
+  $$<HTMLButtonElement>('[data-flow]', root).forEach((button) =>
+    button.addEventListener('click', () => {
+      const flow = button.dataset.flow || 'rest';
+      $$<HTMLButtonElement>('[data-flow]', root).forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === button)),
+      );
+      $$<HTMLElement>('[data-flows]', root).forEach((n) =>
+        n.classList.toggle('is-active', n.dataset.flows?.split(' ').includes(flow)),
+      );
+      const copy = $<HTMLTemplateElement>(`[data-flow-copy="${flow}"]`, root);
+      const description = $('[data-flow-description]', root);
+      if (copy && description) description.textContent = copy.content.textContent;
+      const path = $('[data-flow-path]', root);
+      if (path) path.textContent = paths[flow];
+    }),
+  );
+});
+function panelGroup(buttonSelector: string, panelSelector: string, key: string, panelKey: string) {
+  const buttons = $$<HTMLButtonElement>(buttonSelector);
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      $$<HTMLElement>(panelSelector).forEach(
+        (p) => (p.hidden = p.dataset[panelKey] !== button.dataset[key]),
+      );
+    }),
+  );
+}
+panelGroup('[data-version]', '[data-version-panel]', 'version', 'versionPanel');
+panelGroup('[data-experiment]', '[data-experiment-panel]', 'experiment', 'experimentPanel');
+panelGroup('[data-lake-layer]', '[data-lake-panel]', 'lakeLayer', 'lakePanel');
+$$<HTMLButtonElement>('[data-gallery-open]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const dialog = document.getElementById(b.dataset.galleryOpen || '') as HTMLDialogElement | null;
+    dialog?.showModal();
+  }),
+);
+$$<HTMLButtonElement>('[data-gallery-close]').forEach((b) =>
+  b.addEventListener('click', () => b.closest('dialog')?.close()),
+);
+
+panelGroup('[data-ml-stage]', '[data-ml-panel]', 'mlStage', 'mlPanel');

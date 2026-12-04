@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import {
   profile,
+  projects,
   identity,
   pillars,
   tracks,
@@ -37,6 +38,26 @@ import {
       benchmarking, and a VN30 daily forecasting benchmark, alongside the accepted DEFI
       event-registry record. Each study is presented with its current publication status and its
       stated scope.
+    </p>
+    <h2>Engineering the research infrastructure</h2>
+    <p>
+      VNFinLake and MarketLab VN30 connect this research agenda to implemented data systems. They
+      make dataset lineage, temporal eligibility and evaluation artifacts explicit while preserving
+      the distinction between operational reproducibility and scientific validity.
+    </p>
+    <ul>
+      {projects
+        .filter((p) => ['vnfinlake', 'marketlab-vn30'].includes(p.id))
+        .map((p) => (
+          <li>
+            <a href={url(`projects/${p.slug}/`)}>{p.title}</a>: {p.summary}
+          </li>
+        ))}
+    </ul>
+    <p>
+      The university RADAR-base proposal and RIS literature report broaden the portfolio through
+      research infrastructure and telecommunications. They retain their own scope and do not serve
+      as evidence of financial forecasting validity.
     </p>
     <h2>Three scientific foundations</h2>
     {pillars.map((p) => (

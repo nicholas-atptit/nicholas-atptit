@@ -14,6 +14,7 @@ import principles from '../../data/research_principles.json';
 import skills from '../../data/skills.json';
 import certifications from '../../data/certifications.json';
 import links from '../../data/links.json';
+import vnfinlake from '../../data/projects/vnfinlake.json';
 export interface ResearchProject {
   id: string;
   slug: string;
@@ -36,6 +37,23 @@ export interface ResearchProject {
   tracks: string[];
   relatedPublications: string[];
   publicVisibility: boolean;
+  year?: number;
+  role?: string;
+  classifications?: string[];
+  technologies?: string[];
+  flagship?: boolean;
+  institution?: string;
+  faculty?: string;
+  course?: string;
+  courseCode?: string;
+  supervisor?: string;
+  contribution?: string;
+  projectCode?: string;
+  repositoryUrl?: string;
+  applicationUrl?: string;
+  applicationAvailable?: boolean;
+  version?: string;
+  cvBullets?: string[];
 }
 const projects: ResearchProject[] = projectRecords;
 export {
@@ -55,6 +73,7 @@ export {
   skills,
   certifications,
   links,
+  vnfinlake,
 };
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path = '') => `${base}/${path.replace(/^\//, '')}`;
@@ -86,11 +105,17 @@ export function monthYear(value: string | null | undefined): string {
   return match ? `${MONTHS[Number(match[2]) - 1]} ${match[1]}` : value;
 }
 export function academicDate(value: string): string {
-  return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${value}T00:00:00Z`));
 }
 export function presentationLabel(p: (typeof publications)[number]): string {
   if (p.presentationStatus === 'presented') return 'Presented';
-  if (p.presentationStatus === 'scheduled') return `Presentation scheduled${p.presentationDate ? ` · ${academicDate(p.presentationDate)}` : p.presentationSchedule ? ` · ${p.presentationSchedule}` : ''}`;
+  if (p.presentationStatus === 'scheduled')
+    return `Presentation scheduled${p.presentationDate ? ` · ${academicDate(p.presentationDate)}` : p.presentationSchedule ? ` · ${p.presentationSchedule}` : ''}`;
   return '';
 }
 export function incompleteReference(p: (typeof publications)[number]) {

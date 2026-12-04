@@ -5,6 +5,7 @@ import EvidenceVisual from '../components/EvidenceVisual.astro';
 import Pillars from '../components/Pillars.astro';
 import Publication from '../components/Publication.astro';
 import Alignment from '../components/Alignment.astro';
+import FlagshipProject from '../components/projects/FlagshipProject.astro';
 import {
   profile,
   identity,
@@ -28,7 +29,8 @@ const identityWords = identity.title.split(' ');
         <span>Academic Research Portfolio</span>
       </p>
       <p class="hero-dateline mono">
-        HANOI, VIETNAM <span aria-hidden="true">·</span> VOL. 01 <span aria-hidden="true">·</span> 2026
+        HANOI, VIETNAM <span aria-hidden="true">·</span> VOL. 01 <span aria-hidden="true">·</span>{' '}
+        2026
       </p>
     </div>
     <div class="hero-copy">
@@ -42,8 +44,8 @@ const identityWords = identity.title.split(' ');
         <em>{identityWords.slice(4).join(' ')}</em>
       </h1>
       <p class="hero-abstract">
-        A research program on when financial machine learning evidence can be trusted — built
-        around point-in-time data integrity, forecast reliability, and cross-market generalization.
+        A research program on when financial machine learning evidence can be trusted — built around
+        point-in-time data integrity, forecast reliability, and cross-market generalization.
       </p>
       <div class="hero-lede">
         <p class="hero-intro">
@@ -195,6 +197,31 @@ const identityWords = identity.title.split(' ');
               </div>
             </div>
           </a>
+        ))}
+    </div>
+  </section>
+  <FlagshipProject />
+  <section class="section" aria-labelledby="engineering-selected-title">
+    <p class="eyebrow">SELECTED ENGINEERING &amp; UNIVERSITY RESEARCH</p>
+    <h2 id="engineering-selected-title">Systems, infrastructure &amp; wireless research.</h2>
+    <div class="engineering-selected">
+      {projects
+        .filter((p) => ['marketlab-vn30', 'radarbase-kubernetes', 'ris-6g'].includes(p.id))
+        .map((p) => (
+          <article>
+            <p class="mono">
+              {p.year} / {p.category}
+            </p>
+            <h3>
+              <a href={url(`projects/${p.slug}/`)}>{p.title} ↗</a>
+            </h3>
+            <p>
+              <strong>{p.role}</strong>
+            </p>
+            <p>{p.summary}</p>
+            <p class="small muted">{p.status}</p>
+            <p class="project-stack">{p.technologies?.slice(0, 5).join(' · ')}</p>
+          </article>
         ))}
     </div>
   </section>

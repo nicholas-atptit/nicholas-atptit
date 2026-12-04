@@ -1,0 +1,519 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { projects, vnfinlake as v, url } from '../../lib/content';
+import MetricGrid from '../../components/projects/MetricGrid.astro';
+import ArchitectureExplorer from '../../components/projects/ArchitectureExplorer.astro';
+import ArchitectureTimeline from '../../components/projects/ArchitectureTimeline.astro';
+import OperationalExperiments from '../../components/projects/OperationalExperiments.astro';
+import ProjectGallery from '../../components/projects/ProjectGallery.astro';
+const p = projects.find((p) => p.id === v.projectId)!;
+const n = v.secondaryMetrics;
+const format = (value: number) => value.toLocaleString('en-US');
+const sections = [
+  ['contribution', 'Contribution'],
+  ['evolution', 'Evolution'],
+  ['architecture', 'Architecture'],
+  ['data', 'Data engineering'],
+  ['streaming', 'Streaming'],
+  ['mlops', 'MLOps'],
+  ['application', 'Application'],
+  ['security', 'Security'],
+  ['experiments', 'Experiments'],
+  ['benchmark', 'Findings'],
+  ['limitations', 'Limitations'],
+];
+---
+
+<Layout title="VNFinLake — Flagship engineering case study" description={p.summary}>
+  <div class="page-intro engineering-intro">
+    <a class="eyebrow" href={url('projects/')}>
+      ← PROJECTS / FLAGSHIP ENGINEERING
+    </a>
+    <p class="eyebrow">
+      {p.version} · 2026 · {p.status}
+    </p>
+    <h1>VNFinLake</h1>
+    <p class="page-deck">Cloud-Native Financial Data &amp; Machine Learning Platform</p>
+    <p class="project-lede">{p.summary}</p>
+    <p>
+      <strong>{p.role}</strong>
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href={p.repositoryUrl}>
+        GitHub repository ↗
+      </a>
+      {p.applicationAvailable && (
+        <a class="button secondary" href={p.applicationUrl}>
+          Live application ↗
+        </a>
+      )}
+      <a class="text-link" href="#architecture">
+        Explore the architecture ↓
+      </a>
+    </div>
+    <MetricGrid />
+  </div>
+  <nav class="case-jump" aria-label="VNFinLake case study sections">
+    {sections.map(([id, label]) => (
+      <a href={`#${id}`}>{label}</a>
+    ))}
+  </nav>
+  <div class="engineering-case">
+    <section id="contribution">
+      <p class="eyebrow">01 / SYSTEM OWNERSHIP IN PRACTICE</p>
+      <h2>From requirements to a running system.</h2>
+      <div class="engineering-two-col">
+        <div>
+          <h3>{p.role}</h3>
+          <p>{p.contribution}</p>
+        </div>
+        <div>
+          <p>{v.overview}</p>
+          <p>
+            This is a university group coursework submission. The individual role describes
+            Nicholas’s technical implementation; the formal project classification remains
+            coursework.
+          </p>
+        </div>
+      </div>
+      <dl class="case-fact-list">
+        <div>
+          <dt>Institution</dt>
+          <dd>{p.institution}</dd>
+        </div>
+        <div>
+          <dt>Faculty</dt>
+          <dd>{p.faculty}</dd>
+        </div>
+        <div>
+          <dt>Course</dt>
+          <dd>
+            {p.course} · {p.courseCode}
+          </dd>
+        </div>
+        <div>
+          <dt>Lecturer</dt>
+          <dd>{p.supervisor}</dd>
+        </div>
+        <div>
+          <dt>System version</dt>
+          <dd>
+            {p.version} · report-recorded tag {v.sourceTag}
+          </dd>
+        </div>
+        <div>
+          <dt>Research alignment</dt>
+          <dd>P1 · P2 · Track D · Track B</dd>
+        </div>
+      </dl>
+      <p class="small">
+        The VN30-focused implementation supports temporal integrity and forecast reliability
+        infrastructure. It does not establish cross-market generalization or complete point-in-time
+        validity.
+      </p>
+    </section>
+    <section id="evolution">
+      <p class="eyebrow">02 / ARCHITECTURE AS AN EXPERIMENT</p>
+      <h2>From Sydney Serverless Prototype to Hanoi–Singapore Financial Data Infrastructure</h2>
+      <ArchitectureTimeline />
+    </section>
+    <section id="architecture">
+      <p class="eyebrow">03 / AN INTEGRATED CLOUD SYSTEM</p>
+      <h2>One platform. Workloads placed with purpose.</h2>
+      <p>{v.overview}</p>
+      <ArchitectureExplorer />
+      <details>
+        <summary>Architecture Driven by Observed Data-Provider Connectivity</summary>
+        <p>
+          Connectivity experiments on December 2, 2026 used the same historical REST endpoint.
+          WebSocket connectivity remained available from the tested cloud environments.
+        </p>
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Execution location</th>
+              <th>Observed REST result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {v.connectivity.map((r) => (
+              <tr>
+                <td>{r.location}</td>
+                <td>{r.result}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          The measured reachability motivated localized acquisition, subject to the provider’s
+          authorized access conditions. The provider did not officially confirm geographic blocking.
+        </p>
+      </details>
+      <details>
+        <summary>Service choices and operational trade-offs</summary>
+        <p>
+          On-demand EC2 provides localized REST execution. Fargate supports long-lived WebSocket
+          collection. Lambda handles bounded processing; Step Functions makes orchestration and
+          failure states observable. S3 stores versioned artifacts; DynamoDB holds latest state,
+          locks and active pointers. CloudFront limits repeated origin requests.
+        </p>
+        <p>
+          Containerized runtimes, ECR images and SAM/CloudFormation templates make deployment
+          versions explicit. This combination includes IaaS and managed services; it is not a purely
+          serverless application.
+        </p>
+      </details>
+    </section>
+    <section id="data">
+      <p class="eyebrow">04 / DATA ENGINEERING</p>
+      <h2>A data lake organized by trust.</h2>
+      <p>
+        Validated artifacts move through explicit layers. Private S3 storage, versioned objects,
+        content hashes and manifests retain the relationship between source observations and
+        released outputs.
+      </p>
+      <ol class="process-flow">
+        {v.lake.map((x) => (
+          <li>
+            <h3>{x.title}</h3>
+            <p>{x.description}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="small">Select a layer to inspect its artifact contract.</p>
+      <div class="engineering-controls" role="group" aria-label="Inspect data lake layer">
+        {v.lake.map((x, i) => (
+          <button data-lake-layer={i} aria-pressed={i === 0}>
+            {x.title}
+          </button>
+        ))}
+      </div>
+      {v.lake.map((x, i) => (
+        <p data-lake-panel={i} hidden={i !== 0} class="finding-callout">
+          {x.description} Lineage is retained with SHA-256 manifests; conditional writes prevent
+          replacement of immutable content.
+        </p>
+      ))}
+      <h3>Invalid observations are identified and excluded rather than silently repaired.</h3>
+      <div class="dataset-stages">
+        <div>
+          <strong>{format(n.acquiredDaily)}</strong>
+          <small>acquired daily observations through December 2</small>
+        </div>
+        <span aria-hidden="true">→</span>
+        <div>
+          <strong>{format(n.initialValidated)}</strong>
+          <small>initial validated ML rows after excluding {n.invalidBars} bars</small>
+        </div>
+        <span aria-hidden="true">→</span>
+        <div>
+          <strong>{format(v.metrics.find((m) => m.id === 'releaseDatasetRows')!.value)}</strong>
+          <small>release-dataset rows after the December 3 update</small>
+        </div>
+      </div>
+      <p>
+        The original invalid bars remain available with quality flags. The figures describe
+        successive dataset stages, not independent datasets to add together.
+      </p>
+      <details>
+        <summary>Acquisition and OHLCV quality contracts</summary>
+        <p>
+          The historical V5 expansion recorded {n.expansionRestRequests} REST requests. The
+          on-demand worker applies bounded retries and acquisition windows, writes session-level
+          artifacts, verifies SHA-256 after transfer and shuts down on completion.
+        </p>
+        <ul>
+          {[
+            'Duplicate timestamp detection and chronological ordering',
+            'OHLC relationship and positive-price validation',
+            'Nonnegative volume and trading-session boundaries',
+            'Listing-history constraints and documented missing sessions',
+            'Source-dependent price conventions and historical/streaming reconciliation',
+          ].map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+        <p>
+          {format(v.metrics.find((m) => m.id === 'intradayCandles')!.value)} candles cover six
+          resolutions across {n.intradaySessions} sessions and {n.partitions} storage partitions.
+          They are not independent market events. Current constituents are used across history; a
+          complete point-in-time constituent universe is not established.
+        </p>
+      </details>
+    </section>
+    <section id="streaming">
+      <p class="eyebrow">05 / PERSISTENT INGESTION</p>
+      <h2>Keep the connection. Bound the work.</h2>
+      <p>
+        The long-lived Fargate collector subscribes to{' '}
+        {v.metrics.find((m) => m.id === 'streams')!.value} streams across the covered securities.
+        Persistent streaming and short-lived processing are different workloads.
+      </p>
+      <ol class="process-flow streaming-flow">
+        {v.streaming.map((x, i) => (
+          <li style={`--step:${i}`}>
+            <h3>{x}</h3>
+          </li>
+        ))}
+      </ol>
+      <div class="architecture-path">
+        Latest-state branch: Collector → DynamoDB → Lambda API → Application
+      </div>
+      <p class="small">
+        Illustrative system animation; no live market feed or polling is running on this portfolio.
+      </p>
+      <details>
+        <summary>Queueing, coordination and failure behavior</summary>
+        <p>
+          A bounded event queue, duplicate detection and five-second S3 micro-batches limit memory
+          and object-write overhead. DynamoDB updates are coalesced separately. Heartbeats and
+          duplicate-collector protection coordinate startup; reconnection is controlled and
+          collector lifetime is scheduled.
+        </p>
+        <p>
+          Backpressure can drop old unpersisted events and records the drop count. Events held in
+          memory before a micro-batch may be lost on abrupt failure. These controls do not imply
+          lossless ingestion.
+        </p>
+      </details>
+    </section>
+    <section id="mlops">
+      <p class="eyebrow">06 / MACHINE LEARNING ENGINEERING</p>
+      <h2>An auditable path from dataset to forecast.</h2>
+      <p>
+        Step Functions orchestrates bounded Lambda processing and container-based training and
+        inference. ECR stores versioned runtime images; S3 retains the datasets, features, numerical
+        JSON model artifacts and immutable releases. DynamoDB maintains locks and active pointers;
+        EventBridge initiates configured workflows.
+      </p>
+      <ol class="process-flow">
+        {v.workflow.map((x, i) => (
+          <li>
+            <button class="workflow-stage" data-ml-stage={i} aria-pressed={i === 0}>
+              {x}
+            </button>
+          </li>
+        ))}
+      </ol>
+      {v.workflowDetails.map((x, i) => (
+        <p class="finding-callout" data-ml-panel={i} hidden={i !== 0}>
+          {x}
+        </p>
+      ))}
+      <details>
+        <summary>Temporal evaluation and model selection</summary>
+        <div class="table-scroll">
+          <table class="schema-table">
+            <thead>
+              <tr>
+                <th>Partition</th>
+                <th>Start</th>
+                <th>End</th>
+              </tr>
+            </thead>
+            <tbody>
+              {v.split.map((x) => (
+                <tr>
+                  <td>{x.label}</td>
+                  <td>{x.start}</td>
+                  <td>{x.end}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Causal features use information through the forecast origin. Preprocessing is fitted on
+          training data; validation governs selection. The independent test remains separate. This
+          report does not establish a full multi-period walk-forward experiment.
+        </p>
+      </details>
+      <details>
+        <summary>
+          {n.algorithms} ML algorithms, {n.baselines} statistical baselines
+        </summary>
+        <div class="technology-groups">
+          {['Regression', 'Classification', 'Baseline'].map((k) => (
+            <div>
+              <h3>{k}</h3>
+              <ul>
+                {v.models
+                  .filter((m) => m.kind === k)
+                  .map((m) => (
+                    <li>
+                      {m.label} <code>{m.id}</code>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p>
+          Runtime equivalence checks compare the numerical JSON implementation with the fitted
+          estimator. Version and hash checks bind inference to the approved model artifact.
+        </p>
+      </details>
+      <details>
+        <summary>Immutable release · December 3, 2026</summary>
+        <p>
+          {n.eligibleSecurities} eligible securities × {n.horizons} horizons ×{' '}
+          {v.metrics.find((m) => m.id === 'registryEntries')!.value} entries produced{' '}
+          {format(v.metrics.find((m) => m.id === 'forecastRecords')!.value)} forecast records;{' '}
+          {n.selectedRecords} belong to selected models. VPL and TCX lacked sufficient training
+          history.
+        </p>
+        <p>
+          Each release retains forecast origin, data cutoff, dataset hash, model version and hash,
+          horizon, prediction values and maturity status. Previous releases remain preserved.
+          Delayed scoring waits for target outcomes; the cited release had not matured at the report
+          cutoff.
+        </p>
+      </details>
+    </section>
+    <section id="application">
+      <p class="eyebrow">07 / FINANCIAL ANALYTICS APPLICATION</p>
+      <h2>Historical context. Explicit live boundaries.</h2>
+      <p>
+        The bilingual React application has {n.modules} modules with light, dark and mobile
+        interfaces. Historical daily and weekly candles, six intraday resolutions and live-session
+        construction retain their source and price convention. Time-based pagination, backfill and
+        continuous chart navigation bound loading.
+      </p>
+      <p>
+        <strong>Eight timeframes:</strong> 1 minute · 3 minutes · 5 minutes · 15 minutes · 30
+        minutes · 1 hour · 1 day · 1 week.
+      </p>
+      <p>
+        <strong>Indicators:</strong> SMA20 · SMA50 · EMA12 · EMA26 · RSI14 · MACD · Bollinger Bands
+        · Volume.
+      </p>
+      <ProjectGallery />
+      <p class="small">
+        The gallery shows application behavior without distributing provider price records or
+        internal cloud identifiers.
+      </p>
+    </section>
+    <section id="security">
+      <p class="eyebrow">08 / SECURITY &amp; RELEASE ENGINEERING</p>
+      <h2>Trust boundaries are part of the design.</h2>
+      <div class="security-boundaries">
+        <div class="architecture-path">
+          Public boundary: Browser → HTTPS / CloudFront → read-only API → approved outputs
+        </div>
+        <div class="architecture-path">
+          Administrative boundary: Cognito → authorized routes → scoped IAM roles
+        </div>
+        <div class="architecture-path">
+          Private boundary: Secrets Manager · raw S3 · model artifacts · execution state
+        </div>
+      </div>
+      <ul>
+        {v.security.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+      <p>
+        Security controls are documented implementation evidence, not independent security
+        certification. Versioning protects previous objects; hashes verify bytes. Neither replaces
+        an independent backup or a regional recovery plan.
+      </p>
+      <h3>Detect → Diagnose → Correct → Verify</h3>
+      <p>
+        Infrastructure as code, pinned container images, deployment rollback and release
+        verification support operational debugging. The report preserves both corrected behavior and
+        the remaining verification scope.
+      </p>
+      {v.defects.map((x) => (
+        <details>
+          <summary>{x.problem}</summary>
+          <p>{x.correction}</p>
+          <p>
+            <strong>Verification:</strong> {x.verification}
+          </p>
+        </details>
+      ))}
+    </section>
+    <section id="experiments">
+      <p class="eyebrow">09 / OPERATIONAL EXPERIMENTS</p>
+      <h2>Measure the component. Keep its scope.</h2>
+      <OperationalExperiments />
+    </section>
+    <section id="benchmark">
+      <p class="eyebrow">10 / SCIENTIFIC HONESTY</p>
+      <h2>Benchmark First, Complexity Second</h2>
+      <p class="finding-callout">{v.benchmark.finding}</p>
+      <p>
+        <strong>Target:</strong> {v.benchmark.target}. {v.benchmark.units}
+      </p>
+      <table class="schema-table">
+        <thead>
+          <tr>
+            <th>Horizon</th>
+            <th>Random Walk MAE</th>
+            <th>Common test sample</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v.benchmark.rows.map((x) => (
+            <tr>
+              <td>{x.horizon}</td>
+              <td>{x.mae.toFixed(5)}</td>
+              <td>{format(x.n)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="small">
+        Retrospective independent-test results for the recorded split. No statistical superiority,
+        prospective forecast reliability or investment profitability is established.
+      </p>
+      <blockquote>
+        Forecasts are research outputs and do not constitute investment recommendations.
+      </blockquote>
+    </section>
+    <section id="technology">
+      <p class="eyebrow">11 / TECHNICAL STACK</p>
+      <h2>Engineering across the full system.</h2>
+      <div class="technology-groups">
+        {Object.entries(v.technologies).map(([name, items]) => (
+          <div>
+            <h3>{name}</h3>
+            <p>{items.join(' · ')}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section id="limitations">
+      <p class="eyebrow">12 / LIMITATIONS &amp; NEXT EVIDENCE</p>
+      <h2>A credible system keeps its limits visible.</h2>
+      <ul>
+        {p.limitations.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+      <details>
+        <summary>Cost model and budget outcome</summary>
+        <p>
+          Estimated recurring base cost: USD {v.cost.base.toFixed(2)}/month before free allowances
+          and credits, above the USD {v.cost.budget}/month budget. The estimate after regular free
+          allowances is USD {v.cost.afterAllowances.toFixed(2)}/month, conditional on allowances
+          being available.
+        </p>
+        <p>{v.cost.scope} The modeled cost is not an actual bill.</p>
+      </details>
+      <p class="small">
+        Source: December 2026 VNFinLake V5.0 coursework report, snapshot December 3; architecture,
+        data, evaluation and operational experiments. The original institutional report and private
+        operational records are retained privately.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href={p.repositoryUrl}>
+          Explore the repository ↗
+        </a>
+        <a class="text-link" href={url('projects/')}>
+          All engineering &amp; research projects ↗
+        </a>
+      </div>
+    </section>
+  </div>
+</Layout>

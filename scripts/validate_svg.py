@@ -8,7 +8,7 @@ NS = "{http://www.w3.org/2000/svg}"
 
 
 def validate(root=ROOT):
-    paths = sorted((root / "assets" / "github").glob("*.svg"))
+    paths = sorted((root / "assets" / "github").glob("*.svg")) + sorted((root / "public" / "projects").rglob("*.svg"))
     errors = []
     required = {"hero-light.svg", "hero-dark.svg", "research-identity.svg", "research-pillars.svg", "research-tracks.svg", "research-alignment.svg", "research-progression.svg", "publications-header.svg", "tech-stack.svg", "research-infrastructure.svg", "academic-background.svg", "footer.svg"} | {f"publication-{i:02}.svg" for i in range(1, 6)}
     missing = required - {p.name for p in paths}

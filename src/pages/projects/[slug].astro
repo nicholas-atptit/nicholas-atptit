@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { projects, publications, url } from '../../lib/content';
+import ProjectIllustration from '../../components/projects/ProjectIllustration.astro';
+import marketlab from '../../../data/projects/marketlab-vn30.json';
 export function getStaticPaths() {
   return projects
-    .filter((p) => p.publicVisibility)
+    .filter((p) => p.publicVisibility && p.id !== 'vnfinlake')
     .map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
 }
 type Project = (typeof projects)[number];
@@ -21,6 +23,25 @@ const { project: p } = Astro.props;
     <p class="eyebrow">{p.category}</p>
     <h1>{p.title}</h1>
     <p class="page-deck">{p.summary}</p>
+    <p>
+      <strong>{p.role}</strong> · {p.year}
+    </p>
+    {p.projectCode && <p class="mono">{p.projectCode}</p>}
+    {p.supervisor && <p>Academic supervisor: {p.supervisor}</p>}
+    {p.institution && (
+      <p>
+        {p.institution} · {p.faculty}
+      </p>
+    )}
+    {p.repositoryUrl && (
+      <p>
+        <a class="button primary" href={p.repositoryUrl}>
+          GitHub repository ↗
+        </a>
+      </p>
+    )}
+    {p.technologies && <p class="project-stack">{p.technologies.join(' · ')}</p>}
+    <ProjectIllustration id={p.id} />
     <div class="tags">
       <span>{p.status}</span>
       {p.pillars.map((x) => (
@@ -65,11 +86,68 @@ const { project: p } = Astro.props;
             <li>{x}</li>
           ))}
         </ul>
-
       </section>
       <section id="section-3">
         <p class="eyebrow">03 / ARCHITECTURE</p>
         <h2>From inputs to evidence</h2>
+        {p.id === 'marketlab-vn30' && (
+          <details class="erd-details">
+            <summary>Expand the relational model — all 13 tables</summary>
+            <div class="table-scroll">
+              <table class="schema-table">
+                <thead>
+                  <tr>
+                    <th>Table</th>
+                    <th>Key / relationship</th>
+                    <th>Responsibility</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {marketlab.tables.map((t) => (
+                    <tr>
+                      <td>{t.name}</td>
+                      <td>{t.key}</td>
+                      <td>{t.role}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h3>Foreign-key relationships</h3>
+            <ul class="erd-relations">
+              {marketlab.relationships.map((r) => (
+                <li>
+                  <strong>{r.parent}</strong> <span class="mono">{r.cardinality}</span>{' '}
+                  <strong>{r.child}</strong>
+                </li>
+              ))}
+            </ul>
+            <p>
+              Composite foreign keys connect dataset-specific calendars, prices, runs and origins.
+              TargetDate belongs to ForecastOrigin rather than being repeated in each Prediction.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026/blob/main/docs/diagrams/marketlab_erd.svg"
+            >
+              Full documented ERD ↗
+            </a>
+          </details>
+        )}
+        {p.id === 'ris-6g' && (
+          <p class="finding-callout">
+            Conceptual illustration and literature synthesis. The RIS-NOMA case study discusses
+            imperfect CSI, surface size and transmit-power trade-offs; these are not independent
+            experimental results.
+          </p>
+        )}
+        {p.id === 'radarbase-kubernetes' && (
+          <p class="finding-callout">
+            Proposed infrastructure layers: Kubernetes orchestration; Helm deployment; LabBox LAN
+            DNS; internal TLS and private Root CA; offline artifact availability. Planned acceptance
+            tests are distinct from completed implementation.
+          </p>
+        )}
         <figure class="architecture-diagram">
           <ol>
             {p.architecture.map((x, i) => (
@@ -111,8 +189,9 @@ const { project: p } = Astro.props;
           </ul>
         ) : (
           <p>
-            The case study describes the research design and evaluation framework. Experimental scope
-            alone does not establish predictive performance, statistical significance or investment returns.
+            The case study describes the research design and evaluation framework. Experimental
+            scope alone does not establish predictive performance, statistical significance or
+            investment returns.
           </p>
         )}
         <ul>

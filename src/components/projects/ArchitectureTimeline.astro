@@ -1,0 +1,27 @@
+---
+import { vnfinlake as v } from '../../lib/content';
+---
+
+<div class="version-explorer" data-version-explorer>
+  <div
+    class="engineering-controls timeline-controls"
+    role="group"
+    aria-label="Select architecture version"
+  >
+    {v.evolution.map((e, i) => (
+      <button data-version={i} aria-pressed={i === 3}>
+        <span>{e.version}</span>
+        <small>{e.location}</small>
+      </button>
+    ))}
+  </div>
+  {v.evolution.map((e, i) => (
+    <article data-version-panel={i} hidden={i !== 3} class="version-panel">
+      <p class="mono eyebrow">{e.location}</p>
+      <h3>{e.title}</h3>
+      <p>{e.summary}</p>
+      <p class="version-scope">{e.scope}</p>
+      <p class="small muted">{e.limit}</p>
+    </article>
+  ))}
+</div>

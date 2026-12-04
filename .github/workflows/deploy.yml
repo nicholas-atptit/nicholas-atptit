@@ -45,6 +45,8 @@ jobs:
       - run: npm run cv
       - run: npm run links
       - run: npm run test:release
+      - run: npm run test:engineering
+      - run: npm run test:privacy
       - run: npm test
       - run: npm run test:consistency
       - uses: actions/upload-pages-artifact@v3

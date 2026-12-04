@@ -1,0 +1,79 @@
+---
+import { projects, vnfinlake as v, url } from '../../lib/content';
+import MetricGrid from './MetricGrid.astro';
+const p = projects.find((p) => p.flagship)!;
+---
+
+<section class="section flagship" aria-labelledby="flagship-title">
+  <div class="engineering-masthead">
+    <p class="eyebrow">FLAGSHIP ENGINEERING PROJECT</p>
+    <span class="mono">2026 / {p.version}</span>
+  </div>
+  <div class="flagship-heading">
+    <h2 id="flagship-title">
+      VNFinLake
+      <span>
+        Financial data.
+        <br />
+        <em>Engineered end to end.</em>
+      </span>
+    </h2>
+    <div>
+      <p class="eyebrow">{p.role}</p>
+      <p class="project-lede">{p.summary}</p>
+      <p class="small muted">{p.status} · PTIT</p>
+      <div class="hero-actions">
+        <a class="button primary" href={url('projects/vnfinlake/')}>
+          View case study ↗
+        </a>
+        <a class="text-link" href={p.repositoryUrl}>
+          GitHub repository ↗
+        </a>
+        {p.applicationAvailable && (
+          <a class="text-link" href={p.applicationUrl}>
+            Live application ↗
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+  <a
+    class="flagship-graphic"
+    href={url('projects/vnfinlake/#architecture')}
+    aria-label="Explore the Hanoi–Singapore architecture"
+  >
+    <img
+      src={url('projects/vnfinlake/vnfinlake-architecture.svg')}
+      alt="Historical REST acquisition in Hanoi Local Zone and persistent streaming in Singapore converge on a private data lake and auditable machine learning releases."
+      width="1200"
+      height="520"
+      loading="lazy"
+    />
+  </a>
+  <MetricGrid />
+  <div class="flagship-interface">
+    <div>
+      <p class="eyebrow">THE APPLICATION / BENCHMARK-AWARE DESIGN</p>
+      <h3>A visible contract between models and evidence.</h3>
+      <p>
+        The interface keeps machine learning algorithms and statistical baselines in one inspectable
+        registry. Forecast unavailability stays explicit.
+      </p>
+      <a class="text-link" href={url('projects/vnfinlake/#application')}>
+        View the application gallery ↗
+      </a>
+    </div>
+    <figure>
+      <a href={url('projects/vnfinlake/#application')}>
+        <img
+          src={url(v.screenshots[0].src)}
+          alt="VNFinLake application model registry, with algorithms and baselines labeled separately"
+          width={v.screenshots[0].width}
+          height={v.screenshots[0].height}
+          loading="lazy"
+        />
+      </a>
+      <figcaption>Application interface · December 3, 2026</figcaption>
+    </figure>
+  </div>
+</section>

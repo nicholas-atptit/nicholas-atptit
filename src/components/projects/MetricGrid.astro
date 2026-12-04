@@ -1,0 +1,14 @@
+---
+import { vnfinlake as v } from '../../lib/content';
+---
+
+<div class="engineering-metrics">
+  {v.metrics.map((m) => (
+    <div data-engineering-metric={m.id}>
+      <strong>{m.value.toLocaleString('en-US')}</strong>
+      <span>{m.label}</span>
+      <small>{m.scope}</small>
+    </div>
+  ))}
+</div>
+<p class="small mono snapshot-caption">{v.snapshotLabel} · Historical implementation evidence</p>

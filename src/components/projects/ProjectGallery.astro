@@ -1,0 +1,35 @@
+---
+import { vnfinlake as v, url } from '../../lib/content';
+---
+
+<div class="project-gallery">
+  <p class="small">
+    Application interface documentation · December 3, 2026. Select an image for a larger view.
+  </p>
+  <div class="gallery-grid">
+    {v.screenshots.map((s, i) => (
+      <figure>
+        <button
+          class="gallery-open"
+          data-gallery-open={`gallery-${i}`}
+          aria-label={`Enlarge ${s.title}`}
+        >
+          <img src={url(s.src)} alt={s.title} width={s.width} height={s.height} loading="lazy" />
+        </button>
+        <figcaption>
+          <strong>{s.title}</strong>
+          <br />
+          {s.caption}
+        </figcaption>
+        <dialog id={`gallery-${i}`} class="gallery-dialog">
+          <button data-gallery-close class="button secondary" autofocus>
+            Close image
+          </button>
+          <h3>{s.title}</h3>
+          <img src={url(s.src)} alt={s.title} width={s.width} height={s.height} loading="lazy" />
+          <p>{s.caption}</p>
+        </dialog>
+      </figure>
+    ))}
+  </div>
+</div>

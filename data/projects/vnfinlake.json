@@ -1,0 +1,674 @@
+{
+  "projectId": "vnfinlake",
+  "version": "V5.0",
+  "sourceTag": "v5.0.0",
+  "snapshotDate": "2026-12-03",
+  "snapshotLabel": "System snapshot — December 3, 2026",
+  "metrics": [
+    {
+      "id": "securities",
+      "value": 30,
+      "label": "VN30 securities",
+      "scope": "market-data coverage"
+    },
+    {
+      "id": "intradayCandles",
+      "value": 703868,
+      "label": "intraday candles",
+      "scope": "six resolutions; 64 sessions"
+    },
+    {
+      "id": "releaseDatasetRows",
+      "value": 48644,
+      "label": "validated release-dataset rows",
+      "scope": "December 3 forecast dataset"
+    },
+    {
+      "id": "streams",
+      "value": 183,
+      "label": "WebSocket streams",
+      "scope": "30 securities"
+    },
+    {
+      "id": "registryEntries",
+      "value": 16,
+      "label": "models and baselines",
+      "scope": "11 ML algorithms + 5 baselines"
+    },
+    {
+      "id": "forecastRecords",
+      "value": 1792,
+      "label": "forecast records",
+      "scope": "28 eligible securities × 4 horizons × 16 entries"
+    }
+  ],
+  "secondaryMetrics": {
+    "acquiredDaily": 48620,
+    "initialValidated": 48614,
+    "invalidBars": 6,
+    "intradaySessions": 64,
+    "partitions": 720,
+    "algorithms": 11,
+    "baselines": 5,
+    "horizons": 4,
+    "eligibleSecurities": 28,
+    "selectedRecords": 112,
+    "timeframes": 8,
+    "modules": 8,
+    "schedules": 4,
+    "expansionRestRequests": 690
+  },
+  "overview": "The architecture combines AWS Hanoi Local Zone and the Singapore Region, separating historical REST acquisition from persistent WebSocket streaming according to observed provider connectivity. It combines IaaS, serverless containers, functions, managed storage, workflow orchestration and CDN delivery.",
+  "evolution": [
+    {
+      "version": "V1–V3",
+      "location": "Sydney · ap-southeast-2",
+      "title": "Historical serverless prototype",
+      "summary": "CSV ingestion, private S3, Lambda validation and analytics, FastAPI, API Gateway and React; later extended with ML workflows.",
+      "scope": "10 securities · 7,480 historical observations",
+      "limit": "No continuous real-time ingestion; REST connection timeouts under tested cloud conditions."
+    },
+    {
+      "version": "V4",
+      "location": "Singapore · ap-southeast-1",
+      "title": "Persistent streaming",
+      "summary": "Regional migration and an ECS Fargate streaming collector expanded the operational architecture. Organization-level regional constraints were resolved through authorized administration.",
+      "scope": "Regional migration and streaming infrastructure",
+      "limit": "Singapore REST requests still timed out in the connectivity experiments."
+    },
+    {
+      "version": "V4.2",
+      "location": "Singapore + Hanoi Local Zone",
+      "title": "Separate acquisition workloads",
+      "summary": "An on-demand Hanoi EC2 worker acquired historical REST data; streaming and core services remained in Singapore.",
+      "scope": "Localized REST acquisition and historical intraday ingestion",
+      "limit": "Hanoi Local Zone is an extension of Singapore, not a second Region."
+    },
+    {
+      "version": "V5.0",
+      "location": "Hanoi–Singapore",
+      "title": "Integrated financial infrastructure",
+      "summary": "Expanded market coverage, multi-resolution data, an ML benchmark registry, immutable forecasts and a bilingual application with security and recovery mechanisms.",
+      "scope": "30 securities · 183 streams · 16 models and baselines",
+      "limit": "Scheduled primary EOD after fixes remained unobserved at the report cutoff."
+    }
+  ],
+  "connectivity": [
+    {
+      "location": "Vietnam workstation",
+      "result": "HTTP 200"
+    },
+    {
+      "location": "Hanoi Local Zone EC2",
+      "result": "HTTP 200"
+    },
+    {
+      "location": "Tested Singapore Fargate / Lambda",
+      "result": "Connection timeout"
+    },
+    {
+      "location": "Tested Sydney Lambda",
+      "result": "Connection timeout"
+    }
+  ],
+  "explorer": [
+    {
+      "id": "rest",
+      "label": "Historical REST",
+      "description": "DNSE REST → on-demand EC2 in Hanoi Local Zone → verified artifacts in Singapore S3. The worker shuts down after acquisition; it is not the application server."
+    },
+    {
+      "id": "stream",
+      "label": "Live WebSocket",
+      "description": "DNSE WebSocket → long-lived ECS Fargate collector → validation, bounded queue and micro-batches → S3. A separate branch updates DynamoDB latest state."
+    },
+    {
+      "id": "lake",
+      "label": "Data lake",
+      "description": "Private S3 layers retain raw observations, curated data, validated datasets, features, models, immutable releases and reports with manifest lineage."
+    },
+    {
+      "id": "ml",
+      "label": "Machine learning",
+      "description": "EventBridge initiates Step Functions; bounded Lambda stages and ECR container images support quality checks, training, runtime verification and inference."
+    },
+    {
+      "id": "api",
+      "label": "API delivery",
+      "description": "CloudFront serves the React application and routes public reads through API Gateway and Lambda to approved S3 and DynamoDB data."
+    },
+    {
+      "id": "security",
+      "label": "Security",
+      "description": "Separate IAM roles, Secrets Manager, private S3, OAC and Cognito protect data and administrative routes. EC2 uses Systems Manager and IMDSv2 without public SSH."
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery",
+      "description": "S3 versions and SHA-256 checks support object recovery. Previous-release pointers preserve history; full-platform and regional recovery were not tested."
+    }
+  ],
+  "nodes": [
+    {
+      "title": "DNSE REST",
+      "sub": "Historical acquisition",
+      "flows": [
+        "rest"
+      ]
+    },
+    {
+      "title": "EC2 · Hanoi Local Zone",
+      "sub": "ap-southeast-1-han-1a · on demand",
+      "flows": [
+        "rest",
+        "security"
+      ]
+    },
+    {
+      "title": "DNSE WebSocket",
+      "sub": "Persistent market-event ingestion",
+      "flows": [
+        "stream"
+      ]
+    },
+    {
+      "title": "ECS Fargate · Singapore",
+      "sub": "Validation → bounded queue → micro-batch",
+      "flows": [
+        "stream",
+        "security"
+      ]
+    },
+    {
+      "title": "Amazon S3",
+      "sub": "Private data lake · versioned artifacts",
+      "flows": [
+        "rest",
+        "stream",
+        "lake",
+        "ml",
+        "api",
+        "security",
+        "recovery"
+      ]
+    },
+    {
+      "title": "DynamoDB",
+      "sub": "Latest state · locks · active pointers",
+      "flows": [
+        "stream",
+        "ml",
+        "api",
+        "recovery"
+      ]
+    },
+    {
+      "title": "Step Functions + Lambda",
+      "sub": "Processing · training · inference",
+      "flows": [
+        "ml",
+        "rest"
+      ]
+    },
+    {
+      "title": "EventBridge + ECR",
+      "sub": "Schedules · versioned container images",
+      "flows": [
+        "ml"
+      ]
+    },
+    {
+      "title": "CloudFront → API Gateway",
+      "sub": "HTTPS · public read-only delivery",
+      "flows": [
+        "api",
+        "security"
+      ]
+    },
+    {
+      "title": "IAM · Cognito · Secrets Manager",
+      "sub": "Identity and access boundaries",
+      "flows": [
+        "security"
+      ]
+    },
+    {
+      "title": "React application",
+      "sub": "Bilingual visualization and analytics",
+      "flows": [
+        "api"
+      ]
+    },
+    {
+      "title": "CloudWatch + version recovery",
+      "sub": "Observability · scoped recovery",
+      "flows": [
+        "recovery",
+        "security"
+      ]
+    }
+  ],
+  "lake": [
+    {
+      "title": "Raw observations",
+      "description": "Original REST windows and WebSocket events retain source timestamps and quality context."
+    },
+    {
+      "title": "Curated market data",
+      "description": "Normalize price conventions and sessions; identify duplicates and OHLCV violations."
+    },
+    {
+      "title": "Validated datasets",
+      "description": "Admit only eligible observations; record source, calendar and dataset hashes."
+    },
+    {
+      "title": "Feature artifacts",
+      "description": "Causal indicators retain feature schema and temporal cutoff."
+    },
+    {
+      "title": "Model artifacts",
+      "description": "Numerical JSON, model hashes and runtime equivalence checks."
+    },
+    {
+      "title": "Forecast releases",
+      "description": "Conditional writes, immutable forecasts and versioned pointers to previous releases."
+    },
+    {
+      "title": "Quality & operational reports",
+      "description": "Validation, reconciliation and operational evidence retain measurement scope."
+    }
+  ],
+  "streaming": [
+    "DNSE WebSocket",
+    "ECS Fargate",
+    "Event validation",
+    "Bounded queue",
+    "5-second micro-batching",
+    "S3 raw storage"
+  ],
+  "workflow": [
+    "Execution lock",
+    "Trading session determination",
+    "Data acquisition",
+    "Data processing",
+    "Quality gates",
+    "Dataset merge",
+    "Feature construction",
+    "Model training",
+    "Runtime equivalence verification",
+    "Model approval",
+    "Inference",
+    "Immutable forecast release",
+    "Matured forecast scoring"
+  ],
+  "split": [
+    {
+      "label": "Training",
+      "start": "January 2, 2020",
+      "end": "February 26, 2024"
+    },
+    {
+      "label": "Validation",
+      "start": "February 27, 2024",
+      "end": "March 11, 2025"
+    },
+    {
+      "label": "Calibration",
+      "start": "March 12, 2025",
+      "end": "November 17, 2025"
+    },
+    {
+      "label": "Independent test",
+      "start": "November 18, 2025",
+      "end": "December 3, 2026"
+    }
+  ],
+  "models": [
+    {
+      "id": "ridge",
+      "label": "Ridge",
+      "kind": "Regression"
+    },
+    {
+      "id": "elastic_net",
+      "label": "Elastic Net",
+      "kind": "Regression"
+    },
+    {
+      "id": "random_forest",
+      "label": "Random Forest",
+      "kind": "Regression"
+    },
+    {
+      "id": "xgboost_regressor",
+      "label": "XGBoost Regressor",
+      "kind": "Regression"
+    },
+    {
+      "id": "extra_trees_regressor",
+      "label": "Extra Trees Regressor",
+      "kind": "Regression"
+    },
+    {
+      "id": "hist_gradient_boosting_regressor",
+      "label": "Histogram Gradient Boosting",
+      "kind": "Regression"
+    },
+    {
+      "id": "huber_regressor",
+      "label": "Huber Regressor",
+      "kind": "Regression"
+    },
+    {
+      "id": "logistic_regression",
+      "label": "Logistic Regression",
+      "kind": "Classification"
+    },
+    {
+      "id": "xgboost_classifier",
+      "label": "XGBoost Classifier",
+      "kind": "Classification"
+    },
+    {
+      "id": "mlp_classifier",
+      "label": "Multilayer Perceptron",
+      "kind": "Classification"
+    },
+    {
+      "id": "gaussian_naive_bayes",
+      "label": "Gaussian Naive Bayes",
+      "kind": "Classification"
+    },
+    {
+      "id": "random_walk",
+      "label": "Random Walk",
+      "kind": "Baseline"
+    },
+    {
+      "id": "historical_mean",
+      "label": "Historical Mean",
+      "kind": "Baseline"
+    },
+    {
+      "id": "historical_drift",
+      "label": "Historical Drift",
+      "kind": "Baseline"
+    },
+    {
+      "id": "majority_class",
+      "label": "Majority Class",
+      "kind": "Baseline"
+    },
+    {
+      "id": "class_frequency",
+      "label": "Class Frequency",
+      "kind": "Baseline"
+    }
+  ],
+  "benchmark": {
+    "target": "Simple return: close at target session / close at forecast origin − 1",
+    "units": "MAE in dimensionless return units; 0.01 equals one percentage point of return.",
+    "rows": [
+      {
+        "horizon": "T+1",
+        "mae": 0.0153,
+        "n": 7219
+      },
+      {
+        "horizon": "T+5",
+        "mae": 0.03545,
+        "n": 7107
+      },
+      {
+        "horizon": "T+10",
+        "mae": 0.05017,
+        "n": 6967
+      },
+      {
+        "horizon": "T+20",
+        "mae": 0.07194,
+        "n": 6687
+      }
+    ],
+    "finding": "Random Walk achieved the lowest independent-test regression MAE at all four horizons. Complex models did not consistently outperform the statistical baselines. A reliable evaluation infrastructure preserves negative findings."
+  },
+  "latency": [
+    {
+      "label": "Provider → collector",
+      "unit": "ms",
+      "p50": 48,
+      "p95": 89,
+      "n": 3301,
+      "definition": "Collector receive timestamp minus provider timestamp."
+    },
+    {
+      "label": "Collector → state write",
+      "unit": "s",
+      "p50": 1.0,
+      "p95": 1.9,
+      "n": 3301,
+      "definition": "DynamoDB write timestamp minus collector receipt, using AWS clocks."
+    },
+    {
+      "label": "API response duration",
+      "unit": "ms",
+      "p50": 189,
+      "p95": 900,
+      "n": 236,
+      "definition": "Request sent to response fully received on one workstation."
+    },
+    {
+      "label": "Event age at API generation",
+      "unit": "s",
+      "p50": 3.3,
+      "p95": 7.0,
+      "n": 3301,
+      "definition": "Lambda generated-at timestamp minus provider timestamp."
+    },
+    {
+      "label": "Browser display age · FPT",
+      "unit": "s",
+      "p50": 9.2,
+      "p95": 14.5,
+      "n": 36,
+      "definition": "Observed price-text change minus latest received provider timestamp; one security, 12 minutes, unsynchronized client clock."
+    }
+  ],
+  "collectorRecovery": [
+    {
+      "label": "New-task startup to subscription",
+      "seconds": 19.7
+    },
+    {
+      "label": "Total service interruption",
+      "seconds": 117
+    },
+    {
+      "label": "Storage gap",
+      "seconds": 65
+    },
+    {
+      "label": "New-task request to durable object",
+      "seconds": 29
+    }
+  ],
+  "objectRecovery": [
+    {
+      "size": "4 KiB",
+      "bytes": 4096,
+      "seconds": 0.15
+    },
+    {
+      "size": "10 MiB",
+      "bytes": 10485760,
+      "seconds": 1.16
+    },
+    {
+      "size": "50 MiB",
+      "bytes": 52428800,
+      "seconds": 5.36
+    }
+  ],
+  "schedules": [
+    {
+      "name": "Collector startup",
+      "time": "08:45 · weekdays",
+      "state": "Enabled; natural post-fix startup not yet observed"
+    },
+    {
+      "name": "Primary EOD",
+      "time": "15:30 · weekdays",
+      "state": "Initial scheduled execution failed; post-fix scheduled success not yet observed"
+    },
+    {
+      "name": "Evening reconciliation",
+      "time": "18:00 · weekdays",
+      "state": "Scheduled execution succeeded; skipped Hanoi acquisition and retraining branches"
+    },
+    {
+      "name": "Weekly retraining",
+      "time": "20:00 · Saturday",
+      "state": "Enabled; natural execution not yet observed"
+    }
+  ],
+  "cost": {
+    "base": 16.89,
+    "budget": 15,
+    "afterAllowances": 11.69,
+    "unit": "USD/month",
+    "scope": "Modeled recurring base cost, December 3, 2026; before regular free allowances and credits. No representative long-term settled bill."
+  },
+  "defects": [
+    {
+      "problem": "Incompatible container image manifest",
+      "correction": "Built a compatible, versioned Lambda image; CloudFormation rollback preserved the previous stack.",
+      "verification": "Corrected deployment and subsequent model runs."
+    },
+    {
+      "problem": "Incorrect cross-service IAM resource references",
+      "correction": "Corrected scoped permissions for collector scheduling and REST orchestration.",
+      "verification": "Manual corrective runs; natural collector startup still awaited."
+    },
+    {
+      "problem": "WebSocket subscription limit and stale coordination state",
+      "correction": "Reduced subscription plan to 183 streams and bounded the STARTING coordination window.",
+      "verification": "Collector confirmed 183 streams in the controlled restart."
+    },
+    {
+      "problem": "EC2 repeat-start initialization",
+      "correction": "A boot-time service runs acquisition and shuts the worker down after completion.",
+      "verification": "Observed on the existing worker during manual acquisition; new-instance template not exercised."
+    },
+    {
+      "problem": "Workflow paths, feature size and inference capacity",
+      "correction": "Corrected state references and raised measured size/runtime limits.",
+      "verification": "Training and release established across multiple manual runs; complete scheduled primary EOD remained unobserved."
+    },
+    {
+      "problem": "API cold-start archive loading",
+      "correction": "Added a bounded session snapshot restore path.",
+      "verification": "Report remeasurement: approximately 2.2 seconds cold and 0.25 seconds warm; scoped to that endpoint."
+    }
+  ],
+  "security": [
+    "Private S3; Block Public Access; SSE-S3; Versioning",
+    "CloudFront Origin Access Control; HTTPS",
+    "Least-privilege IAM; separate execution roles",
+    "Secrets Manager; Cognito-protected administrative routes",
+    "Public read-only APIs; restricted ingress",
+    "Systems Manager administration; IMDSv2"
+  ],
+  "technologies": {
+    "Cloud": [
+      "Amazon EC2",
+      "AWS Local Zones",
+      "Amazon ECS Fargate",
+      "Amazon S3",
+      "Amazon DynamoDB",
+      "AWS Lambda",
+      "AWS Step Functions",
+      "Amazon API Gateway",
+      "Amazon EventBridge Scheduler",
+      "Amazon CloudFront",
+      "Amazon Cognito",
+      "Amazon CloudWatch",
+      "AWS IAM",
+      "AWS Secrets Manager",
+      "Amazon ECR",
+      "Amazon VPC",
+      "AWS SAM",
+      "AWS CloudFormation",
+      "AWS Systems Manager"
+    ],
+    "Software": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Pydantic",
+      "boto3",
+      "Docker",
+      "Git/GitHub",
+      "pytest",
+      "Vitest",
+      "Playwright"
+    ],
+    "Data": [
+      "REST APIs",
+      "WebSocket",
+      "Data lakes",
+      "Event-driven architecture",
+      "Data validation",
+      "Data provenance",
+      "Immutable data artifacts",
+      "SHA-256 integrity verification",
+      "Versioned datasets",
+      "Streaming data processing"
+    ],
+    "MLOps": [
+      "scikit-learn",
+      "NumPy",
+      "SciPy",
+      "XGBoost",
+      "Temporal validation",
+      "Benchmark design",
+      "Feature engineering",
+      "Model artifact management",
+      "Model runtime verification",
+      "Workflow orchestration",
+      "Forecast release management"
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "projects/vnfinlake/model-registry.png",
+      "title": "Model evaluation interface",
+      "caption": "Original embedded application image, December 3, 2026: registry of 11 ML algorithms and five baselines. Interface documentation; no performance values.",
+      "width": 1900,
+      "height": 1358
+    },
+    {
+      "src": "projects/vnfinlake/forecast-eligibility.png",
+      "title": "Explicit forecast unavailability",
+      "caption": "Original embedded application image, December 3, 2026: VPL and TCX have no forecast in this release. Data absence remains visible.",
+      "width": 1614,
+      "height": 470
+    }
+  ],
+  "workflowDetails": [
+    "Acquire a DynamoDB execution lease so overlapping workflows cannot publish concurrently.",
+    "Determine the expected trading session before acquiring and merging observations.",
+    "Acquire historical REST artifacts through the Hanoi worker; validate source availability.",
+    "Normalize observations and preserve source-dependent price conventions.",
+    "Reject duplicate keys, incorrect hashes, invalid OHLCV and unexplained missing sessions.",
+    "Merge eligible session records into a versioned dataset with a content hash.",
+    "Construct causal features using information available through the forecast origin.",
+    "Train the registry at four horizons using chronological partitions and bounded concurrency.",
+    "Verify deployed runtime identity and numerical JSON prediction equivalence.",
+    "Approve model artifacts using selection rules and lineage checks before inference.",
+    "Generate forecasts only for eligible securities using the approved model and dataset versions.",
+    "Write immutable forecast artifacts and update versioned active pointers while retaining previous releases.",
+    "Score only forecasts whose target outcomes have matured; retain unavailable labels explicitly."
+  ]
+}

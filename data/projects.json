@@ -55,7 +55,13 @@
       "paper-04"
     ],
     "publicVisibility": true,
-    "year": 2026
+    "year": 2026,
+    "classifications": [
+      "Financial Research"
+    ],
+    "role": "Researcher",
+    "technologies": [],
+    "flagship": false
   },
   {
     "id": "vn30-benchmark",
@@ -110,7 +116,13 @@
       "paper-03"
     ],
     "publicVisibility": true,
-    "year": 2026
+    "year": 2026,
+    "classifications": [
+      "Financial Research"
+    ],
+    "role": "Researcher",
+    "technologies": [],
+    "flagship": false
   },
   {
     "id": "pit-benchmark",
@@ -163,7 +175,13 @@
       "paper-02"
     ],
     "publicVisibility": true,
-    "year": 2026
+    "year": 2026,
+    "classifications": [
+      "Financial Research"
+    ],
+    "role": "Researcher",
+    "technologies": [],
+    "flagship": false
   },
   {
     "id": "event-registry",
@@ -217,6 +235,323 @@
       "paper-05"
     ],
     "publicVisibility": true,
-    "year": 2026
+    "year": 2026,
+    "classifications": [
+      "Financial Research"
+    ],
+    "role": "Researcher",
+    "technologies": [],
+    "flagship": false
+  },
+  {
+    "id": "vnfinlake",
+    "slug": "vnfinlake",
+    "title": "VNFinLake — Cloud-Native Financial Data & Machine Learning Platform",
+    "category": "Cloud Computing & Data Engineering",
+    "status": "University Coursework Project — Cloud Computing",
+    "role": "End-to-End System Architect & Developer",
+    "summary": "An integrated AWS platform for historical and streaming market data, validated datasets, financial analytics, machine learning orchestration and immutable forecast releases.",
+    "classifications": [
+      "Flagship Engineering",
+      "Cloud Computing",
+      "Coursework",
+      "Data Engineering",
+      "Software Engineering"
+    ],
+    "technologies": [
+      "AWS",
+      "Python",
+      "React",
+      "TypeScript",
+      "Docker",
+      "AWS SAM",
+      "Step Functions",
+      "ECS Fargate"
+    ],
+    "flagship": true,
+    "year": 2026,
+    "institution": "Posts and Telecommunications Institute of Technology (PTIT)",
+    "faculty": "Faculty of Telecommunications 1",
+    "problem": "Financial data systems must preserve timestamps, price conventions and lineage while operating across provider connectivity constraints and bounded cloud resources.",
+    "motivation": "Trustworthy financial learning depends on the infrastructure that acquires, validates, versions and evaluates its inputs.",
+    "question": "How can an auditable financial data and learning platform be built and evaluated under real connectivity, runtime and cost constraints?",
+    "scope": [
+      "30 VN30 securities; system snapshot December 3, 2026",
+      "Historical daily and multi-resolution intraday data",
+      "Four forecast horizons; 11 machine learning algorithms and five baselines"
+    ],
+    "architecture": [
+      "Localized REST acquisition in Hanoi",
+      "Persistent WebSocket collection in Singapore",
+      "Private layered S3 data lake",
+      "Quality gates and temporal evaluation",
+      "Immutable forecast releases",
+      "Read-only API and bilingual application"
+    ],
+    "methodology": [
+      "Separate REST acquisition from persistent streaming according to measured network reachability.",
+      "Validate timestamps, OHLCV relationships and dataset lineage; preserve flagged originals.",
+      "Select models on chronological validation data and preserve independent-test baseline results."
+    ],
+    "evaluation": [
+      "Four component and operational experiments, recorded December 3, 2026.",
+      "Runtime equivalence verification of numerical JSON model artifacts."
+    ],
+    "findings": [
+      "Random Walk had the lowest independent-test regression MAE at all four horizons.",
+      "Browser display age p95 was 14.5 seconds, above the 10-second target."
+    ],
+    "limitations": [
+      "Current-constituent universe selection introduces survivorship and selection limitations.",
+      "Single-provider dependence and 64-session historical intraday coverage.",
+      "Browser freshness target not fully met; small, unsynchronized browser sample.",
+      "Primary scheduled EOD after fixes, natural collector startup and weekly retraining were not fully observed at the report cutoff.",
+      "No region-level disaster recovery test or full-system recovery benchmark.",
+      "Limited Lambda concurrency; no formal statistical forecast-comparison test or rolling multi-period validation.",
+      "Modeled cost uncertainty; no representative long-term settled bill."
+    ],
+    "reproducibility": "Content-addressed datasets, model hashes, numerical JSON artifacts, immutable forecast releases and versioned infrastructure retain the chain from input to output.",
+    "availability": "Application and source repository are linked separately. Financial datasets and private operational evidence are not distributed here.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D",
+      "B"
+    ],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "version": "V5.0",
+    "academicTitle": "Design and Implementation of an AWS-Based System for Financial Market Data Acquisition, Storage, Processing, Analytics and Forecasting",
+    "course": "Cloud Computing",
+    "courseCode": "TEL1447",
+    "supervisor": "Pham Hung — Phạm Hùng",
+    "repositoryUrl": "https://github.com/nicholas-atptit/btl-AWS",
+    "applicationUrl": "https://d14bruohc2b0ht.cloudfront.net/",
+    "applicationAvailable": true,
+    "metricsSnapshotDate": "2026-12-03",
+    "contribution": "Designed and implemented the complete technical system end-to-end, spanning cloud infrastructure, historical and streaming data pipelines, backend services, machine learning orchestration, frontend development, security controls, deployment and operational testing.",
+    "cvBullets": [
+      "Designed and implemented an end-to-end AWS financial data platform integrating historical REST acquisition and real-time WebSocket streaming across Hanoi Local Zone and Singapore.",
+      "Built layered data lake storage, data-quality validation and reproducible processing for 30 VN30 securities.",
+      "Implemented cloud-orchestrated machine learning, runtime verification and immutable forecast releases.",
+      "Developed a bilingual financial analytics application with historical and live visualization, model comparison and operational monitoring.",
+      "Implemented infrastructure as code, security controls, versioned storage and experimentally evaluated component-level recovery."
+    ]
+  },
+  {
+    "id": "marketlab-vn30",
+    "slug": "marketlab-vn30",
+    "title": "MarketLab VN30 — Financial Database Management System",
+    "category": "Data & Database Engineering",
+    "status": "Selected Coursework Project",
+    "role": "Coursework project contributor",
+    "summary": "A relational system for market observations and existing directional forecast records, emphasizing temporal integrity, transactional consistency and reproducible evaluation.",
+    "classifications": [
+      "Database Engineering",
+      "Coursework",
+      "Data Engineering"
+    ],
+    "technologies": [
+      "Microsoft SQL Server",
+      "T-SQL",
+      "SSMS",
+      "Python",
+      "Git/GitHub"
+    ],
+    "flagship": false,
+    "year": 2026,
+    "institution": "Posts and Telecommunications Institute of Technology (PTIT)",
+    "faculty": "Faculty of Telecommunications 1",
+    "problem": "Forecasts can be scored against the wrong calendar, duplicated target dates or unavailable endpoints when temporal relationships are implicit.",
+    "motivation": "Relational constraints make forecast eligibility, historical membership and missing observations explicit.",
+    "question": "How can a normalized database preserve temporal meaning and compare forecasts on matched observations?",
+    "scope": [
+      "13 relational tables; 73 columns; 16 foreign keys",
+      "16 business queries; four stored procedures; three functions; four views",
+      "44 distinct SQL validation cases; 176 successful historical executions across four databases"
+    ],
+    "architecture": [
+      "Market / Industry / Stock",
+      "Dataset / TradingDay / DailyPrice",
+      "StockIndex / IndexMembership",
+      "ForecastModel / TargetDefinition / ModelRun",
+      "ForecastOrigin / Prediction",
+      "Eligibility / matched-observation evaluation"
+    ],
+    "methodology": [
+      "Use composite keys and foreign keys to preserve dataset, security and calendar relationships.",
+      "Normalize Prediction by separating ForecastOrigin: (RunId, OriginDate) determines TargetDate.",
+      "Preserve historical index membership and dataset-specific calendars.",
+      "Require mature targets and available origin/target prices before evaluation.",
+      "Validate cross-table rules and demonstrate transactional rollback."
+    ],
+    "evaluation": [
+      "44 validation cases repeated across four databases; 176 executions are not 176 unique cases.",
+      "Matched-observation comparison retains missing endpoints visibly."
+    ],
+    "findings": [
+      "Third Normal Form separates forecast origins from per-security predictions.",
+      "A synthetic public demonstration supports repeatable integrity and rollback checks."
+    ],
+    "limitations": [
+      "Manages existing forecasts; does not train machine learning models.",
+      "Public demonstration uses synthetic data and does not reproduce restricted research datasets.",
+      "Historical testing is scoped to the recorded database environments.",
+      "Custom restricted academic license; not an OSI-approved open-source release."
+    ],
+    "reproducibility": "Public SQL, synthetic fixtures and validation scripts support a repeatable database demonstration.",
+    "availability": "Public source, synthetic demonstration and schema documentation are available under the repository license.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D"
+    ],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "course": "Database Management Systems",
+    "repositoryUrl": "https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026"
+  },
+  {
+    "id": "radarbase-kubernetes",
+    "slug": "radarbase-kubernetes",
+    "title": "Automated Deployment and Operational Scaling of RADAR-base on Kubernetes",
+    "category": "Distributed Systems, IoMT & Research Infrastructure",
+    "status": "University Student Research Project — Proposal",
+    "role": "Student Research Project Lead",
+    "summary": "A student research proposal for reproducible RADAR-base deployment, secure lab connectivity and an ECG data path from Kafka to MongoDB.",
+    "classifications": [
+      "University Research",
+      "Distributed Systems",
+      "Research Infrastructure"
+    ],
+    "technologies": [
+      "Kubernetes",
+      "Helm",
+      "Apache Kafka",
+      "Kafka Connect",
+      "MongoDB",
+      "Avro",
+      "RADAR-base",
+      "IoMT"
+    ],
+    "flagship": false,
+    "year": 2026,
+    "institution": "Posts and Telecommunications Institute of Technology (PTIT)",
+    "faculty": "Faculty of Telecommunications 1",
+    "problem": "Lab deployments need reproducible microservice orchestration, device pairing and internal trust without assuming public DNS, TLS or continuous Internet access.",
+    "motivation": "Research infrastructure should be deployable and operable in constrained university laboratories.",
+    "question": "Can a LabBox deployment make secure remote-sensor research infrastructure reproducible in connected and air-gapped environments?",
+    "scope": [
+      "2026 student research proposal and implementation plan",
+      "PTIT, Faculty of Telecommunications 1",
+      "One-command deployment, offline operation and secure LAN device connectivity are proposed deliverables."
+    ],
+    "architecture": [
+      "IoMT devices / Android pairing",
+      "RADAR-base on Kubernetes",
+      "Apache Kafka",
+      "Custom Kafka Connect MongoDB Sink",
+      "MongoDB / PolarEcg Avro",
+      "ECG monitoring dashboard"
+    ],
+    "methodology": [
+      "Plan Kubernetes microservice orchestration and Helm-based deployment.",
+      "Design LabBox scripts for online and offline deployment.",
+      "Automate LAN DNS, internal TLS and private Root CA management.",
+      "Plan a custom MongoDB Sink connector for PolarEcg Avro records.",
+      "Define deployment documentation, connector tests and operational checks."
+    ],
+    "evaluation": [
+      "The proposal specifies one-command deployment, offline support, automatic DNS/TLS and connector unit tests as acceptance goals."
+    ],
+    "findings": [
+      "The document establishes a research plan and leadership role, rather than completion of all planned deliverables."
+    ],
+    "limitations": [
+      "Implementation and formal acceptance are not established by the supplied proposal.",
+      "No clinical validation, medical-device certification or verified patient outcomes are claimed."
+    ],
+    "reproducibility": "Proposed deliverables include deployment scripts, operational documentation and connector tests.",
+    "availability": "Private proposal; no health records, certificates or deployment credentials are published.",
+    "pillars": [],
+    "tracks": [],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "projectCode": "06 – SV – 2026 – VT1",
+    "nativeTitle": "Tự động hóa vận hành và mở rộng nền tảng RADAR-base với Kubernetes",
+    "supervisor": "MSc. Nguyen Huu Cam — ThS. Nguyễn Hữu Cầm"
+  },
+  {
+    "id": "ris-6g",
+    "slug": "ris-6g",
+    "title": "Reconfigurable Intelligent Surfaces and Their Applications in 6G Networks",
+    "category": "Wireless Communications & Telecommunications Research",
+    "status": "Research Report — 2025",
+    "role": "Student Researcher",
+    "summary": "A literature-based investigation of programmable wireless environments, RIS-assisted communications, imperfect channel estimation and spectral-efficiency trade-offs.",
+    "classifications": [
+      "University Research",
+      "Telecommunications",
+      "Scientific Computing"
+    ],
+    "technologies": [
+      "RIS",
+      "NOMA",
+      "SWIPT",
+      "MIMO",
+      "Massive MIMO",
+      "Channel Estimation",
+      "Wireless Communications"
+    ],
+    "flagship": false,
+    "year": 2025,
+    "institution": "Posts and Telecommunications Institute of Technology (PTIT)",
+    "faculty": "Faculty of Telecommunications 1",
+    "problem": "Programmable reflecting surfaces introduce design trade-offs between channel-estimation overhead, hardware constraints, deployment size and link performance.",
+    "motivation": "Understanding both idealized channel models and practical constraints is necessary for evaluating intelligent wireless environments.",
+    "question": "How do imperfect channel knowledge, surface size and phase control shape RIS-assisted wireless links?",
+    "scope": [
+      "November 2025 research report; project 29 – SV – 2025 – VT1",
+      "Literature synthesis across RIS-NOMA, SWIPT, UAV, backscatter, millimeter-wave and multi-antenna systems"
+    ],
+    "architecture": [
+      "Base station",
+      "Direct propagation path",
+      "Tunable reflecting elements",
+      "Reflected propagation path",
+      "Receiver / propagation environment"
+    ],
+    "methodology": [
+      "Synthesize phase and amplitude control concepts and practical hardware constraints.",
+      "Review NOMA, SWIPT, UAV, BackCom, mmWave, MIMO and Massive MIMO integration.",
+      "Discuss imperfect CSI, channel-estimation overhead, surface sizing and transmission-power trade-offs.",
+      "Analyze the literature-based RIS-NOMA case study with imperfect channel estimation."
+    ],
+    "evaluation": [
+      "The report discusses a downlink RIS-assisted NOMA example with blocked direct links, strong/weak users and imperfect channel-state information.",
+      "Spectral efficiency, transmission power and RIS element count are literature-derived analytical themes."
+    ],
+    "findings": [
+      "The literature case study relates channel-estimation error and surface size to spectral-efficiency trade-offs.",
+      "Larger surfaces also increase training, control and hardware demands."
+    ],
+    "limitations": [
+      "Literature-derived findings are not independently generated experiments.",
+      "No peer-reviewed publication, award or formal project acceptance is asserted."
+    ],
+    "reproducibility": "The report cites the literature supporting its technical synthesis and case study.",
+    "availability": "The private institutional report is summarized without redistributing institutional assets.",
+    "pillars": [],
+    "tracks": [],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "projectCode": "29 – SV – 2025 – VT1",
+    "nativeTitle": "Công nghệ bề mặt thông minh có khả năng tái cấu hình (RIS) và ứng dụng trong mạng 6G",
+    "supervisor": "MSc. Nguyen Viet Dam — ThS. Nguyễn Viết Đảm",
+    "reportDate": "November 2025"
   }
 ]

@@ -303,6 +303,8 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
                             errors.append(f"{collection} {rec.get('id', rec.get('slug'))}.{key}: implementation commentary leaked into public copy")
     check_public_copy()
     walk(data)
+    from validate_engineering import validate_engineering
+    errors.extend(validate_engineering(data_dir.parent, data))
     return errors, {"data_files": len(data), "accepted_records": len(accepted), "first_author_records": len(first), "public_projects": sum(r.get("publicVisibility") is True for r in data["projects"]), "pillars": len(pillars), "tracks": len(tracks)}
 
 

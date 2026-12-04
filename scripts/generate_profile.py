@@ -206,12 +206,14 @@ def render_readme(root: Path, data: dict):
         md.append(f'| {row["track"]} — {track["shortTitle"]} | {row["P1"]} | {row["P2"]} | {row["P3"]} |')
     md += ["", "Primary, Secondary and Supporting are qualitative research-design categories.", "", "## Selected research projects", ""]
     for project in data["projects"]:
-        if not project["publicVisibility"]:
+        if not project["publicVisibility"] or "Financial Research" not in project.get("classifications", []):
             continue
         md += [f'### [{project["title"]}]({site}projects/{project["slug"]}/)', "", f'**{project["status"]}** · {project["category"]}', "", project["summary"], ""]
         if project["scope"]:
             md += ["Scope: " + "; ".join(project["scope"]) + ".", ""]
         md += ["Limitations: " + " ".join(project["limitations"]), "", "Availability: " + project["availability"], ""]
+    from generate_engineering import profile_sections
+    md += profile_sections(root, data, site)
     md += ["## Publications and working papers", "", "![Publication records, with acceptance distinguished from proceedings publication](assets/github/publications-header.svg)", "", f'**{accepted} accepted conference research records in 2026; {first} first-author accepted records.**', "", "Accepted conference research and presentation status.", ""]
     for i, pub in enumerate(pubs, 1):
         authors = "; ".join(pub["authors"]) if pub["authors"] else ""
@@ -263,6 +265,8 @@ def generate(root=ROOT):
     names = ["profile", "research_identity", "research_pillars", "research_tracks", "research_alignment", "research_progression", "publications", "projects", "education", "experience", "affiliations", "skills", "certifications", "links", "research_agenda", "research_principles"]
     data = {name: load(root, name) for name in names}
     count = render_assets(root, data)
+    from generate_engineering import generate_engineering
+    count += generate_engineering(root, data)
     render_readme(root, data)
     print(f"Generated README.md and {count} original SVG assets from data/*.json")
 
