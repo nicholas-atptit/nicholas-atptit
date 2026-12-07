@@ -66,6 +66,7 @@ const { paper: p, compact = false } = Astro.props;
             {p.officialUrl && <a href={p.officialUrl}>Official record ↗</a>}
             {p.authorizedPdf && <a href={p.authorizedPdf}>Paper PDF ↗</a>}
             {p.codeRepository && <a href={p.codeRepository}>Code ↗</a>}
+            {p.resourceLinks.map((link) => <a href={link.url}>{link.label} ↗</a>)}
           </div>
           <span class="copy-status" role="status"></span>
           <p class="small mono">

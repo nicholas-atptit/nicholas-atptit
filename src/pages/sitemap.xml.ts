@@ -14,6 +14,9 @@ export const GET: APIRoute = () => {
     'research/statement/',
     'publications/',
     'projects/',
+    'engineering/',
+    'engineering/lineage/',
+    'engineering/cv/',
     ...projects.filter((p) => p.publicVisibility).map((p) => `projects/${p.slug}/`),
   ];
   return new Response(

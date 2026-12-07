@@ -1,6 +1,6 @@
 {
   "name": "nicholas-academic-portfolio",
-  "version": "4.2.0",
+  "version": "4.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,17 +8,19 @@
     "generate": "python scripts/generate_profile.py",
     "check": "node scripts/astro.mjs check",
     "lint": "eslint src/scripts tests scripts/*.mjs",
-    "validate": "python scripts/validate_content.py && python scripts/validate_svg.py",
+    "validate": "python scripts/validate_content.py && python scripts/validate_svg.py && python -X utf8 scripts/validate_v44.py",
     "build": "npm run generate && npm run validate && node scripts/astro.mjs build",
     "preview": "node scripts/astro.mjs preview --host 127.0.0.1 --port 4321",
     "test": "playwright test",
     "test:consistency": "node tests/content-consistency.mjs",
     "format": "prettier --write src scripts/*.mjs tests/*.{ts,mjs} *.mjs *.ts",
     "cv": "node scripts/generate_cv.mjs",
+    "report": "node scripts/generate_report.mjs",
     "links": "python scripts/check_links.py",
     "test:release": "python scripts/check_release.py",
     "test:engineering": "python -X utf8 tests/engineering-content.py",
-    "test:privacy": "python -X utf8 scripts/check_privacy.py"
+    "test:privacy": "python -X utf8 scripts/check_privacy.py",
+    "test:v44": "python -X utf8 scripts/validate_v44.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",

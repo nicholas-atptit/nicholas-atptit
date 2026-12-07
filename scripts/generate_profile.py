@@ -268,7 +268,10 @@ def generate(root=ROOT):
     from generate_engineering import generate_engineering
     count += generate_engineering(root, data)
     render_readme(root, data)
-    print(f"Generated README.md and {count} original SVG assets from data/*.json")
+    from generate_v44 import generate_v44
+    generate_v44(root, data)
+    count = len(list((root/'assets/github').glob('*.svg'))) + len(list((root/'public/projects').rglob('*.svg')))
+    print(f"Generated README.md; {count} SVG files from data/*.json")
 
 
 if __name__ == "__main__":

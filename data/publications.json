@@ -40,7 +40,8 @@
     ],
     "relatedProjects": [
       "asean-data-audit"
-    ]
+    ],
+    "resourceLinks": []
   },
   {
     "authors": null,
@@ -87,6 +88,16 @@
     "relatedProjects": [
       "pit-benchmark",
       "asean-data-audit"
+    ],
+    "resourceLinks": [
+      {
+        "label": "Source and aggregate artifacts",
+        "url": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets"
+      },
+      {
+        "label": "Reproducibility documentation",
+        "url": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets/blob/main/docs/REPRODUCIBILITY.md"
+      }
     ]
   },
   {
@@ -130,7 +141,8 @@
     ],
     "relatedProjects": [
       "vn30-benchmark"
-    ]
+    ],
+    "resourceLinks": []
   },
   {
     "authors": null,
@@ -175,7 +187,8 @@
     ],
     "relatedProjects": [
       "asean-data-audit"
-    ]
+    ],
+    "resourceLinks": []
   },
   {
     "authors": [
@@ -227,6 +240,7 @@
     ],
     "relatedProjects": [
       "event-registry"
-    ]
+    ],
+    "resourceLinks": []
   }
 ]

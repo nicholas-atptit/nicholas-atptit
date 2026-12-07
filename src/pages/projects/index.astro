@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectList from '../../components/ProjectList.astro';
-import { pillars } from '../../lib/content';
+import { pillars, projects, url } from '../../lib/content';
 const categories = [
   'Flagship Engineering',
   'Financial Research',
@@ -11,6 +11,10 @@ const categories = [
   'Distributed Systems',
   'Telecommunications',
   'Coursework',
+  'Research Software',
+  'ML Systems',
+  'Scientific Computing',
+  'Applied Software Engineering',
 ];
 ---
 
@@ -51,9 +55,10 @@ const categories = [
     ))}
   </div>
   <p class="small muted" data-project-count aria-live="polite">
-    Eight projects. Multiple classifications, one record per project.
+    {projects.filter((p) => p.publicVisibility).length} projects. Multiple classifications, one record per project.
   </p>
   <ProjectList />
+  <p><a class="text-link" href={url('engineering/lineage/')}>Explore project and repository lineage ↗</a></p>
   <aside class="source-note">
     <h2>Research infrastructure in development</h2>
     <p>Dataset release drift and versioning is a prospective research-infrastructure direction.</p>

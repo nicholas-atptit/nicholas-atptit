@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EngineeringMatrix from '../../components/EngineeringMatrix.astro';
+import { engineering, projects, identity, url } from '../../lib/content';
+const featured = engineering.featured.map((id) => projects.find((p) => p.id === id)!);
+---
+<Layout title="Engineering & research software" description={engineering.identity}>
+  <div class="page-intro engineering-intro">
+    <p class="eyebrow">ENGINEERING / SYSTEMS THAT SUPPORT THE SCIENCE</p>
+    <h1>Data Engineering,<br />Research Software<br />&amp; Cloud-Native ML Systems</h1>
+    <p class="page-deck">From data contracts to reliable forecast releases.</p>
+    <p class="project-lede">Engineering makes the research program inspectable: explicit information sets, versioned artifacts, governed evaluation and traceable evidence.</p>
+    <div class="hero-actions"><a class="button primary" href="#flagships">Selected systems ↓</a><a class="button secondary" href="#capabilities">Capability matrix ↓</a><a class="text-link" href={url('engineering/cv/')}>Engineering CV ↗</a><a class="text-link" href={url('research/')}>Research ↗</a></div>
+  </div>
+  <section class="section" id="flagships">
+    <p class="eyebrow">01 / FLAGSHIP ENGINEERING &amp; RESEARCH SOFTWARE</p>
+    <h2>Built around evidence.</h2>
+    <div class="engineering-feature-grid">
+      {featured.map((p, i) => <article>
+        <p class="mono">0{i + 1} / {p.category}</p><h3><a href={url(`projects/${p.slug}/`)}>{p.title} ↗</a></h3>
+        <p>{p.summary}</p><p class="small"><strong>{p.role}</strong></p><p class="small muted">{p.status}</p>
+        {p.id === 'vnfinlake' && <p class="small">Public source currently documents the historical Sydney prototype; the V5.0 case study and public technical report describe the later system.</p>}
+      </article>)}
+    </div>
+  </section>
+  <section class="section" id="capabilities"><p class="eyebrow">02 / CAPABILITY → PROJECT EVIDENCE</p><h2>Follow a capability to its implementation.</h2><EngineeringMatrix /></section>
+  <section class="section"><p class="eyebrow">03 / SCIENTIFIC COMPUTING &amp; APPLIED ENGINEERING</p><h2>Different questions. Explicit boundaries.</h2>
+    <div class="engineering-selected">{['icue','vietnam-stock-qml','nexar-auto-pricer','radarbase-kubernetes','ris-6g'].map((id) => {
+      const p = projects.find((p) => p.id === id)!;
+      return <article><p class="eyebrow">{p.category}</p><h3><a href={url(`projects/${p.slug}/`)}>{p.title} ↗</a></h3><p>{p.summary}</p><p class="small muted">{p.status}</p></article>;
+    })}</div>
+  </section>
+  <section class="section"><h2>One research identity. Complementary engineering.</h2><p class="page-deck">{identity.title}</p><p>{identity.subtitle}</p><p>Cloud and distributed systems support data integrity and reliable releases. Statistical and quantum software support controlled experiments. RADAR-base remains a proposed university research project; RIS and 6G retain their telecommunications scope.</p><div class="hero-actions"><a class="text-link" href={url('projects/')}>Complete project catalog ↗</a><a class="text-link" href={url('engineering/lineage/')}>Repository lineage ↗</a><a class="text-link" href={url('cv/')}>Academic CV ↗</a></div></section>
+</Layout>

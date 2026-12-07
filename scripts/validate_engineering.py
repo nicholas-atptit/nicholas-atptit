@@ -19,7 +19,8 @@ def validate_engineering(root:Path, data:dict):
     for id,entry in baseline['projects'].items():
         require(id in projects,'previous project missing: '+id)
         require(digest({k:projects.get(id,{}).get(k) for k in entry['keys']})==entry['sha256'],'previous project changed: '+id)
-    require(digest(data['publications'])==baseline['publicationsSha256'],'five original conference records must remain unchanged')
+    # V4.4 adds resource links only; bibliographic, author and acceptance records stay locked.
+    require(digest([{k:v for k,v in p.items() if k!='resourceLinks'} for p in data['publications']])==baseline['publicationsSha256'],'five original conference records must remain unchanged')
     ids={'vnfinlake','marketlab-vn30','radarbase-kubernetes','ris-6g'}
     require(ids<=projects.keys(),'all four additions are required')
     require(sum(p.get('flagship') is True for p in records)==1 and projects['vnfinlake'].get('flagship') is True,'exactly one VNFinLake flagship record required')

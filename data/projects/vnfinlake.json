@@ -444,7 +444,7 @@
     {
       "label": "Collector → state write",
       "unit": "s",
-      "p50": 1.0,
+      "p50": 1,
       "p95": 1.9,
       "n": 3301,
       "definition": "DynamoDB write timestamp minus collector receipt, using AWS clocks."
@@ -461,7 +461,7 @@
       "label": "Event age at API generation",
       "unit": "s",
       "p50": 3.3,
-      "p95": 7.0,
+      "p95": 7,
       "n": 3301,
       "definition": "Lambda generated-at timestamp minus provider timestamp."
     },
@@ -670,5 +670,78 @@
     "Generate forecasts only for eligible securities using the approved model and dataset versions.",
     "Write immutable forecast artifacts and update versioned active pointers while retaining previous releases.",
     "Score only forecasts whose target outcomes have matured; retain unavailable labels explicitly."
+  ],
+  "sourceRelease": {
+    "publicStatus": "Historical Sydney prototype on public main",
+    "localStatus": "V5.0 source located; sanitized candidate prepared locally",
+    "tagStatus": "v5.0.0 is local-only; not a public release tag",
+    "boundary": "The linked public repository is the historical prototype. It does not yet provide the documented V5.0 source release."
+  },
+  "technicalReport": {
+    "title": "VNFinLake V5.0 — Technical Report",
+    "edition": "Public Technical Edition — adapted from the revised December 2026 coursework report.",
+    "format": "Condensed edition",
+    "date": "December 2026",
+    "institution": "PTIT",
+    "faculty": "Faculty of Telecommunications 1",
+    "course": "Cloud Computing",
+    "courseCode": "TEL1447",
+    "lecturer": "Pham Hung",
+    "cutoff": "December 3, 2026",
+    "originalReportedPages": 106,
+    "originalPaginationNote": "Original revised report length: 106 pages (coursework description). Public-edition pagination is reported separately.",
+    "path": "projects/vnfinlake/VNFinLake-V5.0-Public-Technical-Report.pdf",
+    "groupAttribution": [
+      "Pham Duc Minh",
+      "Phung Quoc Khanh Nam",
+      "Luong Minh Quan",
+      "Nguyen Duc Vu"
+    ],
+    "publicPages": 18,
+    "sha256": "74efc6b3bbcf068bd02e407090827b4b93c8b6c7555671a0706ee655e2a6bc09"
+  },
+  "decisions": [
+    {
+      "id": "placement",
+      "title": "Workload placement",
+      "decision": "Sydney prototype → Singapore core infrastructure → Hanoi Local Zone REST worker.",
+      "reason": "Workstation and Hanoi tests returned HTTP 200 while the tested Sydney/Singapore REST requests timed out; WebSocket collection remained reachable. These observations motivated workload placement, without an officially confirmed geographical restriction."
+    },
+    {
+      "id": "runtime",
+      "title": "Runtime selection",
+      "decision": "Persistent streaming on ECS Fargate; bounded processing on Lambda.",
+      "reason": "Long-lived sockets and five-second batches require a persistent process. Event-driven validation, feature construction and workflow stages have bounded execution."
+    },
+    {
+      "id": "storage",
+      "title": "Storage design",
+      "decision": "Layered S3 lake and content-addressed artifacts.",
+      "reason": "Manifests, conditional writes, versioning and SHA-256 validation connect immutable datasets, numerical model artifacts and forecast releases. Active pointers remain separate from historical artifacts."
+    },
+    {
+      "id": "traffic",
+      "title": "Traffic management",
+      "decision": "Bound queues, aggregate requests and coalesce state updates.",
+      "reason": "A 20,000-item queue, five-second streaming micro-batches, coalesced DynamoDB updates, endpoint-specific caching and controlled concurrency limit write amplification and repeated origin requests."
+    },
+    {
+      "id": "security",
+      "title": "Security boundaries",
+      "decision": "Private storage, scoped identities and read-only public delivery.",
+      "reason": "Least-privilege IAM, Secrets Manager, Cognito and CloudFront OAC separate data, operator and visitor access. No public SSH access is required."
+    },
+    {
+      "id": "mlops",
+      "title": "MLOps",
+      "decision": "Orchestrate guarded forecast releases with Step Functions.",
+      "reason": "Execution locks, quality gates, causal features and temporal splits precede numerical JSON model artifacts and runtime-equivalence checks. Immutable forecasts are scored only after outcomes mature."
+    },
+    {
+      "id": "reliability",
+      "title": "Operational reliability",
+      "decision": "Measure each boundary independently.",
+      "reason": "Provider-to-collector p95 89 ms; API response p95 900 ms; API-generated event age p95 7.0 s; browser display age p95 14.5 s. Collector startup was about 19.7 s within an approximately 117 s controlled interruption. Object recovery took 0.15, 1.16 and 5.36 s. These are scoped experiments, not universal SLAs or full-platform recovery guarantees."
+    }
   ]
 }

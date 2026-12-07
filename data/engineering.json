@@ -1,0 +1,154 @@
+{
+  "identity": "Data Engineering, Research Software & Cloud-Native ML Systems",
+  "snapshotDate": "2026-12-07",
+  "featured": [
+    "vnfinlake",
+    "vsef",
+    "hackaithon-diagnostics",
+    "pit-benchmark",
+    "marketlab-vn30"
+  ],
+  "capabilities": [
+    {
+      "id": "cloud",
+      "title": "Cloud and infrastructure",
+      "section": "Flagship Engineering",
+      "description": "AWS, EC2 Local Zone, ECS Fargate, Lambda, S3, DynamoDB, Step Functions, CloudFront and infrastructure as code.",
+      "evidence": [
+        {
+          "projectId": "vnfinlake",
+          "classification": "Primary implementation"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data engineering",
+      "section": "Data and Database Engineering",
+      "description": "Ingestion, normalization, data contracts, temporal semantics, provenance, validation and versioned artifacts.",
+      "evidence": [
+        {
+          "projectId": "vnfinlake",
+          "classification": "Primary implementation"
+        },
+        {
+          "projectId": "marketlab-vn30",
+          "classification": "Primary implementation"
+        },
+        {
+          "projectId": "vsef",
+          "classification": "Research implementation"
+        },
+        {
+          "projectId": "pit-benchmark",
+          "classification": "Research implementation"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "ML systems",
+      "section": "ML Systems",
+      "description": "Model registries, forecast orchestration, diagnostics, evaluation, runtime verification and artifact management.",
+      "evidence": [
+        {
+          "projectId": "vnfinlake",
+          "classification": "Primary implementation"
+        },
+        {
+          "projectId": "vsef",
+          "classification": "Research implementation"
+        },
+        {
+          "projectId": "hackaithon-diagnostics",
+          "classification": "Research implementation"
+        },
+        {
+          "projectId": "vietnam-stock-qml",
+          "classification": "Research implementation"
+        }
+      ]
+    },
+    {
+      "id": "rse",
+      "title": "Research software engineering",
+      "section": "Research Software",
+      "description": "Frozen protocols, deterministic processing, reproducibility, manifests and evidence tracking.",
+      "evidence": [
+        {
+          "projectId": "pit-benchmark",
+          "classification": "Research implementation"
+        },
+        {
+          "projectId": "icue",
+          "classification": "Research implementation"
+        },
+        {
+          "projectId": "vsef",
+          "classification": "Research implementation"
+        }
+      ]
+    },
+    {
+      "id": "distributed",
+      "title": "Distributed systems",
+      "section": "Cloud and Distributed Systems",
+      "description": "Persistent streaming, queues, bounded concurrency and distributed state; proposed IoMT orchestration remains separate.",
+      "evidence": [
+        {
+          "projectId": "vnfinlake",
+          "classification": "Primary implementation"
+        },
+        {
+          "projectId": "radarbase-kubernetes",
+          "classification": "Proposed scope"
+        }
+      ]
+    },
+    {
+      "id": "scientific",
+      "title": "Scientific computing",
+      "section": "Scientific Computing",
+      "description": "Numerical computation, simulation, experiment orchestration and statistical diagnostics.",
+      "evidence": [
+        {
+          "projectId": "icue",
+          "classification": "Research implementation"
+        },
+        {
+          "projectId": "vietnam-stock-qml",
+          "classification": "Research implementation"
+        },
+        {
+          "projectId": "vn30-benchmark",
+          "classification": "Research implementation"
+        }
+      ]
+    },
+    {
+      "id": "applied",
+      "title": "Applied software engineering",
+      "section": "Applied Software Engineering",
+      "description": "Frontend, backend, APIs, GUI automation and packaging.",
+      "evidence": [
+        {
+          "projectId": "vnfinlake",
+          "classification": "Primary implementation"
+        },
+        {
+          "projectId": "nexar-auto-pricer",
+          "classification": "Supporting implementation"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    "Flagship Engineering",
+    "Research Software",
+    "ML Systems",
+    "Data and Database Engineering",
+    "Cloud and Distributed Systems",
+    "Scientific Computing",
+    "Applied Software Engineering"
+  ]
+}

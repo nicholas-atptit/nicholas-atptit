@@ -1,0 +1,489 @@
+{
+  "title": "VNFinLake V5.0 — Technical Report",
+  "edition": "Public Technical Edition — adapted from the revised December 2026 coursework report.",
+  "format": "Condensed edition",
+  "pages": [
+    {
+      "title": "VNFinLake V5.0",
+      "kicker": "TECHNICAL REPORT / CONDENSED PUBLIC EDITION",
+      "paragraphs": [
+        "Public Technical Edition — adapted from the revised December 2026 coursework report.",
+        "PTIT · Faculty of Telecommunications 1 · Cloud Computing · TEL1447. Lecturer: Pham Hung.",
+        "Group 6: Pham Duc Minh; Phung Quoc Khanh Nam; Luong Minh Quan; Nguyen Duc Vu.",
+        "System evidence cutoff: December 3, 2026. Revised report edition: December 2026. The report revision does not establish a new system version.",
+        "Individual technical role: Luong Minh Quan — End-to-End System Architect & Developer. Formal classification: university group coursework.",
+        "This condensed edition is an adapted technical account, not the identical university submission. It omits student identifiers, private operational details, provider datasets and all original console/application screenshots. Original explanatory figures replace screenshots.",
+        "Original revised report length: 106 pages (coursework description). This condensed public edition has its own pagination."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": null
+    },
+    {
+      "title": "Reading the evidence",
+      "kicker": "CONTENTS & EDITION BOUNDARY",
+      "paragraphs": [
+        "This report describes an implemented coursework platform through a frozen December 3 snapshot. Quantities refer to defined processing stages. Operational experiments are historical measurements within their recorded scope.",
+        "Architecture diagrams are new illustrative summaries. They contain no account identifiers, private network addresses, resource names or provider-owned market-data imagery.",
+        "The public source repository currently documents the historical Sydney prototype. The later V5.0 implementation was located locally; a separate sanitized source candidate is prepared for owner review. No public V5.0 source release is implied.",
+        "Contents: 3 System architecture; 4 Workload placement; 5 Storage; 6 Traffic; 7 Security; 8 MLOps; 9 Dataset stages; 10 Benchmark findings; 11 Latency; 12 Recovery; 13 Limitations; 14 Reproduction; 15–17 References; 18 Appendix A."
+      ],
+      "bullets": [
+        "Application: https://d14bruohc2b0ht.cloudfront.net/ — application link, not a current functional-test claim.",
+        "Historical source: https://github.com/nicholas-atptit/btl-AWS",
+        "Architecture and case study: https://nicholas-atptit.github.io/nicholas-atptit/projects/vnfinlake/"
+      ],
+      "table": null,
+      "diagram": null
+    },
+    {
+      "title": "One platform, separate workloads",
+      "kicker": "01 / SYSTEM ARCHITECTURE",
+      "paragraphs": [
+        "The architecture combines AWS Hanoi Local Zone and the Singapore Region, separating historical REST acquisition from persistent WebSocket streaming according to observed provider connectivity. It combines IaaS, serverless containers, functions, managed storage, workflow orchestration and CDN delivery.",
+        "Historical REST acquisition and persistent WebSocket collection are separate ingestion paths. Singapore contains the core storage, workflow and delivery services; Hanoi Local Zone provides the REST execution location. A Local Zone is an extension of its parent Region, not independent cross-region redundancy.",
+        "Private storage feeds bounded transformations, model training and immutable forecast publication. A read-only public API and CDN serve an academic demonstration application. Operator authentication remains outside the anonymous visitor path.",
+        "The architecture is infrastructure for research outputs. Operational implementation does not establish forecasting superiority or financial suitability."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": {
+        "caption": "Figure 1. Original overview of workload responsibilities.",
+        "nodes": [
+          "Hanoi REST worker",
+          "Singapore streaming",
+          "Private S3 / state",
+          "Bounded ML workflow",
+          "Read-only API / CDN",
+          "Research application"
+        ]
+      }
+    },
+    {
+      "title": "Place work where measured access permits",
+      "kicker": "02 / WORKLOAD PLACEMENT",
+      "paragraphs": [
+        "Sydney prototype → Singapore core infrastructure → Hanoi Local Zone REST worker.",
+        "Workstation and Hanoi tests returned HTTP 200 while the tested Sydney/Singapore REST requests timed out; WebSocket collection remained reachable. These observations motivated workload placement, without an officially confirmed geographical restriction.",
+        "Connection trials held the historical REST endpoint constant. The resulting placement decision is based on observed connection behavior. It does not establish that a provider officially enforced a geographic restriction, nor does it authorize access outside provider terms.",
+        "EC2 offers the required localized runtime. ECS Fargate keeps the collector alive across streaming sessions. Lambda performs bounded work; workflow orchestration exposes stage and failure state."
+      ],
+      "bullets": [],
+      "table": {
+        "headers": [
+          "Test location",
+          "Recorded historical REST observation"
+        ],
+        "rows": [
+          [
+            "Vietnam workstation",
+            "HTTP 200"
+          ],
+          [
+            "Hanoi Local Zone EC2",
+            "HTTP 200"
+          ],
+          [
+            "Tested Singapore Fargate / Lambda",
+            "Connection timeout"
+          ],
+          [
+            "Tested Sydney Lambda",
+            "Connection timeout"
+          ]
+        ]
+      },
+      "diagram": {
+        "caption": "Figure 2. Architecture evolution; chronology is separate from a new report edition.",
+        "nodes": [
+          "Sydney prototype",
+          "Singapore core",
+          "Hanoi REST worker"
+        ]
+      }
+    },
+    {
+      "title": "Identity follows the artifact",
+      "kicker": "03 / DATA LAKE & STORAGE",
+      "paragraphs": [
+        "Manifests, conditional writes, versioning and SHA-256 validation connect immutable datasets, numerical model artifacts and forecast releases. Active pointers remain separate from historical artifacts.",
+        "The layered lake separates raw acquisition, curated observations, feature datasets, numerical model artifacts, forecast releases and reports. Content addressing ties artifacts to their bytes. Manifests describe the committed release set; conditional writes guard pointer updates against concurrent writers.",
+        "S3 versioning preserves object versions. SHA-256 checks detect byte changes during transport and recovery. These controls support traceability, but do not establish that financial semantics or source rights are correct.",
+        "Historical and live data retain explicit temporal semantics. Live unfinalized observations should not silently replace validated historical bars. Dataset growth across dates is recorded as a distinct release stage."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": {
+        "caption": "Figure 3. Original layered artifact workflow.",
+        "nodes": [
+          "Raw acquisition",
+          "Curated observations",
+          "Feature dataset",
+          "Numerical model JSON",
+          "Forecast release",
+          "Manifest + SHA-256"
+        ]
+      }
+    },
+    {
+      "title": "Bound the pressure on each service",
+      "kicker": "04 / TRAFFIC & RUNTIME",
+      "paragraphs": [
+        "Long-lived sockets and five-second batches require a persistent process. Event-driven validation, feature construction and workflow stages have bounded execution.",
+        "A 20,000-item queue, five-second streaming micro-batches, coalesced DynamoDB updates, endpoint-specific caching and controlled concurrency limit write amplification and repeated origin requests.",
+        "Persistent collection uses a bounded queue of 20,000 items. Five-second micro-batches reduce object-per-event pressure. Coalescing latest-state updates reduces repeated DynamoDB writes. The chosen batch policy trades immediate delivery for controlled write amplification.",
+        "Endpoint-specific caches, request aggregation and controlled concurrency reduce repeated work across visitors. A fast cached response and fresh displayed data are different properties; both must be measured.",
+        "The design is bounded by the tested coursework workload. It does not demonstrate unbounded scaling, a universal service guarantee or a completed load test across all deployment conditions."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": {
+        "caption": "Figure 4. Original bounded traffic path.",
+        "nodes": [
+          "Provider events",
+          "20,000-item queue",
+          "5-second batches",
+          "Coalesced state",
+          "Endpoint caching",
+          "Aggregated requests"
+        ]
+      }
+    },
+    {
+      "title": "Separate visitor and operator authority",
+      "kicker": "05 / SECURITY",
+      "paragraphs": [
+        "Least-privilege IAM, Secrets Manager, Cognito and CloudFront OAC separate data, operator and visitor access. No public SSH access is required.",
+        "Private data storage is distinct from the public read-only API boundary. CloudFront Origin Access Control restricts origin access; Cognito supports operator authentication; Secrets Manager stores provider credentials. IAM policies scope component responsibilities rather than sharing broad operator permissions.",
+        "The worker requires no public SSH access. Administrative sessions and secrets are outside this public report. No operational resource identifiers or credential configuration is supplied.",
+        "Source visibility, public data visibility and redistribution permission are different questions. The report publishes architecture and aggregate results; it does not confer a license to market data or third-party screenshots."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": {
+        "caption": "Figure 5. Original trust-boundary overview.",
+        "nodes": [
+          "Anonymous visitor",
+          "Read-only public API",
+          "Private data / artifacts",
+          "Authenticated operator",
+          "Scoped component roles",
+          "Managed secrets"
+        ]
+      }
+    },
+    {
+      "title": "Release only after the gates",
+      "kicker": "06 / MLOPS",
+      "paragraphs": [
+        "Execution locks, quality gates, causal features and temporal splits precede numerical JSON model artifacts and runtime-equivalence checks. Immutable forecasts are scored only after outcomes mature.",
+        "Step Functions makes the acquisition, validation, feature, training, runtime-check and release stages observable. Execution locks prevent overlapping releases. Causal feature construction and chronological split policy preserve the intended information boundary before model comparison.",
+        "Numerical JSON artifacts allow inference without estimator deserialization. Runtime-equivalence checks compare the artifact runtime against fitted-estimator behavior. Immutable release artifacts retain dataset/model identity; a separate active pointer identifies the current approved release.",
+        "Forecast records are released before their later outcomes exist. Delayed scoring must wait for the horizon to mature; future labels cannot be inserted simply to complete a dashboard.",
+        "The registry has 16 model/baseline entries: 11 ML algorithms and five statistical baselines. Registry membership is not proof of scientific superiority."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": {
+        "caption": "Figure 6. Original release-gate workflow.",
+        "nodes": [
+          "Lock + quality gate",
+          "Causal features",
+          "Temporal split",
+          "Train + select",
+          "Runtime equivalence",
+          "Immutable release"
+        ]
+      }
+    },
+    {
+      "title": "Keep dataset stages separate",
+      "kicker": "07 / QUANTITATIVE SNAPSHOT",
+      "paragraphs": [
+        "The following counts describe the December 3 V5.0 evidence snapshot. They must not be summed into one larger dataset. Daily acquisition, initial validation and the later forecast-release dataset describe different stages.",
+        "Intraday candles span six resolutions and 64 trading sessions. Daily forecast eligibility is 28 securities, despite the 30-security coverage universe. The four horizons and 16 entries yield 1,792 records; the selected-model subset contains 112 records."
+      ],
+      "bullets": [],
+      "table": {
+        "headers": [
+          "Quantity",
+          "Definition"
+        ],
+        "rows": [
+          [
+            "30",
+            "VN30 securities covered"
+          ],
+          [
+            "48,620",
+            "Acquired daily observations through December 2"
+          ],
+          [
+            "48,614",
+            "Initial validated ML rows; six invalid bars excluded"
+          ],
+          [
+            "48,644",
+            "Rows underlying the December 3 forecast release"
+          ],
+          [
+            "703,868",
+            "Intraday candles across six resolutions"
+          ],
+          [
+            "720 / 64",
+            "Intraday partitions / trading sessions"
+          ],
+          [
+            "183",
+            "WebSocket streams"
+          ],
+          [
+            "16 / 11 / 5",
+            "Registry entries / ML algorithms / statistical baselines"
+          ],
+          [
+            "4 / 28",
+            "Forecast horizons / eligible securities"
+          ],
+          [
+            "1,792 / 112",
+            "All forecast records / selected-model records"
+          ]
+        ]
+      },
+      "diagram": null
+    },
+    {
+      "title": "Benchmark before complexity",
+      "kicker": "08 / INDEPENDENT-TEST FINDINGS",
+      "paragraphs": [
+        "Random Walk achieved the lowest independent-test regression MAE at all four horizons. Complex models did not consistently outperform the statistical baselines. A reliable evaluation infrastructure preserves negative findings.",
+        "Random Walk had the lowest regression MAE at all four horizons in the recorded independent test. This negative finding remains part of the technical record. More complex model availability does not overturn the baseline comparison.",
+        "These are retrospective test-split results under the recorded target, universe and date policy. They do not establish statistical superiority, prospective reliability, cross-market generalization or investment profitability.",
+        "Validation-only selection and test scoring have separate roles. Changing a model because of its test-period score would change the information boundary."
+      ],
+      "bullets": [],
+      "table": {
+        "headers": [
+          "Horizon",
+          "Random Walk MAE",
+          "Common test sample"
+        ],
+        "rows": [
+          [
+            "T+1",
+            "0.01530",
+            "7,219"
+          ],
+          [
+            "T+5",
+            "0.03545",
+            "7,107"
+          ],
+          [
+            "T+10",
+            "0.05017",
+            "6,967"
+          ],
+          [
+            "T+20",
+            "0.07194",
+            "6,687"
+          ]
+        ]
+      },
+      "diagram": null
+    },
+    {
+      "title": "Fast responses and fresh displays differ",
+      "kicker": "09 / LATENCY EXPERIMENTS",
+      "paragraphs": [
+        "The report measures collection, API response, event age and browser display separately. The API event age includes upstream collection and processing; browser display age also includes polling and client refresh behavior.",
+        "The browser freshness result exceeded the target. Cached HTTP response time should not be presented as end-to-end market-data freshness. The clock alignment and test location remain part of the experiment scope.",
+        "These historical measurements are observations from controlled tests, not universal SLA guarantees or proof of current production functionality."
+      ],
+      "bullets": [],
+      "table": {
+        "headers": [
+          "Boundary",
+          "Recorded p95"
+        ],
+        "rows": [
+          [
+            "Provider to collector",
+            "89 ms"
+          ],
+          [
+            "API response",
+            "900 ms"
+          ],
+          [
+            "API-generated event age",
+            "7.0 seconds"
+          ],
+          [
+            "Browser display age",
+            "14.5 seconds"
+          ]
+        ]
+      },
+      "diagram": null
+    },
+    {
+      "title": "Recovery has a measured boundary",
+      "kicker": "10 / RELIABILITY EXPERIMENTS",
+      "paragraphs": [
+        "Collector startup took approximately 19.7 seconds inside an approximately 117-second controlled interruption. Startup time is one component of the interruption and must not be relabeled full-service recovery.",
+        "Three S3 object-recovery experiments measured 0.15, 1.16 and 5.36 seconds. They demonstrate selected object operations and checksum comparison within the test setup, not a full-platform disaster-recovery procedure.",
+        "Versioning and an active-pointer history support recovery paths. Cross-region recovery, zero data loss and whole-platform resilience are not established. DynamoDB recovery and a broader failure exercise remain separate evidence needs."
+      ],
+      "bullets": [],
+      "table": {
+        "headers": [
+          "Experiment",
+          "Observation"
+        ],
+        "rows": [
+          [
+            "Collector startup",
+            "Approximately 19.7 s"
+          ],
+          [
+            "Controlled interruption",
+            "Approximately 117 s"
+          ],
+          [
+            "Selected S3 object recoveries",
+            "0.15 / 1.16 / 5.36 s"
+          ]
+        ]
+      },
+      "diagram": {
+        "caption": "Figure 7. Original recovery interpretation: the test ends at its measured component.",
+        "nodes": [
+          "Detect interruption",
+          "Restart component",
+          "Verify ready state",
+          "Compare artifacts",
+          "Record total interval",
+          "Retain scope limits"
+        ]
+      }
+    },
+    {
+      "title": "Limitations travel with the result",
+      "kicker": "11 / SCOPE & COST",
+      "paragraphs": [
+        "The revised report does not establish a new representative monthly bill. The historical recurring estimate is USD 16.89 per month before allowances and credits, above the USD 15 target. The lower allowance-adjusted estimate is conditional; it is not a measured bill.",
+        "The system remains a coursework financial-data and research-output platform. The documented implementation does not establish a production trading system or an investment recommendation engine."
+      ],
+      "bullets": [
+        "Complete scheduled primary EOD after corrective fixes remained unobserved at the cutoff; collector schedule and watchdog evidence are incomplete.",
+        "Browser freshness exceeded the target; load and concurrency evidence remain bounded.",
+        "No full-platform disaster recovery, zero-loss or verified cross-region resilience claim.",
+        "The VN30 scope does not establish cross-market generalization or complete historical point-in-time universe validity.",
+        "Forecast outcomes require delayed maturity; no invented future labels.",
+        "Raw market datasets and screenshots require separate redistribution permission.",
+        "The Random Walk regression baseline result remains visible."
+      ],
+      "table": null,
+      "diagram": null
+    },
+    {
+      "title": "What a public reader can reproduce",
+      "kicker": "12 / SOFTWARE & ARTIFACT ACCESS",
+      "paragraphs": [
+        "The public portfolio supplies this condensed report, original explanatory diagrams and a case study. The current public btl-AWS branch is the older Sydney prototype; V5.0 source remains a separate local sanitized candidate until owner approval.",
+        "A local source candidate should preserve provenance, infrastructure templates, backend, frontend, collector, REST worker and ML workflow without credentials, production artifacts, provider datasets or private receipts. Setup and local synthetic tests must remain separate from deployment instructions.",
+        "Local synthetic fixtures verify software behavior; they do not recreate the market evidence. Rerunning historical experiments requires lawful matching inputs, the actual source version, exact configuration and environment.",
+        "No AWS infrastructure or production administrative workflow was modified for this portfolio update.",
+        "Artifact verification: download the PDF and compare its SHA-256 with the case-study release metadata. This verifies bytes, not scientific validity or provider rights."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": null
+    },
+    {
+      "title": "References & source acknowledgements",
+      "kicker": "REFERENCES / 1 OF 3",
+      "paragraphs": [
+        "[1] P. Mell và T. Grance, “The NIST definition of cloud computing”, National Institute of Standards and Technology, NIST Special Publication 800-145, 2011. DOI: 10.6028/NIST.SP.800-145.",
+        "[2] M. Armbrust, A. Fox, R. Griffith, A. D. Joseph, R. Katz, A. Konwinski, G. Lee, D. Patterson, A. Rabkin, I. Stoica và M. Zaharia, “A view of cloud computing”, Communications of the ACM, tập 53, số 4, tr. 50–58, 2010. DOI: 10.1145/1721654.1721672.",
+        "[3] Amazon Web Services, “Shared Responsibility Model”. [Trực tuyến]. Có tại: https://aws.amazon.com/compliance/shared-responsibility-model/ (truy cập 03/12/2026).",
+        "[4] Amazon Web Services, “What is AWS Local Zones?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html (truy cập 03/12/2026).",
+        "[5] Amazon Web Services, “What is AWS Lambda?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html (truy cập 03/12/2026).",
+        "[6] Amazon Web Services, “Architect for AWS Fargate for Amazon ECS”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html (truy cập 03/12/2026).",
+        "[7] DNSE, “Welcome to DNSE OpenAPI documents”. [Trực tuyến]. Có tại: https://developers.dnse.com.vn/ (truy cập 03/12/2026).",
+        "[8] Amazon Web Services, “What is Amazon S3?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html (truy cập 03/12/2026).",
+        "[9] F. X. Diebold và R. S. Mariano, “Comparing predictive accuracy”, Journal of Business & Economic Statistics, tập 13, số 3, tr. 253–263, 1995. DOI: 10.1080/07350015.1995.10524599.",
+        "[10] Amazon Web Services, “Calling AWS services and prices using the AWS Price List”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html (truy cập 03/12/2026).",
+        "[11] Amazon Web Services, “What is Amazon VPC?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html (truy cập 03/12/2026).",
+        "[12] Amazon Web Services, “What is Amazon EC2?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html (truy cập 03/12/2026).",
+        "[13] Amazon Web Services, “What is Step Functions?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html (truy cập 03/12/2026)."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": null
+    },
+    {
+      "title": "References & source acknowledgements",
+      "kicker": "REFERENCES / 2 OF 3",
+      "paragraphs": [
+        "[14] Amazon Web Services, “Restrict access to an Amazon S3 origin”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (truy cập 03/12/2026).",
+        "[15] Amazon Web Services, “Caching and availability (Amazon CloudFront)”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html (truy cập 03/12/2026).",
+        "[16] Amazon Web Services, “What is Amazon EventBridge Scheduler?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html (truy cập 03/12/2026).",
+        "[17] Amazon Web Services, “Security best practices in IAM”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html (truy cập 03/12/2026).",
+        "[18] Amazon Web Services, “What is AWS Secrets Manager?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html (truy cập 03/12/2026).",
+        "[19] Amazon Web Services, “Retaining multiple versions of objects with S3 Versioning”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html (truy cập 03/12/2026).",
+        "[20] Amazon Web Services, “What is Amazon DynamoDB?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html (truy cập 03/12/2026).",
+        "[21] Amazon Web Services, “Understanding Lambda Event Function scaling”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html (truy cập 03/12/2026).",
+        "[22] Amazon Web Services, “What is Amazon Elastic Container Registry?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html (truy cập 03/12/2026).",
+        "[23] Amazon Web Services, “Throttle requests to your HTTP APIs for better throughput in API Gateway”. [Trực tuyến]. Có tại:",
+        "[24] Amazon Web Services, “Authenticating users with Amazon Cognito user pools”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html (truy cập 03/12/2026).",
+        "[25] Amazon Web Services, “What is Amazon CloudWatch?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html (truy cập 03/12/2026).",
+        "[26] Amazon Web Services, “What is the AWS Serverless Application Model (AWS SAM)?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html (truy cập 03/12/2026)."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": null
+    },
+    {
+      "title": "References & source acknowledgements",
+      "kicker": "REFERENCES / 3 OF 3",
+      "paragraphs": [
+        "[27] Amazon Web Services, “What is CloudFormation?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html (truy cập 03/12/2026).",
+        "[28] DNSE OpenAPI, “Lịch sử OHLC”. [Trực tuyến]. Có tại: https://developers.dnse.com.vn/docs/dnse/get-ohlc-history/ (truy cập 03/12/2026).",
+        "[29] Sở Giao dịch Chứng khoán TP.HCM, “Công bố thông tin danh mục cổ phiếu thành phần chỉ số VN30, kỳ 7/2026”, 15/07/2026. [Trực tuyến]. Có tại: https://staticfile.hsx.vn/Uploads/UploadDocuments/2479382/15072026%20CBTT%20-%20Danh%20muc%20thanh%20phan%20HOSE-Index%20thang%207.2026.pdf (truy cập 03/12/2026).",
+        "[30] Nhà đầu tư, “4 tỷ cổ phiếu GVR sẽ dừng giao dịch trên sàn UPCoM”. [Trực tuyến]. Có tại: https://nhadautu.vn/4-ty-co-phieu-gvr-se-dung-giao-dich-tren-san-upcom-d34453.html (truy cập 03/12/2026).",
+        "[31] VietTimes, “SHB chính thức giao dịch trên HOSE”. [Trực tuyến]. Có tại: https://viettimes.vn/shb-chinh-thuc-giao-dich-tren-hose-post151169.html (truy cập 03/12/2026).",
+        "[32] Báo Đầu tư, “Gần 1 tỷ cổ phiếu VIB chính thức niêm yết trên sàn HoSE”. [Trực tuyến]. Có tại: https://baodautu.vn/gan-1-ty-co-phieu-vib-chinh-thuc-niem-yet-tren-san-hose-d132921.html (truy cập 03/12/2026).",
+        "[33] VietnamPlus, “Cổ phiếu LienVietPostBank sẽ bắt đầu giao dịch trên HOSE từ 9/11”. [Trực tuyến]. Có tại: https://www.vietnamplus.vn/co-phieu-lienvietpostbank-se-bat-dau-giao-dich-tren-hose-tu-911-post674038.vnp (truy cập 03/12/2026).",
+        "[34] Báo Nhân Dân, “BSR chính thức niêm yết trên HOSE”. [Trực tuyến]. Có tại: https://nhandan.vn/31-ty-co-phieu-bsr-chinh-thuc-niem-yet-tren-hose-post856669.html (truy cập 03/12/2026).",
+        "[35] Việt Nam News, “Masan Consumer officially lists on HOSE, marking next phase of value creation”. [Trực tuyến]. Có tại: https://vietnamnews.vn/economy/1732670/masan-consumer-officially-lists-on-hose-marking-next-phase-of-value-creation.html (truy cập 03/12/2026).",
+        "[36] Doanh nhân (Báo Pháp luật Việt Nam), “Hơn 1,2 tỷ cổ phiếu ngân hàng SeABank chính thức giao dịch trên HoSE từ 24/3/2021”. [Trực tuyến]. Có tại: https://doanhnhan.baophapluat.vn/hon-12-ty-co-phieu-ngan-hang-seabank-chinh-thuc-giao-dich-tren-hose-tu-2432021-38338.html (truy cập 03/12/2026).",
+        "[37] Nhà đầu tư, “Hơn 2,3 tỷ cổ phiếu TCX chính thức được niêm yết trên HoSE”. [Trực tuyến]. Có tại: https://nhadautu.vn/hon-23-ty-co-phieu-tcx-chinh-thuc-duoc-niem-yet-tren-hose-d99825.html (truy cập 03/12/2026).",
+        "[38] Báo Đấu thầu, “Niêm yết và chính thức giao dịch cổ phiếu VPL của Công ty CP Vinpearl”. [Trực tuyến]. Có tại: https://baodauthau.vn/niem-yet-va-chinh-thuc-giao-dich-co-phieu-vpl-cua-cong-ty-cp-vinpearl-post178689.html (truy cập 03/12/2026)."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": null
+    },
+    {
+      "title": "Appendix A — Edition and claim boundaries",
+      "kicker": "APPENDIX A",
+      "paragraphs": [
+        "This appendix replaces stale references to an unavailable Appendix A in the original document. The condensed contents and figure references are generated for this edition. Figure numbers 1–7 refer only to the new explanatory figures in this report.",
+        "The original institutional report remains unchanged in private storage. The public edition carries its own metadata, pagination and checksum. No embedded attachments, original screenshots, tracked changes, comments or revision history are included.",
+        "The 68 numbered figures and 44 numbered tables belong to the revised coursework report and are not claimed as the figure/table inventory of this condensed edition. The source contains 68 unique numbered figure captions and 44 unique numbered table captions, each appearing again in its front-matter list.",
+        "Attribution: Group 6 and lecturer Pham Hung, PTIT Faculty of Telecommunications 1. The individual implementation role does not erase the group coursework context.",
+        "Provider acknowledgement: DNSE OpenAPI supplies the documented REST/WebSocket acquisition interfaces; Vnstock appears in the historical Sydney prototype. AWS service documentation and the cited research remain attributed in References. Public visibility does not grant redistribution rights to their datasets or imagery.",
+        "Report revision: December 2026. System version: V5.0. Evidence cutoff: December 3, 2026. No V5.1 release is asserted."
+      ],
+      "bullets": [],
+      "table": null,
+      "diagram": null
+    }
+  ],
+  "referencesCount": 38
+}

@@ -61,7 +61,26 @@
     ],
     "role": "Researcher",
     "technologies": [],
-    "flagship": false
+    "flagship": false,
+    "projectLineageId": "asean-data-audit",
+    "canonicalRepository": null,
+    "relatedRepositories": [],
+    "repositoryRelationship": "Project record",
+    "collaborativeAttribution": [],
+    "implementationStatus": "Research project",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [],
+    "quantitativeClaims": [],
+    "artifactAvailability": "Research artifacts are not publicly distributed.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": null,
+    "licenseDistribution": "See project-specific availability and attribution.",
+    "scientificLimitations": [
+      "A 170-constituent scope does not by itself establish a survivorship-free historical universe.",
+      "Dataset coverage and adjustment assumptions constrain how far results generalize across markets."
+    ],
+    "cvGroup": null,
+    "resourceLinks": []
   },
   {
     "id": "vn30-benchmark",
@@ -122,7 +141,31 @@
     ],
     "role": "Researcher",
     "technologies": [],
-    "flagship": false
+    "flagship": false,
+    "projectLineageId": "vn30-benchmark",
+    "canonicalRepository": null,
+    "relatedRepositories": [],
+    "repositoryRelationship": "Project record",
+    "collaborativeAttribution": [],
+    "implementationStatus": "Research project",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "scientific",
+        "classification": "Research implementation"
+      }
+    ],
+    "quantitativeClaims": [],
+    "artifactAvailability": "Research artifacts are not publicly distributed.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": null,
+    "licenseDistribution": "See project-specific availability and attribution.",
+    "scientificLimitations": [
+      "Scale figures describe experimental scope, not model performance.",
+      "No investment performance, statistical significance, or universally reliable model is claimed."
+    ],
+    "cvGroup": null,
+    "resourceLinks": []
   },
   {
     "id": "pit-benchmark",
@@ -181,7 +224,65 @@
     ],
     "role": "Researcher",
     "technologies": [],
-    "flagship": false
+    "flagship": false,
+    "projectLineageId": "pit-benchmark",
+    "canonicalRepository": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets",
+    "relatedRepositories": [],
+    "repositoryRelationship": "Partial public reproducibility release for frozen V8.1.1",
+    "collaborativeAttribution": [],
+    "implementationStatus": "Research project · accepted conference paper",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "data",
+        "classification": "Research implementation"
+      },
+      {
+        "capabilityId": "rse",
+        "classification": "Research implementation"
+      }
+    ],
+    "quantitativeClaims": [],
+    "artifactAvailability": "Public aggregate inputs reproduce eight main tables and six figure-source datasets; twenty supplementary tables are supplied. Restricted security-level inputs and predictions are excluded.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets/blob/main/docs/REPRODUCIBILITY.md",
+    "licenseDistribution": "No public reuse license assigned; restricted data withheld.",
+    "scientificLimitations": [
+      "The magnitude and direction of any benchmark difference is an empirical question addressed by the paper.",
+      "Historical universe reconstruction does not by itself resolve every source of information leakage."
+    ],
+    "cvGroup": "Selected Scientific Software and Reproducibility",
+    "resourceLinks": [
+      {
+        "label": "Source and aggregate artifacts",
+        "url": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets"
+      },
+      {
+        "label": "Reproducibility documentation",
+        "url": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets/blob/main/docs/REPRODUCIBILITY.md"
+      }
+    ],
+    "repositoryUrl": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets",
+    "cvBullets": [
+      "Frozen V8.1.1 release: original pipeline code, imported helpers, aggregate numerical inputs, integrity and software-behavior tests.",
+      "Public aggregate reproduction covers tables/figures; full model reruns require restricted inputs."
+    ],
+    "releaseBoundary": "Five markets and four registered models. Six manuscript figures, eight main tables and twenty supplementary tables. Public aggregate reproduction does not rerun the complete model experiments. The software README omits publication metadata; the separately established conference acceptance remains in the existing publication record. No DOI or proceedings publication is inferred.",
+    "diagram": {
+      "title": "Five-market PIT public reproducibility workflow",
+      "nodes": [
+        "Frozen V8.1.1",
+        "Public aggregates",
+        "Original renderers",
+        "Six figure datasets",
+        "Eight main tables",
+        "Integrity checks",
+        "Restricted model inputs",
+        "Full rerun boundary"
+      ],
+      "caption": "Original public-release workflow. Aggregate reconstruction and restricted full model experiments have separate artifact requirements.",
+      "layout": "pit"
+    }
   },
   {
     "id": "event-registry",
@@ -241,7 +342,26 @@
     ],
     "role": "Researcher",
     "technologies": [],
-    "flagship": false
+    "flagship": false,
+    "projectLineageId": "event-registry",
+    "canonicalRepository": null,
+    "relatedRepositories": [],
+    "repositoryRelationship": "Project record",
+    "collaborativeAttribution": [],
+    "implementationStatus": "Research project · accepted conference paper (DEFI 2026)",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [],
+    "quantitativeClaims": [],
+    "artifactAvailability": "Research artifacts are not publicly distributed.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": null,
+    "licenseDistribution": "See project-specific availability and attribution.",
+    "scientificLimitations": [
+      "Treatment of absent disclosures depends on assumptions about the disclosure process itself.",
+      "No causal findings or novelty claims are asserted on this page."
+    ],
+    "cvGroup": null,
+    "resourceLinks": []
   },
   {
     "id": "vnfinlake",
@@ -338,6 +458,87 @@
       "Implemented cloud-orchestrated machine learning, runtime verification and immutable forecast releases.",
       "Developed a bilingual financial analytics application with historical and live visualization, model comparison and operational monitoring.",
       "Implemented infrastructure as code, security controls, versioned storage and experimentally evaluated component-level recovery."
+    ],
+    "projectLineageId": "vnfinlake",
+    "canonicalRepository": "https://github.com/nicholas-atptit/btl-AWS",
+    "relatedRepositories": [],
+    "repositoryRelationship": "Public historical Sydney prototype; V5.0 source candidate prepared separately, not published.",
+    "collaborativeAttribution": [],
+    "implementationStatus": "University Coursework Project — Cloud Computing",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "cloud",
+        "classification": "Primary implementation"
+      },
+      {
+        "capabilityId": "data",
+        "classification": "Primary implementation"
+      },
+      {
+        "capabilityId": "ml",
+        "classification": "Primary implementation"
+      },
+      {
+        "capabilityId": "distributed",
+        "classification": "Primary implementation"
+      },
+      {
+        "capabilityId": "applied",
+        "classification": "Primary implementation"
+      }
+    ],
+    "quantitativeClaims": [
+      {
+        "label": "VN30 securities",
+        "value": 30,
+        "definition": "market-data coverage; system snapshot December 3, 2026"
+      },
+      {
+        "label": "intraday candles",
+        "value": 703868,
+        "definition": "six resolutions; 64 sessions; system snapshot December 3, 2026"
+      },
+      {
+        "label": "validated release-dataset rows",
+        "value": 48644,
+        "definition": "December 3 forecast dataset; system snapshot December 3, 2026"
+      },
+      {
+        "label": "WebSocket streams",
+        "value": 183,
+        "definition": "30 securities; system snapshot December 3, 2026"
+      },
+      {
+        "label": "models and baselines",
+        "value": 16,
+        "definition": "11 ML algorithms + 5 baselines; system snapshot December 3, 2026"
+      },
+      {
+        "label": "forecast records",
+        "value": 1792,
+        "definition": "28 eligible securities × 4 horizons × 16 entries; system snapshot December 3, 2026"
+      }
+    ],
+    "artifactAvailability": "Documented V5.0 case study and condensed public technical report. Public btl-AWS main remains the historical Sydney prototype until a separately approved source release.",
+    "technicalReportUrl": "projects/vnfinlake/VNFinLake-V5.0-Public-Technical-Report.pdf",
+    "reproducibilityUrl": null,
+    "licenseDistribution": "See project-specific availability and attribution.",
+    "scientificLimitations": [
+      "Current-constituent universe selection introduces survivorship and selection limitations.",
+      "Single-provider dependence and 64-session historical intraday coverage.",
+      "Browser freshness target not fully met; small, unsynchronized browser sample.",
+      "Primary scheduled EOD after fixes, natural collector startup and weekly retraining were not fully observed at the report cutoff.",
+      "No region-level disaster recovery test or full-system recovery benchmark.",
+      "Limited Lambda concurrency; no formal statistical forecast-comparison test or rolling multi-period validation.",
+      "Modeled cost uncertainty; no representative long-term settled bill."
+    ],
+    "cvGroup": "Flagship Engineering & Research Software",
+    "resourceLinks": [
+      {
+        "label": "Historical public source (Sydney prototype)",
+        "url": "https://github.com/nicholas-atptit/btl-AWS"
+      }
     ]
   },
   {
@@ -413,7 +614,33 @@
     "relatedPublications": [],
     "publicVisibility": true,
     "course": "Database Management Systems",
-    "repositoryUrl": "https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026"
+    "repositoryUrl": "https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026",
+    "projectLineageId": "marketlab-vn30",
+    "canonicalRepository": "https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026",
+    "relatedRepositories": [],
+    "repositoryRelationship": "Project record",
+    "collaborativeAttribution": [],
+    "implementationStatus": "Selected Coursework Project",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "data",
+        "classification": "Primary implementation"
+      }
+    ],
+    "quantitativeClaims": [],
+    "artifactAvailability": "Public source, synthetic demonstration and schema documentation are available under the repository license.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": null,
+    "licenseDistribution": "See project-specific availability and attribution.",
+    "scientificLimitations": [
+      "Manages existing forecasts; does not train machine learning models.",
+      "Public demonstration uses synthetic data and does not reproduce restricted research datasets.",
+      "Historical testing is scoped to the recorded database environments.",
+      "Custom restricted academic license; not an OSI-approved open-source release."
+    ],
+    "cvGroup": "Selected Applied Engineering",
+    "resourceLinks": []
   },
   {
     "id": "radarbase-kubernetes",
@@ -483,7 +710,31 @@
     "publicVisibility": true,
     "projectCode": "06 – SV – 2026 – VT1",
     "nativeTitle": "Tự động hóa vận hành và mở rộng nền tảng RADAR-base với Kubernetes",
-    "supervisor": "MSc. Nguyen Huu Cam — ThS. Nguyễn Hữu Cầm"
+    "supervisor": "MSc. Nguyen Huu Cam — ThS. Nguyễn Hữu Cầm",
+    "projectLineageId": "radarbase-kubernetes",
+    "canonicalRepository": null,
+    "relatedRepositories": [],
+    "repositoryRelationship": "Project record",
+    "collaborativeAttribution": [],
+    "implementationStatus": "University Student Research Project — Proposal",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "distributed",
+        "classification": "Proposed scope"
+      }
+    ],
+    "quantitativeClaims": [],
+    "artifactAvailability": "Private proposal; no health records, certificates or deployment credentials are published.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": null,
+    "licenseDistribution": "See project-specific availability and attribution.",
+    "scientificLimitations": [
+      "Implementation and formal acceptance are not established by the supplied proposal.",
+      "No clinical validation, medical-device certification or verified patient outcomes are claimed."
+    ],
+    "cvGroup": "University Research",
+    "resourceLinks": []
   },
   {
     "id": "ris-6g",
@@ -552,6 +803,688 @@
     "projectCode": "29 – SV – 2025 – VT1",
     "nativeTitle": "Công nghệ bề mặt thông minh có khả năng tái cấu hình (RIS) và ứng dụng trong mạng 6G",
     "supervisor": "MSc. Nguyen Viet Dam — ThS. Nguyễn Viết Đảm",
-    "reportDate": "November 2025"
+    "reportDate": "November 2025",
+    "projectLineageId": "ris-6g",
+    "canonicalRepository": null,
+    "relatedRepositories": [],
+    "repositoryRelationship": "Project record",
+    "collaborativeAttribution": [],
+    "implementationStatus": "Research Report — 2025",
+    "evidenceSnapshotDate": "2026-12-03",
+    "engineeringCapabilities": [],
+    "quantitativeClaims": [],
+    "artifactAvailability": "The private institutional report is summarized without redistributing institutional assets.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": null,
+    "licenseDistribution": "See project-specific availability and attribution.",
+    "scientificLimitations": [
+      "Literature-derived findings are not independently generated experiments.",
+      "No peer-reviewed publication, award or formal project acceptance is asserted."
+    ],
+    "cvGroup": "University Research",
+    "resourceLinks": []
+  },
+  {
+    "id": "vsef",
+    "slug": "vsef",
+    "title": "VSEF — Vietnam Stock Evaluation and Forecasting Framework",
+    "category": "Research Software",
+    "status": "Collaborative research software · offline",
+    "summary": "Governed offline financial forecasting: provider contracts, point-in-time features, validation-only model selection and forecast panels with explicit claim boundaries.",
+    "problem": "Financial forecasts can look comparable while using different targets, historical information or model-selection periods. Offline experiments need a shared computational contract before their metrics can be interpreted together.",
+    "motivation": "Connect data access, temporal construction and model evaluation to an inspectable forecast panel and an explicit claim register.",
+    "question": "How can an offline forecasting framework preserve information-set boundaries from provider inputs through final scoring?",
+    "scope": [
+      "Vietnamese stock and configured index research on historical/local cache data",
+      "Direction, return/price, range/interval and ranking diagnostics remain separate",
+      "Provider contracts, temporal features, validation-only selection and evidence governance",
+      "Collaborative research software; proprietary distribution"
+    ],
+    "architecture": [
+      "Historical local data",
+      "Provider contracts",
+      "Feature construction",
+      "Target and split policy",
+      "Model registry",
+      "Evaluation",
+      "Forecast panels",
+      "Evidence and claims"
+    ],
+    "methodology": [
+      "Separate provider adapters from data contracts; centralized VNstock access and usage-policy checks.",
+      "Build features and targets against explicit information sets and temporal splits.",
+      "Select using validation data; reserve final periods for scoring.",
+      "Keep direction, return, range/interval and ranking diagnostic families distinct."
+    ],
+    "evaluation": [
+      "Provider-contract and usage-policy tests; runtime preflight and repository hygiene tools.",
+      "Feature, governance, evaluation and forecast-panel test infrastructure is present; historical experiments were not rerun for this portfolio."
+    ],
+    "findings": [
+      "A reusable research workflow links local inputs, model comparison, forecast panels and evidence registers.",
+      "The related VN Market Directional Benchmark Lab workspaces share substantial Git ancestry and source blobs; they are represented as lineage, without additional flagship counts."
+    ],
+    "limitations": [
+      "Proprietary software; public visibility grants no reuse license.",
+      "Offline historical/local-data research only; no trading execution or investment advice.",
+      "Selected diagnostic accuracies are context-specific; weak transfer and baseline-sensitive findings remain in the repository."
+    ],
+    "reproducibility": "The repository documents local validation commands, provider-policy checks, runtime preflight and active evidence indexes. Full research runners require their controlling experimental protocol and lawful local inputs.",
+    "availability": "Public repository access supports inspection of the documented research workflow; reuse requires permission under its proprietary notice.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D",
+      "B"
+    ],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "year": 2026,
+    "role": "Collaborative research contribution",
+    "collaborativeAttribution": [
+      "Luong Minh Quan — PTIT",
+      "Nguyen Nguyet Ha — NEU"
+    ],
+    "classifications": [
+      "Research Software"
+    ],
+    "technologies": [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "Data contracts",
+      "Temporal validation"
+    ],
+    "repositoryUrl": "https://github.com/nicholas-atptit/VSEF-PTIT-NEU",
+    "projectLineageId": "vsef-research-software",
+    "canonicalRepository": "https://github.com/nicholas-atptit/VSEF-PTIT-NEU",
+    "relatedRepositories": [
+      {
+        "url": "https://github.com/nicholas-atptit/VSEF_NEU_PTIT_Research_1",
+        "relationship": "Related VN Market Directional Benchmark Lab workspace; shared ancestry, separately evolving snapshot."
+      },
+      {
+        "url": "https://github.com/nicholas-atptit/VSEF-PTIT-NEU-v7-clone-3",
+        "relationship": "Related VN Market Directional Benchmark Lab clone/continuation; shared ancestry, canonical successor not established."
+      },
+      {
+        "url": "https://github.com/nicholas-atptit/vietnam-Stock-QML",
+        "relationship": "Standalone QML migration; separate experimental implementation within VSEF lineage."
+      }
+    ],
+    "repositoryRelationship": "Canonical project repository",
+    "implementationStatus": "Collaborative research software · offline",
+    "evidenceSnapshotDate": "2026-12-07",
+    "quantitativeClaims": [],
+    "artifactAvailability": "Public code and documentation; restricted inputs excluded where indicated.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": "https://github.com/nicholas-atptit/VSEF-PTIT-NEU#readme",
+    "licenseDistribution": "Proprietary; not open source; no code or protected implementation reproduced here.",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "data",
+        "classification": "Research implementation"
+      },
+      {
+        "capabilityId": "ml",
+        "classification": "Research implementation"
+      },
+      {
+        "capabilityId": "rse",
+        "classification": "Research implementation"
+      }
+    ],
+    "scientificLimitations": [
+      "Proprietary software; public visibility grants no reuse license.",
+      "Offline historical/local-data research only; no trading execution or investment advice.",
+      "Selected diagnostic accuracies are context-specific; weak transfer and baseline-sensitive findings remain in the repository."
+    ],
+    "cvGroup": "Flagship Engineering & Research Software",
+    "cvBullets": [
+      "Collaborative offline forecasting framework: provider contracts, temporal features, validation-only model selection and evidence-governed forecast panels.",
+      "Research attribution: Luong Minh Quan and Nguyen Nguyet Ha. Proprietary, research-only software."
+    ],
+    "diagram": {
+      "title": "VSEF — Vietnam Stock Evaluation and Forecasting Framework",
+      "nodes": [
+        "Historical local data",
+        "Provider contracts",
+        "Feature construction",
+        "Target and split policy",
+        "Model registry",
+        "Evaluation",
+        "Forecast panels",
+        "Evidence and claims"
+      ],
+      "caption": "Original overview of the publicly described offline research workflow."
+    },
+    "researchLineageNote": "The directional lab separates stock and index benchmarks, with provider-policy enforcement, data forensics, active evidence indexes, runtime preflight and reproducibility tooling. Its two related repositories share ancestry; neither is counted as an independent flagship or declared the canonical successor.",
+    "resourceLinks": []
+  },
+  {
+    "id": "hackaithon-diagnostics",
+    "slug": "hackaithon-diagnostics",
+    "title": "Evidence-Governed ML Diagnostic Framework — HackAIthon 2026",
+    "category": "ML Systems",
+    "status": "Hackathon MVP · local diagnostics",
+    "summary": "A local ML diagnostic runtime connects canonical payloads, an eight-layer DAG, forecast-versus-actual evaluation and evidence retrieval to human review.",
+    "problem": "A diagnostic catalog can contain many entries without enough matching evidence to support every output. Dependencies, missing inputs and review authority need explicit runtime treatment.",
+    "motivation": "Turn local model evidence into bounded, auditable diagnostic packets for human review.",
+    "question": "How can a local diagnostic DAG validate its payload, track dependencies and route conclusions without gaining execution authority?",
+    "scope": [
+      "Local/static evidence and an offline file gateway",
+      "Eight-layer diagnostic chain with topological execution",
+      "Engine specifications/results and an initial inventory of 83 diagnostic entries/adapters",
+      "Forecast-versus-actual construction, local Parquet/JSONL storage and read-only retrieval"
+    ],
+    "architecture": [
+      "Local evidence",
+      "Canonical payload",
+      "Quant core",
+      "Scenario and risk",
+      "Decision lane",
+      "Context and calibration",
+      "Research allocation view",
+      "Human-review router"
+    ],
+    "methodology": [
+      "Validate EngineSpec and EngineResult identifiers before topological DAG execution.",
+      "Load explicit local files through an offline gateway; derive actual outcomes only when matching local bars exist.",
+      "Use a local Parquet adapter with JSONL fallback and an explicit store root for evidence writes.",
+      "Keep retrieval read-only; route diagnostic conclusions to human review."
+    ],
+    "evaluation": [
+      "Local deterministic fixtures exercise DAG execution, payload validation, outcome construction and serialization.",
+      "Risk, scenario, decision-lane and acceptance-gate code is present. The portfolio inspection did not train or validate the registered model inventory."
+    ],
+    "findings": [
+      "The initial inventory records 83 diagnostic entries/adapters, including baseline, classical, statistical and deep-learning interfaces; it is not a count of independently trained models.",
+      "Local JSONL evidence storage and read-only retrieval are implemented."
+    ],
+    "limitations": [
+      "Demonstration fixtures are not empirical performance evidence.",
+      "Server database and several storage/control-plane elements remain architecture contracts or future scope.",
+      "Localhost Ollama is an optional experiment; no external production deployment or live provider ingestion is established.",
+      "No autonomous training claim, trading authority, investment recommendation, award or placement is made."
+    ],
+    "reproducibility": "Deterministic local scenarios and acceptance gates exercise payload validation, diagnostic execution, actual-outcome construction and optional explicit persistence. They validate software behavior rather than the performance of the full registered inventory.",
+    "availability": "Public code and local demonstration commands are available. Generated training outputs, live provider ingestion and a deployed server database are outside the claimed MVP boundary.",
+    "pillars": [
+      "P1",
+      "P2"
+    ],
+    "tracks": [
+      "D"
+    ],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "year": 2026,
+    "role": "Repository contributor",
+    "collaborativeAttribution": [],
+    "classifications": [
+      "ML Systems"
+    ],
+    "technologies": [
+      "Python",
+      "DAG runtime",
+      "Parquet",
+      "JSONL",
+      "Local evidence"
+    ],
+    "repositoryUrl": "https://github.com/nicholas-atptit/VSEF-HackAIthon-26",
+    "projectLineageId": "hackaithon-diagnostics",
+    "canonicalRepository": "https://github.com/nicholas-atptit/VSEF-HackAIthon-26",
+    "relatedRepositories": [],
+    "repositoryRelationship": "Canonical project repository",
+    "implementationStatus": "Hackathon MVP · local diagnostics",
+    "evidenceSnapshotDate": "2026-12-07",
+    "quantitativeClaims": [
+      {
+        "label": "Initial diagnostic inventory",
+        "value": 83,
+        "definition": "Registered diagnostic entries/adapters; not independently trained and validated models."
+      }
+    ],
+    "artifactAvailability": "Public code and documentation; restricted inputs excluded where indicated.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": "https://github.com/nicholas-atptit/VSEF-HackAIthon-26#readme",
+    "licenseDistribution": "No public reuse license established",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "ml",
+        "classification": "Research implementation"
+      }
+    ],
+    "scientificLimitations": [
+      "Demonstration fixtures are not empirical performance evidence.",
+      "Server database and several storage/control-plane elements remain architecture contracts or future scope.",
+      "Localhost Ollama is an optional experiment; no external production deployment or live provider ingestion is established.",
+      "No autonomous training claim, trading authority, investment recommendation, award or placement is made."
+    ],
+    "cvGroup": "Flagship Engineering & Research Software",
+    "cvBullets": [
+      "Local diagnostic DAG with canonical payload validation, forecast/actual evaluation, risk and scenario engines, and human-review routing.",
+      "Local Parquet/JSONL adapters and read-only evidence retrieval; fixtures, optional Ollama and future contracts remain distinct."
+    ],
+    "diagram": {
+      "title": "HackAIthon — Local diagnostic DAG",
+      "nodes": [
+        "Quant core",
+        "Scenario diagnostics",
+        "Risk diagnostics",
+        "Decision lane",
+        "Market context",
+        "Calibration",
+        "Research allocation view",
+        "Human-review router"
+      ],
+      "caption": "Original view of the eight-layer diagnostic DAG. Local evidence and canonical payload validation precede execution; outputs remain subject to human review."
+    },
+    "implementationLayers": [
+      {
+        "label": "Implemented locally",
+        "items": [
+          "Engine contracts and catalog generators",
+          "Topological DAG execution",
+          "Payload validation and offline gateway",
+          "Outcome builder, risk/scenario diagnostics",
+          "Parquet/JSONL adapter and evidence retrieval"
+        ]
+      },
+      {
+        "label": "Demonstration fixtures",
+        "items": [
+          "Deterministic local end-to-end scenario",
+          "Static sample evidence and demo dashboard artifact"
+        ]
+      },
+      {
+        "label": "Optional experiments",
+        "items": [
+          "Localhost Ollama evidence explanation",
+          "Explicit bounded local training workflows; no completed autonomous training claim"
+        ]
+      },
+      {
+        "label": "Contracts and future scope",
+        "items": [
+          "Server database and later serving layer",
+          "Human-reviewed fine-tune candidates",
+          "Periodic control-plane and social-context contracts"
+        ]
+      }
+    ],
+    "resourceLinks": []
+  },
+  {
+    "id": "icue",
+    "slug": "icue",
+    "title": "ICUE — Information-Controlled Uncertainty Evaluation",
+    "category": "Scientific Computing",
+    "status": "Working manuscript · not submitted",
+    "summary": "Statistical research software combines reconstructability diagnostics, representation controls and utility attenuation analysis with frozen protocols and numerical provenance.",
+    "problem": "An uncertainty score can appear useful because it re-encodes information missing from a weak baseline. Incremental performance depends on the baseline information, the learner and the outcome definition.",
+    "motivation": "Separate reconstructability, representation effects and utility attenuation before interpreting an uncertainty representation as new predictive information.",
+    "question": "Does an uncertainty representation add out-of-sample forecast-error prediction value when baseline information, learner and outcome are held fixed?",
+    "scope": [
+      "E1–E11 experimental package and E6-R regularization robustness extension",
+      "Reconstructability Diagnostics, Representation Controls and Utility Attenuation Analysis",
+      "Frozen protocols, simulation diagnostics, replay and acceptance gates",
+      "19 E6-R source modules and 19 documented material methodological corrections"
+    ],
+    "architecture": [
+      "Frozen protocol",
+      "Baseline information",
+      "RD / RC / UA",
+      "E1–E11 and E6-R",
+      "Replay and gates",
+      "Aggregate tables",
+      "Numerical provenance",
+      "Methodological audit"
+    ],
+    "methodology": [
+      "Evaluate uncertainty conditional on baseline information, learner and outcome.",
+      "Separate reconstructability, representation effects and utility attenuation.",
+      "Freeze experimental configuration; retain regularization sensitivity, simulation validation and replay gates.",
+      "Track numerical provenance through checksum manifests and a methodological correction ledger."
+    ],
+    "evaluation": [
+      "E6-R preserves regularization sensitivity, replay reconciliation and gate receipts alongside aggregate result tables.",
+      "The methodological audit ledger retains original findings, corrections and their scientific impact; historical results are not silently replaced.",
+      "Independent validation, practical equivalence and inferential validity retain their unresolved status."
+    ],
+    "findings": [
+      "Maximum evidence level 3; this level is not universally achieved.",
+      "Regularization robustness is an extension of the same research process, not independent validation."
+    ],
+    "limitations": [
+      "Independent validation is not established; practical equivalence is not decided.",
+      "Statistical inference is not validated. Intervals are descriptive, not inferential confidence intervals.",
+      "The C6 transfer-inferiority claim was withdrawn.",
+      "Restricted prediction-level files, bootstrap arrays and price ledgers prevent complete independent reproduction.",
+      "Working manuscript: not submitted, not accepted, no journal assigned and no DOI."
+    ],
+    "reproducibility": "Checksums, configuration artifacts and replay/acceptance code support numerical provenance for the public subset. Prediction-level files, bootstrap arrays and security-level ledgers are withheld; aggregate inspection is distinct from a complete independent rerun.",
+    "availability": "The repository is the public subset of a larger supervisor package. The working manuscript has no submission, acceptance, journal assignment or DOI.",
+    "pillars": [
+      "P2"
+    ],
+    "tracks": [
+      "A",
+      "D"
+    ],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "year": 2026,
+    "role": "First-listed author in the documented research team",
+    "collaborativeAttribution": [
+      "Minh Quan Luong",
+      "Dao Thi Thuy Quynh",
+      "Hoang Dinh Tuan Anh"
+    ],
+    "classifications": [
+      "Scientific Computing"
+    ],
+    "technologies": [
+      "Python",
+      "NumPy",
+      "Statistical diagnostics",
+      "Simulation",
+      "Checksum manifests"
+    ],
+    "repositoryUrl": "https://github.com/nicholas-atptit/Predictive-Uncertainty-Beyond-Risk-Controls-",
+    "projectLineageId": "icue",
+    "canonicalRepository": "https://github.com/nicholas-atptit/Predictive-Uncertainty-Beyond-Risk-Controls-",
+    "relatedRepositories": [],
+    "repositoryRelationship": "Canonical project repository",
+    "implementationStatus": "Working manuscript · not submitted",
+    "evidenceSnapshotDate": "2026-12-07",
+    "quantitativeClaims": [
+      {
+        "label": "Published E6-R source modules",
+        "value": 19,
+        "definition": "Python modules directly under 01_Source_Code/E6_R at current public snapshot."
+      },
+      {
+        "label": "Material methodological issues",
+        "value": 19,
+        "definition": "A01–A19 in the methodological audit ledger; corrections do not establish independent validation."
+      }
+    ],
+    "artifactAvailability": "Public code and documentation; restricted inputs excluded where indicated.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": "https://github.com/nicholas-atptit/Predictive-Uncertainty-Beyond-Risk-Controls-/blob/main/REPRODUCTION_GUIDE.md",
+    "licenseDistribution": "No public reuse license established",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "rse",
+        "classification": "Research implementation"
+      },
+      {
+        "capabilityId": "scientific",
+        "classification": "Research implementation"
+      }
+    ],
+    "scientificLimitations": [
+      "Independent validation is not established; practical equivalence is not decided.",
+      "Statistical inference is not validated. Intervals are descriptive, not inferential confidence intervals.",
+      "The C6 transfer-inferiority claim was withdrawn.",
+      "Restricted prediction-level files, bootstrap arrays and price ledgers prevent complete independent reproduction.",
+      "Working manuscript: not submitted, not accepted, no journal assigned and no DOI."
+    ],
+    "cvGroup": "Selected Scientific Software and Reproducibility",
+    "cvBullets": [
+      "RD, RC and UA evaluation framework; frozen E1–E11 protocols, E6-R robustness, replay gates, simulation diagnostics and numerical provenance.",
+      "Working manuscript with Minh Quan Luong, Dao Thi Thuy Quynh and Hoang Dinh Tuan Anh, in that order; no accepted-publication status."
+    ],
+    "diagram": {
+      "title": "ICUE — Information-Controlled Uncertainty Evaluation",
+      "nodes": [
+        "Frozen protocol",
+        "Baseline information",
+        "RD / RC / UA",
+        "E1–E11 and E6-R",
+        "Replay and gates",
+        "Aggregate tables",
+        "Numerical provenance",
+        "Methodological audit"
+      ],
+      "caption": "Original explanatory illustration of publicly described responsibilities; not a copy of a protected implementation diagram."
+    },
+    "resourceLinks": []
+  },
+  {
+    "id": "vietnam-stock-qml",
+    "slug": "vietnam-stock-qml",
+    "title": "Vietnam Stock Quantum Machine Learning Experiments",
+    "category": "Scientific Computing",
+    "status": "Exploratory research software · CPU simulation",
+    "summary": "A standalone VSEF migration organizes three quantum model families, modular notebooks, environment validation and synthetic smoke fixtures.",
+    "problem": "Quantum model labels can hide substantial implementation differences. Kernel variants, variational classifiers and hybrid networks need distinct model identities, controlled inputs and reproducible environments.",
+    "motivation": "Make exploratory quantum implementations inspectable while retaining the source lineage and the boundary between historical diagnostics and newer code.",
+    "question": "How can three quantum model families be compared through consistent feature construction, CPU simulation and explicit artifact lineage?",
+    "scope": [
+      "Three families: Quantum Kernel Classifier, Variational Quantum Classifier and Hybrid QNN",
+      "Qiskit Machine Learning and PennyLane with CPU simulation",
+      "Modular notebooks, data manifests, environment validation and synthetic smoke fixtures",
+      "Historical classical-readout proxy retained separately from the newer real QNN"
+    ],
+    "architecture": [
+      "Rights-cleared inputs",
+      "Temporal features",
+      "Quantum kernel",
+      "Variational classifier",
+      "Hybrid QNN",
+      "CPU simulation",
+      "Evaluation",
+      "Manifests and smoke tests"
+    ],
+    "methodology": [
+      "Quantum Kernel Classifier and Variational Quantum Classifier use Qiskit Machine Learning.",
+      "Hybrid QNN uses PennyLane; kernel variants remain one algorithm family.",
+      "Data manifests document withheld historical inputs; synthetic fixtures exercise code paths.",
+      "Preserve the historical PennyLane classical-readout proxy separately from the newer real QNN."
+    ],
+    "evaluation": [
+      "Environment, data and notebook validators plus reproducibility scripts are present.",
+      "CPU Qiskit Aer and PennyLane simulation are documented; historical outputs are preserved without claiming independent reproduction."
+    ],
+    "findings": [
+      "Three model families are represented; a standalone migration preserves VSEF provenance."
+    ],
+    "limitations": [
+      "No quantum hardware execution, quantum advantage or robust forecasting superiority is established.",
+      "The newer QNN is not a reproduction of the historical classical-readout proxy.",
+      "Restricted inputs prevent complete independent historical reproduction; reuse permission remains unresolved."
+    ],
+    "reproducibility": "Environment, data and notebook validators support the bundled synthetic smoke path. Historical results remain separate artifacts; recreating their inputs requires lawful reconstruction against the data manifest.",
+    "availability": "Source, notebooks and synthetic fixtures are public. Historical provider caches are excluded and a standalone reuse license is unresolved.",
+    "pillars": [
+      "P2"
+    ],
+    "tracks": [
+      "B",
+      "D"
+    ],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "year": 2026,
+    "role": "Standalone migration within collaborative VSEF lineage",
+    "collaborativeAttribution": [
+      "VSEF contributor/research attribution retained; see repository CITATION.cff."
+    ],
+    "classifications": [
+      "Scientific Computing"
+    ],
+    "technologies": [
+      "Qiskit Machine Learning",
+      "PennyLane",
+      "Jupyter",
+      "Python",
+      "CPU simulation"
+    ],
+    "repositoryUrl": "https://github.com/nicholas-atptit/vietnam-Stock-QML",
+    "projectLineageId": "vsef-research-software",
+    "canonicalRepository": "https://github.com/nicholas-atptit/vietnam-Stock-QML",
+    "relatedRepositories": [
+      {
+        "url": "https://github.com/nicholas-atptit/VSEF-PTIT-NEU",
+        "relationship": "Source research lineage"
+      }
+    ],
+    "repositoryRelationship": "Standalone migration from VSEF",
+    "implementationStatus": "Exploratory research software · CPU simulation",
+    "evidenceSnapshotDate": "2026-12-07",
+    "quantitativeClaims": [],
+    "artifactAvailability": "Public code and documentation; restricted inputs excluded where indicated.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": "https://github.com/nicholas-atptit/vietnam-Stock-QML#readme",
+    "licenseDistribution": "No public reuse license established",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "ml",
+        "classification": "Research implementation"
+      },
+      {
+        "capabilityId": "scientific",
+        "classification": "Research implementation"
+      }
+    ],
+    "scientificLimitations": [
+      "No quantum hardware execution, quantum advantage or robust forecasting superiority is established.",
+      "The newer QNN is not a reproduction of the historical classical-readout proxy.",
+      "Restricted inputs prevent complete independent historical reproduction; reuse permission remains unresolved."
+    ],
+    "cvGroup": "Selected Scientific Software and Reproducibility",
+    "cvBullets": [
+      "Qiskit quantum kernel and variational classifiers, PennyLane hybrid QNN, modular notebooks and CPU simulation.",
+      "Standalone VSEF migration; manifests, environment validation and synthetic smoke tests preserve historical/proxy distinctions."
+    ],
+    "diagram": {
+      "title": "Vietnam Stock Quantum Machine Learning Experiments",
+      "nodes": [
+        "Rights-cleared inputs",
+        "Temporal features",
+        "Quantum kernel",
+        "Variational classifier",
+        "Hybrid QNN",
+        "CPU simulation",
+        "Evaluation",
+        "Manifests and smoke tests"
+      ],
+      "caption": "Three parallel model families share temporal features and CPU simulation. Kernel variants remain within the first family.",
+      "layout": "qml"
+    },
+    "resourceLinks": []
+  },
+  {
+    "id": "nexar-auto-pricer",
+    "slug": "nexar-auto-pricer",
+    "title": "AIO Nexar Auto Pricer",
+    "category": "Applied Software Engineering",
+    "status": "Windows desktop application",
+    "summary": "A Python desktop application automates electronic-component price lookup through Nexar and Excel processing in a background worker.",
+    "problem": "Component-price lookup combines spreadsheet parsing, supplier/API responses and currency conversion. Running the whole process on the GUI thread would make a desktop application unresponsive during larger workbooks.",
+    "motivation": "Separate interface, background processing and provider access so an Excel-based pricing workflow remains usable and configurable.",
+    "question": "How can a desktop tool collect component quotes and write Excel output while keeping its graphical interface responsive?",
+    "scope": [
+      "Windows desktop GUI and background worker",
+      "Nexar electronic-component lookup and currency conversion",
+      "Excel input/output and local application configuration",
+      "PyInstaller portable packaging specification; executable distribution reviewed separately"
+    ],
+    "architecture": [
+      "Excel input",
+      "GUI configuration",
+      "Background worker",
+      "Nexar API",
+      "Currency conversion",
+      "Price selection",
+      "Excel output",
+      "Portable packaging"
+    ],
+    "methodology": [
+      "Separate the graphical interface, Excel processor, API client and local application configuration.",
+      "Perform background processing to keep the GUI responsive.",
+      "Convert currencies while comparing electronic-component quotes.",
+      "Use a PyInstaller specification for portable Windows packaging."
+    ],
+    "evaluation": [
+      "The interface, Excel processor, Nexar client and configuration loader form separate source modules.",
+      "Background work is separated from GUI interaction, and the PyInstaller specification identifies packaging inputs.",
+      "The case study makes no measured adoption, cost-saving or executable-security claim."
+    ],
+    "findings": [
+      "The source supports an applied business-process automation case study without an adoption or savings claim."
+    ],
+    "limitations": [
+      "API credentials must remain private and provider usage terms apply.",
+      "No quota-bypass behavior is endorsed; the repository documentation requires a usage-policy review.",
+      "No independent executable security or distribution review, adoption measure or financial saving is established."
+    ],
+    "reproducibility": "Python source and the PyInstaller specification describe the application and packaging path. API integration requires a private lawful configuration and compliance with the provider terms.",
+    "availability": "MIT-licensed source is linked. No API credentials or portable executable are distributed through this portfolio.",
+    "pillars": [],
+    "tracks": [],
+    "relatedPublications": [],
+    "publicVisibility": true,
+    "year": 2026,
+    "role": "Application repository contributor",
+    "collaborativeAttribution": [],
+    "classifications": [
+      "Applied Software Engineering"
+    ],
+    "technologies": [
+      "Python",
+      "Tkinter",
+      "Excel",
+      "Nexar API",
+      "PyInstaller"
+    ],
+    "repositoryUrl": "https://github.com/nicholas-atptit/bom-automatic-v2",
+    "projectLineageId": "nexar-auto-pricer",
+    "canonicalRepository": "https://github.com/nicholas-atptit/bom-automatic-v2",
+    "relatedRepositories": [],
+    "repositoryRelationship": "Canonical project repository",
+    "implementationStatus": "Windows desktop application",
+    "evidenceSnapshotDate": "2026-12-07",
+    "quantitativeClaims": [],
+    "artifactAvailability": "Public code and documentation; restricted inputs excluded where indicated.",
+    "technicalReportUrl": null,
+    "reproducibilityUrl": "https://github.com/nicholas-atptit/bom-automatic-v2#readme",
+    "licenseDistribution": "MIT source license; third-party API terms and executable distribution remain separate.",
+    "engineeringCapabilities": [
+      {
+        "capabilityId": "applied",
+        "classification": "Supporting implementation"
+      }
+    ],
+    "scientificLimitations": [
+      "API credentials must remain private and provider usage terms apply.",
+      "No quota-bypass behavior is endorsed; the repository documentation requires a usage-policy review.",
+      "No independent executable security or distribution review, adoption measure or financial saving is established."
+    ],
+    "cvGroup": "Selected Applied Engineering",
+    "cvBullets": [
+      "Windows GUI for Nexar component lookup, Excel input/output, background processing, currency conversion and PyInstaller packaging."
+    ],
+    "diagram": {
+      "title": "AIO Nexar Auto Pricer",
+      "nodes": [
+        "Excel input",
+        "GUI configuration",
+        "Background worker",
+        "Nexar API",
+        "Currency conversion",
+        "Price selection",
+        "Excel output",
+        "Portable packaging"
+      ],
+      "caption": "Original explanatory illustration of publicly described responsibilities; not a copy of a protected implementation diagram.",
+      "layout": "nexar"
+    },
+    "resourceLinks": []
   }
 ]

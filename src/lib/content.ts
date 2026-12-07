@@ -15,6 +15,7 @@ import skills from '../../data/skills.json';
 import certifications from '../../data/certifications.json';
 import links from '../../data/links.json';
 import vnfinlake from '../../data/projects/vnfinlake.json';
+import engineering from '../../data/engineering.json';
 export interface ResearchProject {
   id: string;
   slug: string;
@@ -54,6 +55,26 @@ export interface ResearchProject {
   applicationAvailable?: boolean;
   version?: string;
   cvBullets?: string[];
+  projectLineageId?: string;
+  canonicalRepository?: string | null;
+  relatedRepositories?: { url: string; relationship: string }[];
+  repositoryRelationship?: string;
+  collaborativeAttribution?: string[];
+  implementationStatus?: string;
+  evidenceSnapshotDate?: string;
+  quantitativeClaims?: { label: string; value: number; definition: string }[];
+  artifactAvailability?: string;
+  technicalReportUrl?: string | null;
+  reproducibilityUrl?: string | null;
+  licenseDistribution?: string;
+  engineeringCapabilities?: { capabilityId: string; classification: string }[];
+  scientificLimitations?: string[];
+  resourceLinks?: { label: string; url: string }[];
+  cvGroup?: string | null;
+  diagram?: { title: string; nodes: string[]; caption: string; layout?: string };
+  implementationLayers?: { label: string; items: string[] }[];
+  researchLineageNote?: string;
+  releaseBoundary?: string;
 }
 const projects: ResearchProject[] = projectRecords;
 export {
@@ -74,6 +95,7 @@ export {
   certifications,
   links,
   vnfinlake,
+  engineering,
 };
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path = '') => `${base}/${path.replace(/^\//, '')}`;

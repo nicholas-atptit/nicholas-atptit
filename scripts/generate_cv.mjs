@@ -105,6 +105,20 @@ try {
     margin: { top: '15mm', right: '16mm', bottom: '18mm', left: '16mm' },
   });
   await copyFile(pdfPath, resolve(distCV, pdfName));
+  for (const doc of [
+    {route:'research/statement/',dir:'research',name:'Luong-Minh-Quan-Research-Statement.pdf',label:'Research Statement'},
+    {route:'engineering/cv/',dir:'cv',name:'Luong-Minh-Quan-Engineering-CV.pdf',label:'Engineering CV'},
+  ]) {
+    await page.goto(`${origin}${base}${doc.route}`,{waitUntil:'networkidle'});
+    await page.evaluate(() => document.fonts.ready);
+    await page.emulateMedia({media:'print',reducedMotion:'reduce',colorScheme:'light'});
+    const target=resolve(root,'public',doc.dir,doc.name);
+    await mkdir(dirname(target),{recursive:true});
+    await page.pdf({path:target,format:'A4',printBackground:true,preferCSSPageSize:true,tagged:true,outline:true,displayHeaderFooter:true,headerTemplate:'<div></div>',footerTemplate:`<div style="font-family:Arial;font-size:8px;color:#475569;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>Luong Minh Quan · ${doc.label}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,margin:{top:'15mm',right:'16mm',bottom:'18mm',left:'16mm'}});
+    await mkdir(resolve(dist,doc.dir),{recursive:true});
+    await copyFile(target,resolve(dist,doc.dir,doc.name));
+    console.log(`Generated ${doc.label} PDF from shared registry.`);
+  }
   const profile = JSON.parse(await readFile(resolve(root, 'data', 'profile.json'), 'utf8'));
   const identity = JSON.parse(
     await readFile(resolve(root, 'data', 'research_identity.json'), 'utf8'),

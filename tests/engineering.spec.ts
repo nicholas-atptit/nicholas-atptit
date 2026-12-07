@@ -30,7 +30,7 @@ test('category and pillar filters intersect without duplicated projects', async 
   await page.locator('[data-category-filter=""]').click();
   await expect(page.locator('[data-project]:visible')).toHaveCount(3);
   await page.locator('[data-project-filter=""]').click();
-  await expect(page.locator('[data-project]:visible')).toHaveCount(8);
+  await expect(page.locator('[data-project]:visible')).toHaveCount(registry.length);
 });
 
 test('flagship explorers, progressive detail and keyboard gallery work', async ({ page }) => {

@@ -18,6 +18,7 @@ import {
     <p class="eyebrow">RESEARCH STATEMENT / DECEMBER 2026</p>
     <h1>{identity.title}</h1>
     <p class="page-deck">{identity.subtitle}</p>
+    <a class="button primary" href={url('research/Luong-Minh-Quan-Research-Statement.pdf')} download>Download PDF ↓</a>
     <button class="button secondary" data-print>
       Print research statement ↗
     </button>
@@ -39,12 +40,8 @@ import {
       event-registry record. Each study is presented with its current publication status and its
       stated scope.
     </p>
-    <h2>Engineering the research infrastructure</h2>
-    <p>
-      VNFinLake and MarketLab VN30 connect this research agenda to implemented data systems. They
-      make dataset lineage, temporal eligibility and evaluation artifacts explicit while preserving
-      the distinction between operational reproducibility and scientific validity.
-    </p>
+    <h2>Research Software and Computational Infrastructure</h2>
+    <p>Data integrity comes before modeling. VNFinLake and MarketLab make temporal eligibility, provenance and reliable forecast releases explicit; VSEF connects provider contracts to information-set boundaries and controlled model comparison. The five-market PIT release makes aggregate evaluation artifacts reproducible. ICUE adds frozen protocols, replay gates and traceable numerical evidence while retaining unresolved inference and independence limits. These systems support a research program built around reproducible evaluation and defensible interpretation.</p>
     <ul>
       {projects
         .filter((p) => ['vnfinlake', 'marketlab-vn30'].includes(p.id))

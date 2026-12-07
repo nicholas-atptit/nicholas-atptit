@@ -13,6 +13,8 @@ const sections = [
   ['contribution', 'Contribution'],
   ['evolution', 'Evolution'],
   ['architecture', 'Architecture'],
+  ['decisions', 'Decisions'],
+  ['documentation', 'Technical report'],
   ['data', 'Data engineering'],
   ['streaming', 'Streaming'],
   ['mlops', 'MLOps'],
@@ -40,7 +42,7 @@ const sections = [
     </p>
     <div class="hero-actions">
       <a class="button primary" href={p.repositoryUrl}>
-        GitHub repository ↗
+        Historical source repository ↗
       </a>
       {p.applicationAvailable && (
         <a class="button secondary" href={p.applicationUrl}>
@@ -98,7 +100,7 @@ const sections = [
         <div>
           <dt>System version</dt>
           <dd>
-            {p.version} · report-recorded tag {v.sourceTag}
+            {p.version} · local-only tag {v.sourceTag}
           </dd>
         </div>
         <div>
@@ -111,6 +113,29 @@ const sections = [
         infrastructure. It does not establish cross-market generalization or complete point-in-time
         validity.
       </p>
+    </section>
+    <section id="documentation">
+      <p class="eyebrow">TECHNICAL DOCUMENTATION / REVISED EDITION</p>
+      <div class="report-card">
+        <h2>{v.technicalReport.title}</h2>
+        <p>{v.technicalReport.edition}</p>
+        <p><strong>{v.technicalReport.format}</strong> · {v.technicalReport.date} · {v.technicalReport.publicPages} pages</p>
+        <p>{v.technicalReport.institution} · {v.technicalReport.faculty} · {v.technicalReport.course} ({v.technicalReport.courseCode}) · Lecturer: {v.technicalReport.lecturer}</p>
+        <p>System evidence cutoff: {v.technicalReport.cutoff}. {v.technicalReport.originalPaginationNote}</p>
+        <div class="hero-actions">
+          <a class="button primary" href={url(v.technicalReport.path)}>View Technical Report ↗</a>
+          <a class="button secondary" href={url(v.technicalReport.path)} download>Download Public Report PDF ↓</a>
+          <a class="text-link" href="#architecture">Architecture Overview ↓</a>
+          <a class="text-link" href={p.repositoryUrl}>Source Repository ↗</a>
+        </div>
+        <p class="small">This condensed edition preserves engineering decisions and limitations, with original explanatory diagrams in place of operational screenshots. It is adapted from the university report, not the identical submitted document.</p>
+        <details><summary>PDF checksum (SHA-256)</summary><p class="mono report-checksum">{v.technicalReport.sha256}</p></details>
+      </div>
+      <h3>Source availability</h3><p>{v.sourceRelease.boundary}</p><p>{v.sourceRelease.tagStatus}. The revised report is a later documentation edition of V5.0.</p>
+    </section>
+    <section id="decisions">
+      <p class="eyebrow">ENGINEERING DECISIONS / DECEMBER 3 SNAPSHOT</p><h2>Why the system takes this shape.</h2>
+      <div class="decision-grid">{v.decisions.map((d, i) => <article><p class="mono">DECISION 0{i + 1}</p><h3>{d.title}</h3><p><strong>{d.decision}</strong></p><p>{d.reason}</p></article>)}</div>
     </section>
     <section id="evolution">
       <p class="eyebrow">02 / ARCHITECTURE AS AN EXPERIMENT</p>

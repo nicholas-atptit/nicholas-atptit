@@ -1,0 +1,35 @@
+---
+import { engineering, projects, url } from '../lib/content';
+---
+<div class="capability-matrix" data-capability-matrix>
+  <label for="capability-focus">Explore a capability</label>
+  <select id="capability-focus" data-capability-filter>
+    <option value="">All capabilities</option>
+    {engineering.capabilities.map((c) => <option value={c.id}>{c.title}</option>)}
+  </select>
+  <p class="small muted">Qualitative evidence categories describe project contributions. Proposed scope is shown separately from implementation.</p>
+  <p role="status" data-capability-count>{engineering.capabilities.length} capabilities</p>
+  <div class="capability-rows">
+    {engineering.capabilities.map((c) => (
+      <article data-capability={c.id} class="capability-row">
+        <div><p class="eyebrow">{c.section}</p><h3>{c.title}</h3><p>{c.description}</p></div>
+        <ul>{c.evidence.map((e) => {
+          const p = projects.find((p) => p.id === e.projectId)!;
+          return <li><a href={url(`projects/${p.slug}/`)}>{p.title.split(' — ')[0]}</a><span class:list={['evidence-class', {'proposed-scope': e.classification === 'Proposed scope'}]}>{e.classification}</span></li>;
+        })}</ul>
+      </article>
+    ))}
+  </div>
+</div>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-capability-filter]');
+  select?.addEventListener('change', () => {
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('[data-capability]').forEach((row) => {
+      row.hidden = Boolean(select.value && row.dataset.capability !== select.value);
+      if (!row.hidden) count++;
+    });
+    const status = document.querySelector('[data-capability-count]');
+    if (status) status.textContent = `${count} ${count === 1 ? 'capability' : 'capabilities'}`;
+  });
+</script>

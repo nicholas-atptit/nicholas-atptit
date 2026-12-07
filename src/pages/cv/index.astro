@@ -9,6 +9,7 @@ import {
   publications,
   projects,
   vnfinlake,
+  engineering,
   tracks,
   pillars,
   alignment,
@@ -159,7 +160,8 @@ import {
         ))}
     </section>
     <section>
-      <h2>Flagship Engineering Project</h2>
+      <h2>Flagship Engineering &amp; Research Software</h2>
+      <p>{engineering.identity}</p>
       {projects
         .filter((p) => p.flagship)
         .map((p) => (
@@ -192,15 +194,22 @@ import {
               freshness exceeded the target. Recovery measurements are component-level.
             </p>
             <p>
-              <a href={p.repositoryUrl}>Repository: {p.repositoryUrl}</a>
+              <a href={p.repositoryUrl}>Historical Sydney prototype: {p.repositoryUrl}</a>
               <br />
               <a href={p.applicationUrl}>Application: {p.applicationUrl}</a>
               <br />
               <a href={url(`projects/${p.slug}/`)}>Full engineering case study</a>
+              <br />
+              <a href={url(vnfinlake.technicalReport.path)}>Condensed public technical report</a>
             </p>
           </div>
         ))}
     </section>
+    {['Flagship Engineering & Research Software','Selected Scientific Software and Reproducibility','Selected Applied Engineering'].map((group) => (
+      <section><h2>{group === 'Flagship Engineering & Research Software' ? 'Selected Research Software' : group}</h2>
+        {projects.filter((p) => p.cvGroup === group && !['vnfinlake','marketlab-vn30'].includes(p.id)).map((p) => <div class="cv-entry"><h3>{p.title}</h3><p><strong>{p.role}</strong> · {p.status}</p><ul>{p.cvBullets?.map((b) => <li>{b}</li>)}</ul><p class="small"><a href={p.repositoryUrl}>Repository</a> · <a href={url(`projects/${p.slug}/`)}>Case study</a></p></div>)}
+      </section>
+    ))}
     <section class="cv-project-group">
       <h2>Selected University Research Projects</h2>
       {projects
