@@ -8,6 +8,7 @@ import { resolve, dirname, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
+import astroConfig from '../astro.config.mjs';
 
 const rootArgument = process.argv.indexOf('--root');
 const root =
@@ -33,6 +34,15 @@ const escape = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
+
+const usePublicPrintLinks = (page) => page.evaluate((site) => {
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (link.getAttribute('href').startsWith('#')) continue;
+    const destination = new URL(link.href);
+    if (destination.origin !== location.origin) continue;
+    link.href = new URL(destination.pathname + destination.search + destination.hash, site).href;
+  }
+}, astroConfig.site);
 
 await stat(resolve(dist, 'cv', 'index.html')).catch(() => {
   throw new Error('Built CV page is missing. Run npm run build before npm run cv.');
@@ -84,6 +94,7 @@ try {
   if (response?.status() !== 200) throw new Error('Built CV route did not return HTTP 200.');
   await page.locator('.cv-document').waitFor();
   await page.evaluate(() => document.fonts.ready);
+  await usePublicPrintLinks(page);
   await page.emulateMedia({ media: 'print', reducedMotion: 'reduce', colorScheme: 'light' });
   if (errors.length) throw new Error(`CV page errors: ${errors.join('; ')}`);
   const publicCV = resolve(root, 'public', 'cv');
@@ -111,6 +122,7 @@ try {
   ]) {
     await page.goto(`${origin}${base}${doc.route}`,{waitUntil:'networkidle'});
     await page.evaluate(() => document.fonts.ready);
+    await usePublicPrintLinks(page);
     await page.emulateMedia({media:'print',reducedMotion:'reduce',colorScheme:'light'});
     const target=resolve(root,'public',doc.dir,doc.name);
     await mkdir(dirname(target),{recursive:true});

@@ -439,7 +439,7 @@
         "[20] Amazon Web Services, “What is Amazon DynamoDB?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html (truy cập 03/12/2026).",
         "[21] Amazon Web Services, “Understanding Lambda Event Function scaling”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html (truy cập 03/12/2026).",
         "[22] Amazon Web Services, “What is Amazon Elastic Container Registry?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html (truy cập 03/12/2026).",
-        "[23] Amazon Web Services, “Throttle requests to your HTTP APIs for better throughput in API Gateway”. [Trực tuyến]. Có tại:",
+        "[23] Amazon Web Services, “Throttle requests to your HTTP APIs for better throughput in API Gateway”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html.",
         "[24] Amazon Web Services, “Authenticating users with Amazon Cognito user pools”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html (truy cập 03/12/2026).",
         "[25] Amazon Web Services, “What is Amazon CloudWatch?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html (truy cập 03/12/2026).",
         "[26] Amazon Web Services, “What is the AWS Serverless Application Model (AWS SAM)?”. [Trực tuyến]. Có tại: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html (truy cập 03/12/2026)."

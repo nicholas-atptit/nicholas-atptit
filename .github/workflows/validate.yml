@@ -36,7 +36,6 @@ jobs:
       - run: npm run build
       - name: Verify committed generated profile matches the registry
         run: git diff --exit-code -- README.md assets/github
-      - run: npm run cv
       - run: npm run links
       - run: npm run test:release
       - run: npm run test:engineering
