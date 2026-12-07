@@ -1,0 +1,36 @@
+---
+import catalog from '../../data/coursework.json';
+import { pageLocale } from '../lib/locale';
+import { translation } from '../lib/translate';
+
+interface Props {
+  courses: string[];
+  compact?: boolean;
+}
+
+const { courses, compact = false } = Astro.props;
+const translate = translation(pageLocale(Astro.url.pathname));
+const heading = translate('Relevant Coursework');
+const entries = courses.map((id) => {
+  const title = catalog[id as keyof typeof catalog];
+  if (!title) throw new Error(`Unknown coursework ID: ${id}`);
+  return { id, title: translate(title) };
+});
+---
+
+{entries.length > 0 && (compact ? (
+  <p class="coursework-summary"><strong data-coursework-heading>{heading}</strong><br />{entries.map(({ id, title }, index) => <>{index > 0 && ', '}<span data-course-id={id}>{title}</span></>)}.</p>
+) : (
+  <div class="coursework-list">
+    <h4 data-coursework-heading>{heading}</h4>
+    <ul>
+      {entries.map(({ id, title }) => <li data-course-id={id}>{title}</li>)}
+    </ul>
+  </div>
+))}
+
+<style>
+  .coursework-list h4 { margin: .85rem 0 .3rem; font-size: 1em; font-weight: 650; }
+  .coursework-list ul { margin: 0; padding-inline-start: 1.2em; }
+  .coursework-list li { margin-block: .15rem; }
+</style>

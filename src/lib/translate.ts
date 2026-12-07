@@ -16,7 +16,7 @@ const canonicalFields = new Set([
   'metricsSnapshotDate', 'expectedGraduation', 'period', 'presentationDate', 'reportDate',
   'cutoff', 'username', 'preferredName', 'nativeName', 'email', 'author', 'authors',
   'collaborativeAttribution', 'supervisor', 'lecturer', 'paperId', 'abbreviation',
-  'courseCode', 'projectCode', 'venue', 'venueShort', 'doi', 'technology', 'technologies',
+  'courseCode', 'coursework', 'projectCode', 'venue', 'venueShort', 'doi', 'technology', 'technologies',
   'projectVisibility', 'acceptanceStatus', 'presentationStatus', 'proceedingsStatus',
   'publicationStatus', 'contributionRole', 'classification', 'classifications', 'cvGroup', 'sha256', 'vietnameseSha256', 'kind', 'flows', 'src', 'path',
   'url', 'repositoryUrl', 'canonicalRepository', 'technicalReportUrl', 'reproducibilityUrl',

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import EducationCoursework from '../../components/EducationCoursework.astro';
 import { contentFor, presentationLabel, metrics, monthYear } from '../../lib/content';
 import { pageLocale, pageUrl, pdfUrl } from '../../lib/locale';
 import { translation } from '../../lib/translate';
@@ -53,15 +54,15 @@ const { profile, identity, education, experience, affiliations, publications, pr
     <section>
       <h2>{translate("Education")}</h2>
       {education.map((e) => (
-        <div class="cv-entry">
+        <div class="cv-entry" data-education={e.id}>
           <h3>
             {e.institution} ({e.abbreviation})
           </h3>
-          <p>
-            <strong>{e.degree}</strong> {translate("· Expected")} {monthYear(e.expectedGraduation, locale)}
-          </p>
+          <p><strong>{e.degree}</strong></p>
+          {e.faculty && <p>{e.faculty}</p>}
           {e.specialization && <p>{e.specialization}</p>}
-          {e.coursework.length > 0 && <p>{translate("Relevant coursework:")} {e.coursework.join('; ')}.</p>}
+          <p>{translate('Expected')} {monthYear(e.expectedGraduation, locale)}</p>
+          <EducationCoursework courses={e.coursework} compact />
         </div>
       ))}
     </section>

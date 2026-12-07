@@ -22,6 +22,8 @@ npm test
 
 `build` generates both profile READMEs and locale-specific SVGs, validates the content and builds the static site. `cv` generates both editions of the Academic CV, Engineering CV and Research Statement from the built registry-driven routes. PDF generation uses installed Chrome on Windows and Playwright Chromium elsewhere. Inspect the public artifacts after regeneration.
 
+For changes limited to the CVs, run `npm run cv -- --cv-only` after `build`. This regenerates both CVs in both languages and preserves the existing Research Statements and social previews.
+
 See the [bilingual maintenance guide](BILINGUAL-MAINTENANCE.md) and [terminology glossary](TERMINOLOGY.md) for registry and translation edits.
 
 Commit the reviewed PDFs with any source changes that affect their content. The deployment workflow serves those committed bytes. This keeps the published files identical to the PDFs reviewed for the release.

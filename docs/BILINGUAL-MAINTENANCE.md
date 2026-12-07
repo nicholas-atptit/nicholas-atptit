@@ -7,6 +7,8 @@
 - Update facts once in the canonical registries. English prose lives in the canonical records or shared Astro views. If you edit an English phrase, update its Vietnamese overlay key and translation together. For date or metric changes, confirm the underlying record is authorized before regenerating either edition.
 - Nhãn tương tác dùng bản dịch dựng sẵn trong HTML. Không tải toàn bộ từ điển xuống trình duyệt. `src/lib/routes.ts` định nghĩa các trang tĩnh. Các hồ sơ dự án lấy đường dẫn từ registry. Khi thêm một trang, đăng ký đường dẫn tại đây để có đường dẫn tiếng Việt và mục sitemap tương ứng.
 
+- For coursework, add the English label under a stable ID in `data/coursework.json`, then reference the ID from the institution in `data/education.json`. Add the Vietnamese label in `data/locales/vi/background.json`. Chỉ cập nhật danh sách học phần khi có căn cứ về đúng trường đào tạo. Giữ thông tin điểm và hồ sơ học tập ở chế độ riêng tư.
+
 ## Regenerate / Tạo lại tài liệu và hình minh họa
 
 Install the locked dependencies with `npm ci` and install Playwright Chromium on systems without the configured Chrome. Trên Windows PowerShell, dùng `npm.cmd` nếu trình bao chặn `npm.ps1`. Giữ mã hóa UTF-8 khi biên tập hoặc chuyển chuỗi tiếng Việt giữa các công cụ.

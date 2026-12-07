@@ -172,9 +172,31 @@ Presentation scheduled: 2026-12-30.
 
 ## Academic background
 
-**Posts and Telecommunications Institute of Technology (PTIT)** — Bachelor of Engineering in Data Engineering. Expected graduation: June 2029.
+![PTIT and NEU degrees and relevant coursework](assets/github/academic-background.svg)
 
-**National Economics University (NEU)** — Bachelor of Banking and Finance. Expected graduation: September 2027.
+### Posts and Telecommunications Institute of Technology (PTIT)
+
+Bachelor of Engineering in Data Engineering
+
+Faculty of Telecommunications 1
+
+Expected graduation in June 2029.
+
+**Relevant Coursework**
+
+Data Structures and Algorithms, Database Systems, Object-Oriented Programming, Operating Systems, Cloud Computing, Probability and Statistics.
+
+### National Economics University (NEU)
+
+Bachelor of Banking and Finance
+
+Financial Technology and Digital Banking
+
+Expected graduation in September 2027.
+
+**Relevant Coursework**
+
+Econometrics, Statistical Analysis, Database Systems, Data Structures and Algorithms, Macroeconomics.
 
 ## Professional experience, research and leadership
 

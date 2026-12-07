@@ -37,6 +37,9 @@ def generate_diagrams(root, messages):
                 if translated == source:
                     continue
                 child.text = translated.upper() if source.isupper() else translated
+                if path.stem == 'academic-background' and tag == 'text' and child.get('font-family', '').startswith('Georgia'):
+                    # Standalone SVGs cannot rely on the site's bundled Vietnamese webfonts.
+                    child.set('font-family', "'Segoe UI',Arial,sans-serif")
             path.with_stem(path.stem + '-vi').write_text(ET.tostring(svg, encoding='unicode') + '\n', encoding='utf-8', newline='\n')
 
 
@@ -105,14 +108,15 @@ def generate_readme(root, data, messages):
     for capability in engineering['capabilities']:
         examples = ', '.join(f'{project_link(project_by_id[record["projectId"]])} ({t(record["classification"])})' for record in capability['evidence'])
         rows.append(f'| {t(capability["title"])} | {examples} |')
-    rows.extend(['', '## Học vấn', ''])
+    rows.extend(['', '## Học vấn', '', '![Chương trình đào tạo và học phần liên quan tại PTIT và NEU](assets/github/academic-background-vi.svg)', ''])
     for degree in data['education']:
         year, month = degree['expectedGraduation'].split('-')
-        rows.extend([f'### {t(degree["institution"])} ({degree["abbreviation"]})', '', f'{t(degree["degree"])} · dự kiến tốt nghiệp tháng {int(month)}/{year}.', ''])
-        if degree.get('specialization'):
-            rows.extend([t(degree['specialization']), ''])
-        if degree['coursework']:
-            rows.extend(['Học phần liên quan gồm ' + ', '.join(t(course) for course in degree['coursework']) + '.', ''])
+        rows.extend([f'### {t(degree["institution"])} ({degree["abbreviation"]})', '', t(degree['degree']), ''])
+        for detail in (degree.get('faculty'), degree.get('specialization')):
+            if detail:
+                rows.extend([t(detail), ''])
+        rows.extend([f'Dự kiến tốt nghiệp tháng {int(month)}/{year}.', '', f'**{t("Relevant Coursework")}**', '',
+                     ', '.join(t(data['coursework'][key]) for key in degree['coursework']) + '.', ''])
     rows.extend(['## Kinh nghiệm và hoạt động', ''])
     for job in data['experience']:
         rows.extend([f'### {t(job["title"])}', '', f'{t(job["organization"])} · {t(job["period"])}', ''])

@@ -79,7 +79,7 @@ const registryFields = {
   research_alignment: ['description', 'meaning', 'summary'],
   research_progression: ['label', 'title', 'description', 'scope'],
   engineering: ['identity', 'title', 'section', 'sections', 'description', 'classification'],
-  education: ['degree', 'specialization', 'coursework'],
+  education: ['institution', 'degree', 'faculty', 'specialization'],
   experience: ['role', 'bullets', 'description'],
   affiliations: ['role', 'status', 'description'],
 };
@@ -94,6 +94,10 @@ function requireFields(value, fields, path, field = '') {
 }
 for (const [registry, fields] of Object.entries(registryFields)) {
   requireFields(await json(`data/${registry}.json`), fields, registry);
+}
+for (const [id, label] of Object.entries(await json('data/coursework.json'))) {
+  requireMessage(label, `coursework.${id}`);
+  if (messages.get(label) === label) conflicts.push({ id, reason: 'Coursework needs a Vietnamese display name' });
 }
 
 const report = { translations: messages.size, publicationTitles: Object.keys(titles).length,

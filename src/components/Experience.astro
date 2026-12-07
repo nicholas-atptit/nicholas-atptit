@@ -1,30 +1,18 @@
 ---
-import { contentFor, monthYear } from '../lib/content';
+import EducationRecords from './EducationRecords.astro';
+import { contentFor } from '../lib/content';
 import { pageLocale } from '../lib/locale';
 import { translation } from '../lib/translate';
 const locale = pageLocale(Astro.url.pathname);
 const translate = translation(locale);
-const { education, experience, affiliations, certifications } = contentFor(locale);
+const { experience, affiliations, certifications } = contentFor(locale);
 
 ---
 
 <section class="record-section" id="education">
   <p class="eyebrow">{translate("01 / ACADEMIC BACKGROUND")}</p>
   <h2>{translate("Two degrees. A shared research direction.")}</h2>
-  <div class="education-grid">
-    {education.map((e) => (
-      <article>
-        <p class="eyebrow">{e.abbreviation}</p>
-        <h3>{e.institution}</h3>
-        <p class="record-title">{e.degree}</p>
-        {e.specialization && <p>{e.specialization}</p>}
-        <p class="mono">{translate("Expected")} {monthYear(e.expectedGraduation, locale)}</p>
-        {e.coursework.length > 0 && (
-          <p class="small muted">{translate("Relevant coursework:")} {e.coursework.join(' · ')}</p>
-        )}
-      </article>
-    ))}
-  </div>
+  <EducationRecords />
 </section>
 {['professional', 'research', 'mentoring', 'leadership'].map((category, i) => (
   <section class="record-section" id={category}>

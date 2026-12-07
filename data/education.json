@@ -4,9 +4,17 @@
     "institution": "Posts and Telecommunications Institute of Technology",
     "abbreviation": "PTIT",
     "degree": "Bachelor of Engineering in Data Engineering",
+    "faculty": "Faculty of Telecommunications 1",
     "specialization": null,
     "expectedGraduation": "2029-06",
-    "coursework": []
+    "coursework": [
+      "data-structures-algorithms",
+      "database-systems",
+      "object-oriented-programming",
+      "operating-systems",
+      "cloud-computing",
+      "probability-statistics"
+    ]
   },
   {
     "id": "neu",
@@ -16,11 +24,11 @@
     "specialization": "Financial Technology and Digital Banking",
     "expectedGraduation": "2027-09",
     "coursework": [
-      "Econometrics",
-      "Statistical Analysis",
-      "Database Systems",
-      "Data Structures and Algorithms",
-      "Macroeconomics"
+      "econometrics",
+      "statistical-analysis",
+      "database-systems",
+      "data-structures-algorithms",
+      "macroeconomics"
     ]
   }
 ]

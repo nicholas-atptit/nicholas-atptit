@@ -203,17 +203,31 @@ Luong Minh Quan; Nguyen Thi Nguyet Ha
 
 ## Học vấn
 
+![Chương trình đào tạo và học phần liên quan tại PTIT và NEU](assets/github/academic-background-vi.svg)
+
 ### Học viện Công nghệ Bưu chính Viễn thông (PTIT)
 
-Kỹ sư ngành Kỹ thuật dữ liệu · dự kiến tốt nghiệp tháng 6/2029.
+Kỹ sư ngành Kỹ thuật dữ liệu
+
+Khoa Viễn thông 1
+
+Dự kiến tốt nghiệp tháng 6/2029.
+
+**Các học phần liên quan**
+
+Cấu trúc dữ liệu và giải thuật, Cơ sở dữ liệu, Lập trình hướng đối tượng, Hệ điều hành, Điện toán đám mây, Xác suất và thống kê.
 
 ### Đại học Kinh tế Quốc dân (NEU)
 
-Cử nhân ngành Tài chính – Ngân hàng · dự kiến tốt nghiệp tháng 9/2027.
+Cử nhân ngành Tài chính – Ngân hàng
 
-Công nghệ tài chính và ngân hàng số
+Công nghệ tài chính và Ngân hàng số
 
-Học phần liên quan gồm Kinh tế lượng, Phân tích thống kê, Hệ cơ sở dữ liệu, Cấu trúc dữ liệu và giải thuật, Kinh tế vĩ mô.
+Dự kiến tốt nghiệp tháng 9/2027.
+
+**Các học phần liên quan**
+
+Kinh tế lượng, Phân tích thống kê, Cơ sở dữ liệu, Cấu trúc dữ liệu và giải thuật, Kinh tế vĩ mô.
 
 ## Kinh nghiệm và hoạt động
 

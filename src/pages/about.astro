@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import EducationRecords from '../components/EducationRecords.astro';
 import { contentFor } from '../lib/content';
 import { pageLocale, pageUrl } from '../lib/locale';
 import { translation } from '../lib/translate';
 const locale = pageLocale(Astro.url.pathname);
 const translate = translation(locale);
 const url = (path = '') => pageUrl(locale, path);
-const { profile, identity, education, skills } = contentFor(locale);
+const { profile, identity, skills } = contentFor(locale);
 
 ---
 
@@ -56,19 +57,9 @@ const { profile, identity, education, skills } = contentFor(locale);
       ))}
     </div>
   </section>
-  <section class="section">
+  <section class="section" id="education">
     <h2>{translate("Academic foundations")}</h2>
-    <div class="education-grid">
-      {education.map((e) => (
-        <article>
-          <p class="eyebrow">{e.abbreviation}</p>
-          <h3>{e.institution}</h3>
-          <p>{e.degree}</p>
-          <p>{e.specialization}</p>
-          <p class="mono">{translate("Expected")} {e.expectedGraduation}</p>
-        </article>
-      ))}
-    </div>
+    <EducationRecords />
   </section>
   <section class="section">
     <h2>{translate("Technical toolkit")}</h2>

@@ -174,10 +174,15 @@ def render_assets(root: Path, data: dict):
         body += text(38, y, degree["abbreviation"], 34, "blue", 400, "serif")
         body += text(195, y-5, degree["institution"], 24, weight=500, family="serif")
         body += text(195, y+30, degree["degree"], 19, "muted")
-        if degree.get("specialization"):
-            body += text(195, y+60, degree["specialization"], 18, "muted")
+        detail = degree.get("faculty") or degree.get("specialization")
+        if detail:
+            body += text(195, y+60, detail, 18, "muted")
         body += text(195, y+89, "Expected graduation: " + friendly_graduation(degree["expectedGraduation"]), 17, "muted")
-        y += 165
+        body += text(195, y+123, "Relevant Coursework", 18, weight=600)
+        for index, course in enumerate(degree["coursework"]):
+            row, column = divmod(index, 3)
+            body += text(195+column*325, y+153+row*27, data["coursework"][course], 17, "muted")
+        y += 198 + ((len(degree["coursework"]) + 2) // 3 - 1) * 27
     assets["academic-background.svg"] = canvas("PTIT and NEU education", "Undergraduate education; expected graduation dates are not completed degrees.", body, y+5)
     assets["footer.svg"] = canvas("Turning data into evidence", "Data integrity before model complexity. Reproducibility before publication.", label("Nicholas / Luong Minh Quan") + text(38, 100, "Scientific evidence before novelty claims.", 34, weight=400, family="serif") + text(38, 143, "TEMPORALLY VALID. REPRODUCIBLE. STATISTICALLY RELIABLE. TRANSFERABLE.", 12, "muted", family="mono", letter_spacing="1"), 180)
     for name, content in assets.items():
@@ -234,11 +239,12 @@ def render_readme(root: Path, data: dict):
     md += ["## Academic background", "", "![Both undergraduate degrees: PTIT and NEU](assets/github/academic-background.svg)", ""]
     for degree in data["education"]:
         md += [f'### {degree["institution"]} — {degree["abbreviation"]}', "", degree["degree"], ""]
-        if degree.get("specialization"):
-            md += [degree["specialization"], ""]
+        for detail in (degree.get("faculty"), degree.get("specialization")):
+            if detail:
+                md += [detail, ""]
         md += ["Expected graduation: " + friendly_graduation(degree["expectedGraduation"]), ""]
         if degree["coursework"]:
-            md += ["Relevant coursework: " + ", ".join(degree["coursework"]) + ".", ""]
+            md += ["**Relevant Coursework**", "", ", ".join(data["coursework"][key] for key in degree["coursework"]) + ".", ""]
     md += ["## Professional experience, research and leadership", ""]
     for exp in data["experience"]:
         md += [f'### {exp["title"]}', "", f'{exp["organization"]} · {exp["period"]}', ""]
@@ -262,7 +268,7 @@ def render_readme(root: Path, data: dict):
 
 
 def generate(root=ROOT):
-    names = ["profile", "research_identity", "research_pillars", "research_tracks", "research_alignment", "research_progression", "publications", "projects", "education", "experience", "affiliations", "skills", "certifications", "links", "research_agenda", "research_principles"]
+    names = ["profile", "research_identity", "research_pillars", "research_tracks", "research_alignment", "research_progression", "publications", "projects", "education", "coursework", "experience", "affiliations", "skills", "certifications", "links", "research_agenda", "research_principles"]
     data = {name: load(root, name) for name in names}
     count = render_assets(root, data)
     from generate_engineering import generate_engineering

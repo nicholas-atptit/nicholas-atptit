@@ -99,9 +99,15 @@ def render_readme(root,data,engineering):
     for c in engineering['capabilities']:
         evidence='; '.join(f'[{projects[e["projectId"]]["title"].split(" — ")[0]}]({site}projects/{projects[e["projectId"]]["slug"]}/) ({e["classification"]})' for e in c['evidence'])
         md += [f'| {c["title"]} | {evidence} |']
-    md += ['',f'[Interactive capability matrix]({site}engineering/#capabilities)','','## Academic background','']
+    md += ['',f'[Interactive capability matrix]({site}engineering/#capabilities)','','## Academic background','','![PTIT and NEU degrees and relevant coursework](assets/github/academic-background.svg)','']
     from generate_profile import friendly_graduation
-    for d in data['education']:md += [f'**{d["institution"]} ({d["abbreviation"]})** — {d["degree"]}. Expected graduation: {friendly_graduation(d["expectedGraduation"])}.','']
+    for degree in data['education']:
+        md += [f'### {degree["institution"]} ({degree["abbreviation"]})', '', degree['degree'], '']
+        for detail in (degree.get('faculty'), degree.get('specialization')):
+            if detail:
+                md += [detail, '']
+        md += [f'Expected graduation in {friendly_graduation(degree["expectedGraduation"])}.', '', '**Relevant Coursework**', '',
+               ', '.join(data['coursework'][key] for key in degree['coursework']) + '.', '']
     md += ['## Professional experience, research and leadership','']
     for e in data['experience']:
         md += [f'### {e["title"]}','',e['organization']+' · '+e['period'],'']+['- '+x for x in e['responsibilities']]+['']

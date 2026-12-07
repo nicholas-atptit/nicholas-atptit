@@ -73,7 +73,7 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
         require(isinstance(value, kind), f"{name}: expected {kind.__name__}")
         return value if isinstance(value, kind) else ({} if kind is dict else [])
 
-    for name in ("profile", "research_identity"):
+    for name in ("profile", "research_identity", "coursework"):
         data[name] = load(name, dict)
     for name in ("education", "experience", "affiliations", "publications", "projects", "research_pillars", "research_tracks", "research_alignment", "research_agenda", "research_progression", "research_principles", "skills", "certifications", "links"):
         data[name] = load(name, list)
@@ -151,8 +151,23 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
         require(education.get(key, {}).get("degree") == degree, f"Preserve the {key} degree")
         require(education.get(key, {}).get("expectedGraduation") == graduation, f"Preserve expected graduation for {key}")
     require(education.get("neu", {}).get("specialization") == "Financial Technology and Digital Banking", "NEU specialization missing")
-    courses = {x for r in data["education"] for x in r.get("coursework", []) if isinstance(x, str)}
-    require({"Econometrics", "Statistical Analysis", "Database Systems", "Data Structures and Algorithms", "Macroeconomics"} <= courses, "Original coursework must be preserved")
+    require(education.get("ptit", {}).get("faculty") == "Faculty of Telecommunications 1", "PTIT faculty missing")
+    required_courses = {
+        "ptit": {"data-structures-algorithms", "database-systems", "object-oriented-programming",
+                 "operating-systems", "cloud-computing", "probability-statistics"},
+        "neu": {"econometrics", "statistical-analysis", "database-systems", "data-structures-algorithms", "macroeconomics"},
+    }
+    for course, label in data["coursework"].items():
+        require(bool(re.fullmatch(r"[a-z]+(?:-[a-z]+)*", course)), f"Invalid coursework ID: {course}")
+        require(isinstance(label, str) and bool(label.strip()), f"Coursework needs an English display name: {course}")
+    for institution, required in required_courses.items():
+        record = education.get(institution, {})
+        list_fields(record, ("coursework",), institution)
+        items = record.get("coursework")
+        if not isinstance(items, list) or not all(isinstance(item, str) for item in items):
+            continue
+        require(len(items) == len(set(items)), f"Duplicate coursework entry for {institution}")
+        require(required <= set(items) <= set(data["coursework"]), f"Required or recognized coursework missing for {institution}")
     experience = index("experience")
     require({"viettel-global", "independent-research", "research-mentoring", "faculty-youth-union"} <= set(experience), "Required professional, research, mentoring or leadership record missing")
     require(experience.get("viettel-global", {}).get("title") == "Fresher Data Scientist & Financial Engineer", "Preserve the exact Viettel Global title")

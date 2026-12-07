@@ -1,0 +1,25 @@
+---
+import EducationCoursework from './EducationCoursework.astro';
+import { contentFor, monthYear } from '../lib/content';
+import { pageLocale, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
+
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { education } = contentFor(locale);
+---
+
+<div class="education-grid">
+  {education.map((record) => (
+    <article id={`education-${record.id}`} data-education={record.id}>
+      <p class="eyebrow">{record.abbreviation}</p>
+      <h3>{record.institution}</h3>
+      <p class="record-title">{record.degree}</p>
+      {record.faculty && <p>{record.faculty}</p>}
+      {record.specialization && <p>{record.specialization}</p>}
+      <p class="mono">{translate('Expected')} <time datetime={record.expectedGraduation}>{monthYear(record.expectedGraduation, locale)}</time></p>
+      <EducationCoursework courses={record.coursework} />
+      {record.id === 'ptit' && <p><a class="text-link" href={pageUrl(locale, 'projects/vnfinlake/')}>{translate('Cloud Computing project: VNFinLake ↗')}</a></p>}
+    </article>
+  ))}
+</div>

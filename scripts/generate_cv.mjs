@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import astroConfig from '../astro.config.mjs';
 
 const rootArgument = process.argv.indexOf('--root');
+const cvOnly = process.argv.includes('--cv-only');
 const root =
   rootArgument >= 0
     ? resolve(process.argv[rootArgument + 1])
@@ -90,11 +91,12 @@ try {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const documents = [];
-  for (const doc of [
+  const editions = [
     { route: 'cv/', dir: 'cv', name: 'Academic-CV', labels: ['Academic CV', 'Hồ sơ học thuật'] },
     { route: 'research/statement/', dir: 'research', name: 'Research-Statement', labels: ['Research Statement', 'Định hướng nghiên cứu'] },
     { route: 'engineering/cv/', dir: 'cv', name: 'Engineering-CV', labels: ['Engineering CV', 'Hồ sơ năng lực kỹ thuật'] },
-  ]) {
+  ];
+  for (const doc of editions.filter(({ dir }) => !cvOnly || dir === 'cv')) {
     await mkdir(resolve(root, 'public', doc.dir), { recursive: true });
     await mkdir(resolve(dist, doc.dir), { recursive: true });
     for (const [index, locale] of ['en', 'vi'].entries()) {
@@ -127,31 +129,36 @@ try {
       console.log(`Generated ${filename}.`);
     }
   }
-  const profile = JSON.parse(await readFile(resolve(root, 'data', 'profile.json'), 'utf8'));
-  const identity = JSON.parse(
-    await readFile(resolve(root, 'data', 'research_identity.json'), 'utf8'),
-  );
-  const translations = {
-    ...JSON.parse(await readFile(resolve(root, 'data', 'locales', 'vi', 'research.json'), 'utf8')),
-    ...JSON.parse(await readFile(resolve(root, 'data', 'locales', 'vi', 'common.json'), 'utf8')),
-  };
-  await page.setViewportSize({ width: 1200, height: 630 });
-  await page.emulateMedia({ media: 'screen', reducedMotion: 'reduce', colorScheme: 'light' });
-  for (const locale of ['en', 'vi']) {
-    const suffix = locale === 'vi' ? '-vi' : '';
-    const hero = await readFile(resolve(root, 'assets', 'github', `hero-light${suffix}.svg`), 'utf8');
-    const name = locale === 'vi' ? profile.nativeName : profile.name;
-    const title = locale === 'vi' ? translations[identity.title] || identity.title : identity.title;
-    const subtitle = locale === 'vi' ? translations[identity.subtitle] : identity.subtitle;
-    const footer = locale === 'vi' ? 'HỒ SƠ HỌC THUẬT' : 'ACADEMIC PORTFOLIO';
-    await page.setContent(
-      `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>${escape(name)}</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:'Segoe UI',Arial,sans-serif;width:1200px;height:630px;overflow:hidden}svg{display:block;width:1200px;height:332px}.identity{padding:28px 40px 0;border-top:1px solid #e2e8f0}.identity h1{font-size:35px;line-height:1.22;letter-spacing:-1px;max-width:1040px;margin:0 0 18px}.identity p{font-size:20px;color:#475569;margin:0;line-height:1.5}.identity footer{font-family:monospace;color:#2563eb;font-size:14px;margin-top:26px}*{animation:none!important}</style></head><body>${hero}<section class="identity"><h1>${escape(title)}</h1><p>${escape(subtitle)}</p><footer>${footer} / ${escape(profile.username)} / PTIT + NEU</footer></section></body></html>`,
+  const socialImages = [];
+  if (!cvOnly) {
+    const profile = JSON.parse(await readFile(resolve(root, 'data', 'profile.json'), 'utf8'));
+    const identity = JSON.parse(
+      await readFile(resolve(root, 'data', 'research_identity.json'), 'utf8'),
     );
-    await page.evaluate(() => document.fonts.ready);
-    const socialName = `social-preview${suffix}.png`;
-    const socialPath = resolve(root, 'public', socialName);
-    await page.screenshot({ path: socialPath, type: 'png' });
-    await copyFile(socialPath, resolve(dist, socialName));
+    const translations = {
+      ...JSON.parse(await readFile(resolve(root, 'data', 'locales', 'vi', 'research.json'), 'utf8')),
+      ...JSON.parse(await readFile(resolve(root, 'data', 'locales', 'vi', 'common.json'), 'utf8')),
+    };
+    await page.setViewportSize({ width: 1200, height: 630 });
+    await page.emulateMedia({ media: 'screen', reducedMotion: 'reduce', colorScheme: 'light' });
+    for (const locale of ['en', 'vi']) {
+      const suffix = locale === 'vi' ? '-vi' : '';
+      const hero = await readFile(resolve(root, 'assets', 'github', `hero-light${suffix}.svg`), 'utf8');
+      const name = locale === 'vi' ? profile.nativeName : profile.name;
+      const title = locale === 'vi' ? translations[identity.title] || identity.title : identity.title;
+      const subtitle = locale === 'vi' ? translations[identity.subtitle] : identity.subtitle;
+      const footer = locale === 'vi' ? 'HỒ SƠ HỌC THUẬT' : 'ACADEMIC PORTFOLIO';
+      await page.setContent(
+        `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>${escape(name)}</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:'Segoe UI',Arial,sans-serif;width:1200px;height:630px;overflow:hidden}svg{display:block;width:1200px;height:332px}.identity{padding:28px 40px 0;border-top:1px solid #e2e8f0}.identity h1{font-size:35px;line-height:1.22;letter-spacing:-1px;max-width:1040px;margin:0 0 18px}.identity p{font-size:20px;color:#475569;margin:0;line-height:1.5}.identity footer{font-family:monospace;color:#2563eb;font-size:14px;margin-top:26px}*{animation:none!important}</style></head><body>${hero}<section class="identity"><h1>${escape(title)}</h1><p>${escape(subtitle)}</p><footer>${footer} / ${escape(profile.username)} / PTIT + NEU</footer></section></body></html>`,
+      );
+      await page.evaluate(() => document.fonts.ready);
+      const socialName = `social-preview${suffix}.png`;
+      const socialPath = resolve(root, 'public', socialName);
+      await page.screenshot({ path: socialPath, type: 'png' });
+      await copyFile(socialPath, resolve(dist, socialName));
+      socialImages.push(`public/${socialName}`);
+    }
+    console.log('Generated English and Vietnamese social preview images (1200 × 630).');
   }
   const receipt = {
     source: 'Built English and Vietnamese document routes from the shared registry',
@@ -159,8 +166,8 @@ try {
     browser: browser.version(),
     browserChannel: channel ?? 'playwright-chromium',
     documents,
-    socialImages: ['public/social-preview.png', 'public/social-preview-vi.png'],
-    socialImageSize: { width: 1200, height: 630 },
+    socialImages,
+    ...(socialImages.length && { socialImageSize: { width: 1200, height: 630 } }),
     pageErrors: errors,
   };
   const evidence = resolve(process.env.EVIDENCE_DIR || resolve(root, '.cache', 'evidence'));
@@ -169,7 +176,6 @@ try {
     resolve(evidence, 'cv-generation.json'),
     JSON.stringify(receipt, null, 2) + '\n',
   );
-  console.log('Generated English and Vietnamese social preview images (1200 × 630).');
 } finally {
   if (browser) await browser.close();
   await new Promise((resolveClosed) => server.close(resolveClosed));
