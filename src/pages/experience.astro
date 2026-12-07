@@ -1,17 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Experience from '../components/Experience.astro';
+import { pageLocale } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
 ---
 
-<Layout title="Education & experience">
+<Layout title={translate("Education & experience")}>
   <div class="page-intro">
-    <p class="eyebrow">BACKGROUND / EXPERIENCE</p>
+    <p class="eyebrow">{translate("BACKGROUND / EXPERIENCE")}</p>
     <h1>
-      Engineering data.
+      {translate("Engineering data.")}
       <br />
-      <span>Understanding markets.</span>
+      <span>{translate("Understanding markets.")}</span>
     </h1>
-    <p class="page-deck">Academic, professional, research, and community experience.</p>
+    <p class="page-deck">{translate("Academic, professional, research, and community experience.")}</p>
   </div>
   <Experience />
 </Layout>

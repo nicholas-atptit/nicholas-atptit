@@ -1,12 +1,18 @@
 ---
-import { vnfinlake as v } from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { vnfinlake: v } = contentFor(locale);
+
 ---
 
 <div class="version-explorer" data-version-explorer>
   <div
     class="engineering-controls timeline-controls"
     role="group"
-    aria-label="Select architecture version"
+    aria-label={translate("Select architecture version")}
   >
     {v.evolution.map((e, i) => (
       <button data-version={i} aria-pressed={i === 3}>

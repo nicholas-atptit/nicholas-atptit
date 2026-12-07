@@ -1,5 +1,7 @@
 <!-- Generated from data/*.json by scripts/generate_profile.py. -->
 
+[English](README.md) | [Tiếng Việt](README.vi.md)
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/github/hero-dark.svg"><img src="assets/github/hero-light.svg" alt="Luong Minh Quan — Turning data into evidence" width="1200"></picture>
 
 # Luong Minh Quan — Lương Minh Quân

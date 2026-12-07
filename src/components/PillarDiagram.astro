@@ -3,6 +3,10 @@ interface Props {
   id: string;
 }
 const { id } = Astro.props;
+import { pageLocale } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
 ---
 
 <figure class:list={['pillar-diagram', id.toLowerCase()]}>
@@ -10,31 +14,31 @@ const { id } = Astro.props;
     <>
       <div class="pipeline">
         <span>
-          Observations<small>event time</small>
+          {translate("Observations")}<small>{translate("event time")}</small>
         </span>
         <i>→</i>
         <span>
-          Availability<small>publication time</small>
+          {translate("Availability")}<small>{translate("publication time")}</small>
         </span>
         <i>→</i>
         <span>
-          PIT gate<small>decision time</small>
+          {translate("PIT gate")}<small>{translate("decision time")}</small>
         </span>
         <i>→</i>
         <span>
-          Model input<small>valid information</small>
+          {translate("Model input")}<small>{translate("valid information")}</small>
         </span>
       </div>
       <div class="time-axis">
-        <span>ingestion time recorded separately</span>
-        <span>t(available) ≤ t(decision)</span>
+        <span>{translate("ingestion time recorded separately")}</span>
+        <span>{translate("t(available) ≤ t(decision)")}</span>
       </div>
     </>
   ) : id === 'P2' ? (
     <svg
       viewBox="0 0 460 110"
       role="img"
-      aria-label="Illustrative forecasts and uncertainty, not empirical results"
+      aria-label={translate("Illustrative forecasts and uncertainty, not empirical results")}
     >
       <path d="M15 90H450M15 10V90" stroke="currentColor" opacity=".2" fill="none" />
       <path
@@ -60,7 +64,7 @@ const { id } = Astro.props;
     <svg
       viewBox="0 0 460 110"
       role="img"
-      aria-label="Conceptual network of Vietnam, Thailand, Indonesia, Malaysia and the Philippines; transferability is a research question"
+      aria-label={translate("Conceptual network of Vietnam, Thailand, Indonesia, Malaysia and the Philippines; transferability is a research question")}
     >
       <g stroke="currentColor" stroke-opacity=".25" fill="none">
         <path
@@ -92,10 +96,10 @@ const { id } = Astro.props;
     </svg>
   )}
   <figcaption>
-    {id === 'P1'
+    {translate(id === 'P1'
       ? 'TECHNICAL ARCHITECTURE'
       : id === 'P2'
         ? 'ILLUSTRATIVE / SYNTHETIC FORECAST'
-        : 'CONCEPTUAL NETWORK / TRANSFER NOT ASSUMED'}
+        : 'CONCEPTUAL NETWORK / TRANSFER NOT ASSUMED')}
   </figcaption>
 </figure>

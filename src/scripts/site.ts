@@ -4,12 +4,18 @@ const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docume
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [
   ...root.querySelectorAll<T>(s),
 ];
+const searchText = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').trim();
+
+function updateQuery(params: URLSearchParams) {
+  history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
+  syncLanguageLinks();
+}
 
 const themeButton = $<HTMLButtonElement>('#theme-toggle');
 function syncTheme() {
   const dark = document.documentElement.dataset.theme === 'dark';
   themeButton?.setAttribute('aria-pressed', String(dark));
-  themeButton?.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
+  if (themeButton) themeButton.setAttribute('aria-label', (dark ? themeButton.dataset.lightLabel : themeButton.dataset.darkLabel) ?? '');
 }
 syncTheme();
 themeButton?.addEventListener('click', () => {
@@ -27,13 +33,13 @@ const menu = $<HTMLButtonElement>('#menu-toggle'),
 function closeMenu() {
   nav?.classList.remove('is-open');
   menu?.setAttribute('aria-expanded', 'false');
-  menu?.setAttribute('aria-label', 'Open navigation');
+  if (menu) menu.setAttribute('aria-label', menu.dataset.openLabel ?? '');
 }
 menu?.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
   nav?.classList.toggle('is-open', open);
   menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  menu.setAttribute('aria-label', (open ? menu.dataset.closeLabel : menu.dataset.openLabel) ?? '');
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
@@ -51,11 +57,36 @@ window.matchMedia('(min-width:851px)').addEventListener('change', (e) => {
   if (e.matches) closeMenu();
 });
 
-const library = $('[data-library]');
+const languageLinks = $$<HTMLAnchorElement>('[data-language-option]');
+function syncLanguageLinks() {
+  for (const link of languageLinks) {
+    const destination = new URL(link.href);
+    destination.search = location.search;
+    destination.hash = location.hash;
+    link.href = destination.href;
+  }
+}
+syncLanguageLinks();
+window.addEventListener('hashchange', syncLanguageLinks);
+for (const link of languageLinks) {
+  link.addEventListener('focus', syncLanguageLinks);
+  link.addEventListener('pointerdown', syncLanguageLinks);
+  link.addEventListener('click', () => {
+    syncLanguageLinks();
+    try {
+      localStorage.setItem('preferred-language', link.hreflang);
+    } catch {
+      // Explicit routes remain available without storage.
+    }
+  });
+}
+
+const library = $<HTMLElement>('[data-library]');
 if (library) {
   const input = $<HTMLInputElement>('input[type=search]', library)!;
   const controls = $$<HTMLSelectElement>('select', library);
   const records = $$<HTMLElement>('[data-publication]', library);
+  const searchIndex = new Map(records.map((record) => [record, searchText(record.dataset.search ?? '')]));
   const list = $('.publications-list', library)!;
   const query = new URLSearchParams(location.search);
   controls.forEach((c) => {
@@ -65,12 +96,12 @@ if (library) {
   input.value = query.get('search') || '';
   function render() {
     const value = (name: string) => controls.find((x) => x.name === name)?.value || '';
-    const term = input.value.trim().toLowerCase();
+    const term = searchText(input.value);
     let count = 0;
     records.forEach((p) => {
       const d = p.dataset;
       const visible =
-        (!term || d.search?.includes(term)) &&
+        (!term || searchIndex.get(p)?.includes(term)) &&
         (!value('year') || d.year === value('year')) &&
         (!value('venue') || d.venue === value('venue')) &&
         (!value('status') || d.status === value('status')) &&
@@ -84,15 +115,14 @@ if (library) {
     const sorted = [...records].sort((a, b) =>
       sort === 'title'
         ? (a.querySelector('h3')?.textContent || '').localeCompare(
-            b.querySelector('h3')?.textContent || '',
+            b.querySelector('h3')?.textContent || '', document.documentElement.lang,
           )
         : sort === 'venue'
           ? (a.dataset.venue || '').localeCompare(b.dataset.venue || '')
           : Number(b.dataset.year) - Number(a.dataset.year),
     );
     sorted.forEach((p) => list.append(p));
-    $('#publication-count', library!)!.textContent =
-      `${count} research record${count === 1 ? '' : 's'}`;
+    $('#publication-count', library!)!.textContent = `${count} ${count === 1 ? library!.dataset.singular : library!.dataset.plural}`;
     $('#no-results', library!)!.hidden = count !== 0;
     const params = new URLSearchParams();
     if (term) params.set('search', input.value);
@@ -100,11 +130,7 @@ if (library) {
       if (c.value && c.name !== 'sort') params.set(c.name, c.value);
     });
     if (value('sort') !== 'year-desc') params.set('sort', value('sort'));
-    history.replaceState(
-      null,
-      '',
-      `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`,
-    );
+    updateQuery(params);
   }
   input.addEventListener('input', render);
   controls.forEach((c) => c.addEventListener('change', render));
@@ -129,21 +155,22 @@ if (library) {
   revealHash();
   window.addEventListener('hashchange', revealHash);
 }
-$$<HTMLButtonElement>('.copy-reference').forEach((button) =>
+$$<HTMLButtonElement>('.copy-reference').forEach((button) => {
+  const label = button.textContent || '';
   button.addEventListener('click', async () => {
     const status = $('.copy-status', button.closest('.paper-details')!)!;
     try {
       await navigator.clipboard.writeText(button.dataset.reference || '');
-      status.textContent = 'Reference copied.';
-      button.textContent = 'Copied ✓';
-      setTimeout(() => (button.textContent = 'Copy incomplete reference'), 2200);
+      status.textContent = button.dataset.success ?? '';
+      button.textContent = button.dataset.copied ?? '';
+      setTimeout(() => (button.textContent = label), 2200);
     } catch {
-      status.textContent = 'Clipboard unavailable. Select and copy the reference below.';
+      status.textContent = button.dataset.unavailable ?? '';
       let field = $<HTMLTextAreaElement>('textarea', button.closest('.paper-details')!);
       if (!field) {
         field = document.createElement('textarea');
         field.readOnly = true;
-        field.setAttribute('aria-label', 'Incomplete reference to copy');
+        field.setAttribute('aria-label', button.dataset.fallbackLabel ?? '');
         field.style.width = '100%';
         field.style.marginTop = '12px';
         button.closest('.paper-details')!.append(field);
@@ -152,8 +179,8 @@ $$<HTMLButtonElement>('.copy-reference').forEach((button) =>
       field.focus();
       field.select();
     }
-  }),
-);
+  });
+});
 
 $$<HTMLElement>('[data-alignment]').forEach((module) => {
   let pillar = '',
@@ -183,8 +210,8 @@ $$<HTMLElement>('[data-alignment]').forEach((module) => {
     ).length;
     $('#alignment-status', module)!.textContent =
       pillar || track
-        ? `${[pillar, track ? `Track ${track}` : ''].filter(Boolean).join(' + ')} selected · ${visible} related research records and projects. Relationships are qualitative.`
-        : 'Select a pillar or track to trace its research connections.';
+        ? (module.dataset.selected ?? '').replace('{selection}', [pillar, track ? `${module.dataset.trackLabel} ${track}` : ''].filter(Boolean).join(' + ')).replace('{count}', String(visible))
+        : (module.dataset.initial ?? '');
   };
   pillarButtons.forEach((b) =>
     b.addEventListener('click', () => {
@@ -206,46 +233,44 @@ $$<HTMLElement>('[data-alignment]').forEach((module) => {
 });
 
 const projectButtons = $$<HTMLButtonElement>('[data-project-filter]');
-let selectedPillar = '';
-let selectedCategory = '';
 const categoryButtons = $$<HTMLButtonElement>('[data-category-filter]');
-function filterProjects(pillar: string) {
-  selectedPillar = pillar;
-  projectButtons.forEach((b) =>
-    b.setAttribute('aria-pressed', String(b.dataset.projectFilter === pillar)),
-  );
-  $$<HTMLElement>('[data-project]').forEach((p) => {
-    const categories: string[] = JSON.parse(p.dataset.categories || '[]');
-    p.hidden = Boolean(
-      (selectedPillar && !p.dataset.pillars?.split(' ').includes(selectedPillar)) ||
-      (selectedCategory && !categories.includes(selectedCategory)),
-    );
-  });
-  const count = $('[data-project-count]');
-  if (count)
-    count.textContent = `${$$<HTMLElement>('[data-project]').filter((p) => !p.hidden).length} projects shown`;
-}
-categoryButtons.forEach((b) =>
-  b.addEventListener('click', () => {
-    selectedCategory = b.dataset.categoryFilter || '';
-    categoryButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    filterProjects(selectedPillar);
-  }),
-);
-projectButtons.forEach((b) =>
-  b.addEventListener('click', () => filterProjects(b.dataset.projectFilter || '')),
-);
 if (projectButtons.length) {
-  const p = new URLSearchParams(location.search).get('pillar') || '';
-  if (projectButtons.some((b) => b.dataset.projectFilter === p)) filterProjects(p);
+  const input = $<HTMLInputElement>('#project-search');
+  const records = $$<HTMLElement>('[data-project]').map((element) => ({
+    element, categories: JSON.parse(element.dataset.categories || '[]') as string[],
+    pillars: element.dataset.pillars?.split(' ') ?? [], search: searchText(element.dataset.search ?? ''),
+  }));
+  const count = $<HTMLElement>('[data-project-count]');
+  const empty = $<HTMLElement>('#no-projects');
+  const params = new URLSearchParams(location.search);
+  let pillar = projectButtons.find((b) => b.dataset.projectFilter === params.get('pillar'))?.dataset.projectFilter ?? '';
+  let category = categoryButtons.find((b) => b.dataset.categoryFilter === params.get('category'))?.dataset.categoryFilter ?? '';
+  if (input) input.value = params.get('search') ?? '';
+  function filterProjects() {
+    const term = searchText(input?.value ?? '');
+    for (const button of projectButtons) button.setAttribute('aria-pressed', String(button.dataset.projectFilter === pillar));
+    for (const button of categoryButtons) button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === category));
+    for (const { element, categories, pillars, search } of records) {
+      element.hidden = Boolean((pillar && !pillars.includes(pillar)) || (category && !categories.includes(category)) || (term && !search.includes(term)));
+    }
+    const visible = records.filter(({ element }) => !element.hidden).length;
+    if (count) count.textContent = `${visible} ${count.dataset.label}`;
+    if (empty) empty.hidden = visible !== 0;
+    const query = new URLSearchParams();
+    if (pillar) query.set('pillar', pillar);
+    if (category) query.set('category', category);
+    if (term && input) query.set('search', input.value);
+    updateQuery(query);
+  }
+  for (const button of projectButtons) button.addEventListener('click', () => { pillar = button.dataset.projectFilter ?? ''; filterProjects(); });
+  for (const button of categoryButtons) button.addEventListener('click', () => { category = button.dataset.categoryFilter ?? ''; filterProjects(); });
+  input?.addEventListener('input', filterProjects);
+  filterProjects();
 }
 const criterion = $<HTMLSelectElement>('#decision-mode');
 criterion?.addEventListener('change', () => {
-  const result = $('[data-ranking-result]')!;
-  result.textContent =
-    criterion.value === 'ranking'
-      ? 'Method α: 0/3 ordered pairs. Method β: 2/3 ordered pairs.'
-      : 'Method α: top-choice regret = 2 utility units. Method β: top-choice regret = 0 utility units.';
+  const result = $<HTMLElement>('[data-ranking-result]');
+  if (result) result.textContent = (criterion.value === 'ranking' ? result.dataset.ranking : result.dataset.regret) ?? '';
 });
 $$<HTMLButtonElement>('[data-print]').forEach((b) =>
   b.addEventListener('click', () => window.print()),
@@ -311,16 +336,6 @@ if (visual && window.matchMedia('(pointer:fine)').matches) {
 
 // Local-only architecture and experiment controls; no external data requests.
 $$<HTMLElement>('[data-explorer]').forEach((root) => {
-  const paths: Record<string, string> = {
-    rest: 'DNSE REST → EC2 in Hanoi → SHA-256 verification → S3 in Singapore',
-    stream: 'DNSE WebSocket → Fargate → validation → queue → S3; latest state → DynamoDB',
-    lake: 'Raw → curated → validated datasets → features → models → forecasts → reports',
-    ml: 'EventBridge → Step Functions → Lambda / ECR → runtime verification → immutable release',
-    api: 'Browser ↔ CloudFront ↔ API Gateway ↔ Lambda ↔ approved S3 / DynamoDB outputs',
-    security: 'IAM + Secrets Manager + Cognito → separate public and private boundaries',
-    recovery:
-      'S3 previous version → restore copy → SHA-256 verification; previous-release pointer retained',
-  };
   $$<HTMLButtonElement>('[data-flow]', root).forEach((button) =>
     button.addEventListener('click', () => {
       const flow = button.dataset.flow || 'rest';
@@ -334,7 +349,7 @@ $$<HTMLElement>('[data-explorer]').forEach((root) => {
       const description = $('[data-flow-description]', root);
       if (copy && description) description.textContent = copy.content.textContent;
       const path = $('[data-flow-path]', root);
-      if (path) path.textContent = paths[flow];
+      if (path) path.textContent = button.dataset.flowPathLabel ?? '';
     }),
   );
 });

@@ -3,7 +3,7 @@ interface Props {
   id: string;
 }
 const { id } = Astro.props;
-import { url } from '../../lib/content';
+
 const images: Record<string, { file: string; alt: string }> = {
   'marketlab-vn30': {
     file: 'marketlab-erd',
@@ -19,6 +19,10 @@ const images: Record<string, { file: string; alt: string }> = {
   },
 };
 const image = images[id];
+import { pageLocale, svgUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
 ---
 
 {image && (
@@ -27,19 +31,19 @@ const image = images[id];
       class="diagram-scroll"
       tabindex="0"
       role="region"
-      aria-label="Technical illustration; scroll horizontally on narrow screens"
+      aria-label={translate("Technical illustration; scroll horizontally on narrow screens")}
     >
-      <img src={url(`projects/${image.file}.svg`)} alt={image.alt} width="1200" height="520" />
+      <img src={svgUrl(locale, `projects/${image.file}.svg`)} alt={translate(image.alt)} width="1200" height="520" />
     </div>
     <figcaption>
       <span class="diagram-scroll-hint">
-        Scroll the illustration horizontally to read every component.{' '}
+        {translate("Scroll the illustration horizontally to read every component.")}{' '}
       </span>
-      {id === 'ris-6g'
+      {translate(id === 'ris-6g'
         ? 'Conceptual scientific illustration. Animated paths illustrate propagation and phase control; they are not a simulation result.'
         : id === 'radarbase-kubernetes'
           ? 'Proposed research architecture; planned deliverables are not presented as completed implementation.'
-          : 'Conceptual overview of the documented relational schema. Expand the full model below.'}
+          : 'Conceptual overview of the documented relational schema. Expand the full model below.')}
     </figcaption>
   </figure>
 )}

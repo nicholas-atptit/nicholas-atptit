@@ -1,10 +1,16 @@
 ---
-import { vnfinlake as v, url } from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { pageLocale, assetUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { vnfinlake: v } = contentFor(locale);
+
 ---
 
 <div class="project-gallery">
   <p class="small">
-    Application interface documentation · December 3, 2026. Select an image for a larger view.
+    {translate("Application interface documentation · December 3, 2026. Select an image for a larger view.")}
   </p>
   <div class="gallery-grid">
     {v.screenshots.map((s, i) => (
@@ -12,9 +18,9 @@ import { vnfinlake as v, url } from '../../lib/content';
         <button
           class="gallery-open"
           data-gallery-open={`gallery-${i}`}
-          aria-label={`Enlarge ${s.title}`}
+          aria-label={translate('Enlarge {title}').replace('{title}', s.title)}
         >
-          <img src={url(s.src)} alt={s.title} width={s.width} height={s.height} loading="lazy" />
+          <img src={assetUrl(s.src)} alt={s.title} width={s.width} height={s.height} loading="lazy" />
         </button>
         <figcaption>
           <strong>{s.title}</strong>
@@ -23,10 +29,10 @@ import { vnfinlake as v, url } from '../../lib/content';
         </figcaption>
         <dialog id={`gallery-${i}`} class="gallery-dialog">
           <button data-gallery-close class="button secondary" autofocus>
-            Close image
+            {translate("Close image")}
           </button>
           <h3>{s.title}</h3>
-          <img src={url(s.src)} alt={s.title} width={s.width} height={s.height} loading="lazy" />
+          <img src={assetUrl(s.src)} alt={s.title} width={s.width} height={s.height} loading="lazy" />
           <p>{s.caption}</p>
         </dialog>
       </figure>

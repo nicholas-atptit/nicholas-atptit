@@ -1,90 +1,94 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Publication from '../../components/Publication.astro';
-import { publications, metrics, pillars, tracks } from '../../lib/content';
+import { contentFor, metrics } from '../../lib/content';
+import { pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { publications, pillars, tracks } = contentFor(locale);
+
 ---
 
-<Layout title="Publications & conference records">
+<Layout title={translate("Publications & conference records")}>
   <div class="page-intro">
-    <p class="eyebrow">PUBLICATIONS / RESEARCH RECORDS</p>
+    <p class="eyebrow">{translate("PUBLICATIONS / RESEARCH RECORDS")}</p>
     <h1>
-      Questions made
+      {translate("Questions made")}
       <br />
-      <span>concrete.</span>
+      <span>{translate("concrete.")}</span>
     </h1>
     <p class="page-deck">
-      Conference research on financial data integrity, forecasting reliability, and ASEAN equity
-      markets.
+      {translate("Conference research on financial data integrity, forecasting reliability, and ASEAN equity markets.")}
     </p>
     <p>
       <strong>
-        {metrics.accepted} accepted conference records · {metrics.firstAuthor} first-author records
-        · 2026.
+        {metrics.accepted} {translate("accepted conference records ·")} {metrics.firstAuthor} {translate("first-author records · 2026.")}
       </strong>
     </p>
   </div>
-  <div class="library" data-library>
+  <div class="library" data-library data-singular={translate('research record')} data-plural={translate('research records')}>
     <div class="library-toolbar">
       <label class="search-field">
-        <span>Search the research library</span>
+        <span>{translate("Search the research library")}</span>
         <input
           type="search"
           name="search"
           id="publication-search"
-          placeholder="Title, research theme, venue, author…"
+          placeholder={translate("Title, research theme, venue, author…")}
           autocomplete="off"
         />
       </label>
       <label>
-        Sort by
+        {translate("Sort by")}
         <select name="sort">
-          <option value="year-desc">Year · newest</option>
-          <option value="title">Title · A–Z</option>
-          <option value="venue">Venue · A–Z</option>
+          <option value="year-desc">{translate("Year · newest")}</option>
+          <option value="title">{translate("Title · A–Z")}</option>
+          <option value="venue">{translate("Venue · A–Z")}</option>
         </select>
       </label>
     </div>
     <div class="library-filters">
       <label>
-        Year
+        {translate("Year")}
         <select name="year">
-          <option value="">All years</option>
+          <option value="">{translate("All years")}</option>
           {[...new Set(publications.map((p) => p.year))].map((y) => (
             <option value={y}>{y}</option>
           ))}
         </select>
       </label>
       <label>
-        Venue
+        {translate("Venue")}
         <select name="venue">
-          <option value="">All venues</option>
+          <option value="">{translate("All venues")}</option>
           {[...new Set(publications.map((p) => p.venueShort))].map((x) => (
             <option>{x}</option>
           ))}
         </select>
       </label>
       <label>
-        Status
+        {translate("Status")}
         <select name="status">
-          <option value="">All statuses</option>
-          <option value="accepted">Accepted</option>
-          <option value="published">Published</option>
-          <option value="under review">Under review</option>
+          <option value="">{translate("All statuses")}</option>
+          <option value="accepted">{translate("Accepted")}</option>
+          <option value="published">{translate("Published")}</option>
+          <option value="under review">{translate("Under review")}</option>
         </select>
       </label>
       <label>
-        Author role
+        {translate("Author role")}
         <select name="role">
-          <option value="">All roles</option>
+          <option value="">{translate("All roles")}</option>
           {[...new Set(publications.map((p) => p.contributionRole))].map((x) => (
-            <option>{x}</option>
+            <option value={x}>{translate(x)}</option>
           ))}
         </select>
       </label>
       <label>
-        Research pillar
+        {translate("Research pillar")}
         <select name="pillar">
-          <option value="">All pillars</option>
+          <option value="">{translate("All pillars")}</option>
           {pillars.map((p) => (
             <option value={p.id}>
               {p.id} · {p.shortTitle}
@@ -93,9 +97,9 @@ import { publications, metrics, pillars, tracks } from '../../lib/content';
         </select>
       </label>
       <label>
-        Research track
+        {translate("Research track")}
         <select name="track">
-          <option value="">All tracks</option>
+          <option value="">{translate("All tracks")}</option>
           {tracks.map((t) => (
             <option value={t.id}>
               {t.id} · {t.shortTitle}
@@ -106,9 +110,9 @@ import { publications, metrics, pillars, tracks } from '../../lib/content';
     </div>
     <div class="library-summary">
       <p role="status" id="publication-count">
-        {publications.length} research records
+        {publications.length} {translate("research records")}
       </p>
-      <button id="clear-filters">Clear filters ↺</button>
+      <button id="clear-filters">{translate("Clear filters ↺")}</button>
     </div>
     <div class="publications-list">
       {publications
@@ -118,7 +122,7 @@ import { publications, metrics, pillars, tracks } from '../../lib/content';
         ))}
     </div>
     <p id="no-results" class="empty-state" hidden>
-      No research records match these filters. Try a broader search or clear the filters.
+      {translate("No research records match these filters. Try a broader search or clear the filters.")}
     </p>
   </div>
 </Layout>

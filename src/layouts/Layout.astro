@@ -2,7 +2,9 @@
 import '../styles/global.css';
 import '../styles/projects.css';
 import '../styles/engineering.css';
-import { profile, identity, links, url } from '../lib/content';
+import { profile, identity, links } from '../lib/content';
+import { assetUrl, locales, pageLocale, pagePath, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
 interface Props {
   title?: string;
   description?: string;
@@ -13,6 +15,15 @@ const {
   description = identity.subtitle,
   wide = false,
 } = Astro.props;
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const path = pagePath(Astro.url.pathname);
+const url = (route = '') => pageUrl(locale, route);
+const name = locale === 'vi' ? profile.nativeName : profile.name;
+const siteTitle = `${t(title)} — ${name}`;
+const tagline = t(profile.tagline);
+const profileDate = t('DATA → EVIDENCE / 2026');
+const alternatePaths = path === '404/' || path === '404.html' ? undefined : path;
 const nav = [
   ['About', 'about/'],
   ['Research', 'research/'],
@@ -22,7 +33,7 @@ const nav = [
   ['Experience', 'experience/'],
 ];
 const canonical = new URL(
-  Astro.url.pathname.endsWith('/404/') ? url('404.html') : Astro.url.pathname,
+  Astro.url.pathname.endsWith('/404/') ? assetUrl('404.html') : Astro.url.pathname,
   Astro.site,
 );
 const person = {
@@ -32,26 +43,32 @@ const person = {
   alternateName: profile.nativeName,
   url: new URL(url(), Astro.site).href,
   sameAs: links.filter((l) => l.url.startsWith('https:')).map((l) => l.url),
-  description: profile.professionalIdentity,
+  description: t(profile.professionalIdentity),
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — {profile.name}</title>
-    <meta name="description" content={description} />
+    <title>{siteTitle}</title>
+    <meta name="description" content={t(description)} />
     <meta name="theme-color" content="#F8FAFC" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    {alternatePaths !== undefined && locales.map((lang) => (
+      <link rel="alternate" hreflang={lang} href={new URL(pageUrl(lang, alternatePaths), Astro.site)} />
+    ))}
+    {alternatePaths !== undefined && <link rel="alternate" hreflang="x-default" href={new URL(pageUrl('en', alternatePaths), Astro.site)} />}
+    <link rel="icon" type="image/svg+xml" href={assetUrl('favicon.svg')} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${title} — ${profile.name}`} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={t(description)} />
+    <meta property="og:locale" content={locale === 'vi' ? 'vi_VN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'vi' ? 'en_US' : 'vi_VN'} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(url('social-preview.png'), Astro.site).href} />
+    <meta property="og:image" content={new URL(assetUrl(locale === 'vi' ? 'social-preview-vi.png' : 'social-preview.png'), Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       try {
@@ -90,51 +107,63 @@ const person = {
   </head>
   <body>
     <a class="skip-link" href="#main">
-      Skip to content
+      {t('Skip to content')}
     </a>
     <header class="site-header">
-      <a class="brand" href={url()} aria-label={`${profile.preferredName} ${profile.name.toUpperCase()} home`}>
+      <a class="brand" href={url()} aria-label={`${profile.preferredName} ${name} · ${t('Home')}`}>
         <span class="brand-mark" aria-hidden="true">
           n<span>↗</span>
         </span>
         <span>
-          {profile.preferredName}<span class="brand-sub">{profile.name.toUpperCase()}</span>
+          {profile.preferredName}<span class="brand-sub">{name.toUpperCase()}</span>
         </span>
       </a>
-      <nav id="navigation" aria-label="Primary navigation">
+      <nav id="navigation" aria-label={t('Primary navigation')}>
         {nav.map(([label, path]) => (
           <a
             href={url(path)}
             aria-current={Astro.url.pathname.includes(`/${path}`) ? 'page' : undefined}
           >
-            {label}
+            {t(label)}
           </a>
         ))}
         <a class="mobile-only" href={url('cv/')}>
-          Academic CV
+          {t('Academic CV')}
         </a>
         <a class="mobile-only" href={url('contact/')}>
-          Contact
+          {t('Contact')}
         </a>
       </nav>
       <div class="header-actions">
         <button
           class="icon-button"
           id="theme-toggle"
-          aria-label="Use dark theme"
+          aria-label={t('Use dark theme')}
           aria-pressed="false"
+          data-light-label={t('Use light theme')}
+          data-dark-label={t('Use dark theme')}
         >
           <span aria-hidden="true">◐</span>
         </button>
         <a class="header-cv" href={url('cv/')}>
-          Academic CV <span aria-hidden="true">↗</span>
+          {t('Academic CV')} <span aria-hidden="true">↗</span>
         </a>
+        <div class="language-switch" role="group" aria-label={t('Site language')}>
+          {locales.map((target) => (
+            <a href={pageUrl(target, alternatePaths ?? '')} lang={target} hreflang={target}
+              aria-label={target === 'vi' ? 'Tiếng Việt' : 'English'}
+              aria-current={target === locale ? 'true' : undefined}
+              data-language-option>{target.toUpperCase()}</a>
+          ))}
+        </div>
         <button
           id="menu-toggle"
           class="icon-button mobile-only"
           aria-expanded="false"
           aria-controls="navigation"
-          aria-label="Open navigation"
+          aria-label={t('Open navigation')}
+          data-open-label={t('Open navigation')}
+          data-close-label={t('Close navigation')}
         >
           <span aria-hidden="true">☰</span>
         </button>
@@ -146,29 +175,29 @@ const person = {
     <footer class="site-footer">
       <div class="footer-top">
         <a href={url()} class="footer-name">
-          {profile.tagline.split(' ').slice(0, 2).join(' ')}
+          {tagline.split(' ').slice(0, locale === 'vi' ? 3 : 2).join(' ')}
           <br />
-          {profile.tagline.split(' ').slice(2).join(' ').replace(/\.$/, '')}<span>.</span>
+          {tagline.split(' ').slice(locale === 'vi' ? 3 : 2).join(' ').replace(/\.$/, '')}<span>.</span>
         </a>
         <div>
-          <p class="eyebrow">LET’S ASK BETTER QUESTIONS</p>
+          <p class="eyebrow">{t('LET’S ASK BETTER QUESTIONS')}</p>
           <a class="footer-email" href={`mailto:${profile.email}`}>
             {profile.email} ↗
           </a>
-          <p class="muted">Research conversations, collaborations & opportunities.</p>
+          <p class="muted">{t('Research conversations, collaborations & opportunities.')}</p>
         </div>
       </div>
       <div class="footer-bottom">
         <span>
-          {profile.name} · {profile.location}
+          {name} · {t(profile.location)}
         </span>
         <div>
           {links.map((l) => (
             <a href={l.url}>{l.label} ↗</a>
           ))}
-          <a href={url('research/statement/')}>Research statement</a>
+          <a href={url('research/statement/')}>{t('Research statement')}</a>
         </div>
-        <span class="mono">DATA → EVIDENCE / 2026</span>
+        <span class="mono">{profileDate}</span>
       </div>
     </footer>
     <script>

@@ -1,8 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { projects, publications, url } from '../../lib/content';
+import { contentFor, projects } from '../../lib/content';
 import ProjectIllustration from '../../components/projects/ProjectIllustration.astro';
-import marketlab from '../../../data/projects/marketlab-vn30.json';
+import marketlabRecord from '../../../data/projects/marketlab-vn30.json';
+import { pageLocale, pageUrl, svgUrl } from '../../lib/locale';
+import { localized, translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { publications } = contentFor(locale);
 export function getStaticPaths() {
   return projects
     .filter((p) => p.publicVisibility && p.id !== 'vnfinlake')
@@ -12,13 +18,14 @@ type Project = (typeof projects)[number];
 interface Props {
   project: Project;
 }
-const { project: p } = Astro.props;
+const p = localized(locale, Astro.props.project);
+const marketlab = localized(locale, marketlabRecord);
 ---
 
 <Layout title={p.title} description={p.summary}>
   <div class="page-intro project-intro">
     <a class="eyebrow" href={url('projects/')}>
-      ← RESEARCH CASE STUDIES
+      {translate("← RESEARCH CASE STUDIES")}
     </a>
     <p class="eyebrow">{p.category}</p>
     <h1>{p.title}</h1>
@@ -27,7 +34,7 @@ const { project: p } = Astro.props;
       <strong>{p.role}</strong> · {p.year}
     </p>
     {p.projectCode && <p class="mono">{p.projectCode}</p>}
-    {p.supervisor && <p>Academic supervisor: {p.supervisor}</p>}
+    {p.supervisor && <p>{translate("Academic supervisor:")} {p.supervisor}</p>}
     {p.institution && (
       <p>
         {p.institution} · {p.faculty}
@@ -36,26 +43,26 @@ const { project: p } = Astro.props;
     {p.repositoryUrl && (
       <p>
         <a class="button primary" href={p.repositoryUrl}>
-          GitHub repository ↗
+          {translate("GitHub repository ↗")}
         </a>
       </p>
     )}
-    {p.technologies && <p class="project-stack">{p.technologies.join(' · ')}</p>}
+    {p.technologies && <p class="project-stack">{p.technologies.map(translate).join(' · ')}</p>}
     <ProjectIllustration id={p.id} />
-    {p.collaborativeAttribution?.length ? <div><h2>Research attribution</h2><p>{p.collaborativeAttribution.join(' · ')}</p></div> : null}
+    {p.collaborativeAttribution?.length ? <div><h2>{translate("Research attribution")}</h2><p>{p.collaborativeAttribution.map(translate).join(' · ')}</p></div> : null}
     <div class="tags">
       <span>{p.status}</span>
       {p.pillars.map((x) => (
         <a href={url(`research/pillars/#${x}`)}>{x}</a>
       ))}
       {p.tracks.map((x) => (
-        <a href={url(`research/tracks/#${x}`)}>Track {x}</a>
+        <a href={url(`research/tracks/#${x}`)}>{translate("Track")} {x}</a>
       ))}
     </div>
   </div>
   <div class="case-layout">
     <aside class="case-nav">
-      <p class="eyebrow">IN THIS CASE STUDY</p>
+      <p class="eyebrow">{translate("IN THIS CASE STUDY")}</p>
       {[
         'Research problem',
         'Dataset and scope',
@@ -66,22 +73,22 @@ const { project: p } = Astro.props;
         'Reproducibility',
       ].map((x, i) => (
         <a href={`#section-${i + 1}`}>
-          {String(i + 1).padStart(2, '0')} / {x}
+          {String(i + 1).padStart(2, '0')} / {translate(x)}
         </a>
       ))}
     </aside>
     <div class="case-content">
       <section id="section-1">
-        <p class="eyebrow">01 / THE QUESTION</p>
-        <h2>Research problem</h2>
+        <p class="eyebrow">{translate("01 / THE QUESTION")}</p>
+        <h2>{translate("Research problem")}</h2>
         <p>{p.problem}</p>
-        <h3>Scientific motivation</h3>
+        <h3>{translate("Scientific motivation")}</h3>
         <p>{p.motivation}</p>
         <blockquote>{p.question}</blockquote>
       </section>
       <section id="section-2">
-        <p class="eyebrow">02 / INPUTS</p>
-        <h2>Dataset and scope</h2>
+        <p class="eyebrow">{translate("02 / INPUTS")}</p>
+        <h2>{translate("Dataset and scope")}</h2>
         <ul>
           {p.scope.map((x) => (
             <li>{x}</li>
@@ -89,20 +96,20 @@ const { project: p } = Astro.props;
         </ul>
       </section>
       <section id="section-3">
-        <p class="eyebrow">03 / ARCHITECTURE</p>
-        <h2>From inputs to evidence</h2>
-        {p.diagram && <figure class="research-software-figure"><img src={url(`projects/${p.id}-workflow.svg`)} width="1200" height="720" alt={`${p.diagram.title}. ${p.diagram.caption}`} /><figcaption>{p.diagram.caption}</figcaption></figure>}
+        <p class="eyebrow">{translate("03 / ARCHITECTURE")}</p>
+        <h2>{translate("From inputs to evidence")}</h2>
+        {p.diagram && <figure class="research-software-figure"><img src={svgUrl(locale, `projects/${p.id}-workflow.svg`)} width="1200" height="720" alt={`${p.diagram.title}. ${p.diagram.caption}`} /><figcaption>{p.diagram.caption}</figcaption></figure>}
         {p.implementationLayers && <div class="implementation-layers">{p.implementationLayers.map((layer) => <article><h3>{layer.label}</h3><ul>{layer.items.map((item) => <li>{item}</li>)}</ul></article>)}</div>}
         {p.id === 'marketlab-vn30' && (
           <details class="erd-details">
-            <summary>Expand the relational model — all 13 tables</summary>
+            <summary>{translate("Expand the relational model — all 13 tables")}</summary>
             <div class="table-scroll">
               <table class="schema-table">
                 <thead>
                   <tr>
-                    <th>Table</th>
-                    <th>Key / relationship</th>
-                    <th>Responsibility</th>
+                    <th>{translate("Table")}</th>
+                    <th>{translate("Key / relationship")}</th>
+                    <th>{translate("Responsibility")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -116,7 +123,7 @@ const { project: p } = Astro.props;
                 </tbody>
               </table>
             </div>
-            <h3>Foreign-key relationships</h3>
+            <h3>{translate("Foreign-key relationships")}</h3>
             <ul class="erd-relations">
               {marketlab.relationships.map((r) => (
                 <li>
@@ -126,29 +133,24 @@ const { project: p } = Astro.props;
               ))}
             </ul>
             <p>
-              Composite foreign keys connect dataset-specific calendars, prices, runs and origins.
-              TargetDate belongs to ForecastOrigin rather than being repeated in each Prediction.
+              {translate("Composite foreign keys connect dataset-specific calendars, prices, runs and origins. TargetDate belongs to ForecastOrigin rather than being repeated in each Prediction.")}
             </p>
             <a
               class="text-link"
               href="https://github.com/nicholas-atptit/bai-tap-lon-csdl-2026/blob/main/docs/diagrams/marketlab_erd.svg"
             >
-              Full documented ERD ↗
+              {translate("Full documented ERD ↗")}
             </a>
           </details>
         )}
         {p.id === 'ris-6g' && (
           <p class="finding-callout">
-            Conceptual illustration and literature synthesis. The RIS-NOMA case study discusses
-            imperfect CSI, surface size and transmit-power trade-offs; these are not independent
-            experimental results.
+            {translate("Conceptual illustration and literature synthesis. The RIS-NOMA case study discusses imperfect CSI, surface size and transmit-power trade-offs; these are not independent experimental results.")}
           </p>
         )}
         {p.id === 'radarbase-kubernetes' && (
           <p class="finding-callout">
-            Proposed infrastructure layers: Kubernetes orchestration; Helm deployment; LabBox LAN
-            DNS; internal TLS and private Root CA; offline artifact availability. Planned acceptance
-            tests are distinct from completed implementation.
+            {translate("Proposed infrastructure layers: Kubernetes orchestration; Helm deployment; LabBox LAN DNS; internal TLS and private Root CA; offline artifact availability. Planned acceptance tests are distinct from completed implementation.")}
           </p>
         )}
         {!p.diagram && <figure class="architecture-diagram">
@@ -160,12 +162,12 @@ const { project: p } = Astro.props;
               </li>
             ))}
           </ol>
-          <figcaption>Technical architecture diagram based on the project description.</figcaption>
+          <figcaption>{translate("Technical architecture diagram based on the project description.")}</figcaption>
         </figure>}
       </section>
       <section id="section-4">
-        <p class="eyebrow">04 / METHODS</p>
-        <h2>Methodology</h2>
+        <p class="eyebrow">{translate("04 / METHODS")}</p>
+        <h2>{translate("Methodology")}</h2>
         <ul>
           {p.methodology.map((x) => (
             <li>{x}</li>
@@ -173,8 +175,8 @@ const { project: p } = Astro.props;
         </ul>
       </section>
       <section id="section-5">
-        <p class="eyebrow">05 / VALIDATION</p>
-        <h2>Evaluation framework</h2>
+        <p class="eyebrow">{translate("05 / VALIDATION")}</p>
+        <h2>{translate("Evaluation framework")}</h2>
         <ul>
           {p.evaluation.map((x) => (
             <li>{x}</li>
@@ -182,8 +184,8 @@ const { project: p } = Astro.props;
         </ul>
       </section>
       <section id="section-6">
-        <p class="eyebrow">06 / EVIDENCE BOUNDARY</p>
-        <h2>Findings and limitations</h2>
+        <p class="eyebrow">{translate("06 / EVIDENCE BOUNDARY")}</p>
+        <h2>{translate("Findings and limitations")}</h2>
         {p.findings.length ? (
           <ul>
             {p.findings.map((x) => (
@@ -192,9 +194,7 @@ const { project: p } = Astro.props;
           </ul>
         ) : (
           <p>
-            The case study describes the research design and evaluation framework. Experimental
-            scope alone does not establish predictive performance, statistical significance or
-            investment returns.
+            {translate("The case study describes the research design and evaluation framework. Experimental scope alone does not establish predictive performance, statistical significance or investment returns.")}
           </p>
         )}
         <ul>
@@ -204,18 +204,18 @@ const { project: p } = Astro.props;
         </ul>
       </section>
       <section id="section-7">
-        <p class="eyebrow">07 / REPRODUCIBILITY</p>
-        <h2>Artifacts and availability</h2>
+        <p class="eyebrow">{translate("07 / REPRODUCIBILITY")}</p>
+        <h2>{translate("Artifacts and availability")}</h2>
         <p>{p.reproducibility}</p>
         <p>{p.availability}</p>
         {p.releaseBoundary && <p class="finding-callout">{p.releaseBoundary}</p>}
         <p>{p.artifactAvailability}</p>
         <p>{p.licenseDistribution}</p>
         <div class="engineering-project-links">{p.resourceLinks?.map((l) => <a class="text-link" href={l.url}>{l.label} ↗</a>)}</div>
-        {p.reproducibilityUrl && <p><a class="text-link" href={p.reproducibilityUrl}>Reproducibility and documentation ↗</a></p>}
+        {p.reproducibilityUrl && <p><a class="text-link" href={p.reproducibilityUrl}>{translate("Reproducibility and documentation ↗")}</a></p>}
         {p.researchLineageNote && <p>{p.researchLineageNote}</p>}
-        {p.relatedRepositories?.length ? <div><h3>Repository lineage</h3><ul>{p.relatedRepositories.map((r) => <li><a href={r.url}>{r.url.split('/').at(-1)}</a> — {r.relationship}</li>)}</ul><a href={url('engineering/lineage/')}>Explore the lineage map ↗</a></div> : null}
-        {p.relatedPublications.length > 0 && <h3>Related conference records</h3>}
+        {p.relatedRepositories?.length ? <div><h3>{translate("Repository lineage")}</h3><ul>{p.relatedRepositories.map((r) => <li><a href={r.url}>{r.url.split('/').at(-1)}</a> — {r.relationship}</li>)}</ul><a href={url('engineering/lineage/')}>{translate("Explore the lineage map ↗")}</a></div> : null}
+        {p.relatedPublications.length > 0 && <h3>{translate("Related conference records")}</h3>}
         {publications
           .filter((x) => p.relatedPublications.includes(x.id))
           .map((x) => (

@@ -1,47 +1,38 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import {
-  profile,
-  projects,
-  identity,
-  pillars,
-  tracks,
-  principles,
-  agenda,
-  progression,
-  url,
-} from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { pageLocale, pageUrl, pdfUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { profile, projects, identity, pillars, tracks, principles, agenda, progression } = contentFor(locale);
+
 ---
 
-<Layout title="Research statement">
+<Layout title={translate("Research statement")}>
   <div class="page-intro">
-    <p class="eyebrow">RESEARCH STATEMENT / DECEMBER 2026</p>
+    <p class="eyebrow">{translate("RESEARCH STATEMENT / DECEMBER 2026")}</p>
     <h1>{identity.title}</h1>
     <p class="page-deck">{identity.subtitle}</p>
-    <a class="button primary" href={url('research/Luong-Minh-Quan-Research-Statement.pdf')} download>Download PDF ↓</a>
+    <a class="button primary" href={pdfUrl(locale, 'research/Luong-Minh-Quan-Research-Statement.pdf')} download>{translate("Download PDF ↓")}</a>
     <button class="button secondary" data-print>
-      Print research statement ↗
+      {translate("Print research statement ↗")}
     </button>
   </div>
   <article class="statement-document prose">
     <p class="large-copy">{profile.introduction}</p>
     <p>{profile.summary}</p>
     <blockquote>{identity.question}</blockquote>
-    <h2>From financial prediction to trustworthy evidence</h2>
+    <h2>{translate("From financial prediction to trustworthy evidence")}</h2>
     <p>
-      The motivating concern is the reliability of empirical evidence. A financial machine-learning
-      system depends on historical information sets, changing market conditions, and assumptions
-      about evaluation. More complex prediction models cannot resolve invalid data construction or
-      unsupported statistical interpretation.
+      {translate("The motivating concern is the reliability of empirical evidence. A financial machine-learning system depends on historical information sets, changing market conditions, and assumptions about evaluation. More complex prediction models cannot resolve invalid data construction or unsupported statistical interpretation.")}
     </p>
     <p>
-      The research portfolio includes ASEAN equity ranking, a multi-market data audit, point-in-time
-      benchmarking, and a VN30 daily forecasting benchmark, alongside the accepted DEFI
-      event-registry record. Each study is presented with its current publication status and its
-      stated scope.
+      {translate("The research portfolio includes ASEAN equity ranking, a multi-market data audit, point-in-time benchmarking, and a VN30 daily forecasting benchmark, alongside the accepted DEFI event-registry record. Each study is presented with its current publication status and its stated scope.")}
     </p>
-    <h2>Research Software and Computational Infrastructure</h2>
-    <p>Data integrity comes before modeling. VNFinLake and MarketLab make temporal eligibility, provenance and reliable forecast releases explicit; VSEF connects provider contracts to information-set boundaries and controlled model comparison. The five-market PIT release makes aggregate evaluation artifacts reproducible. ICUE adds frozen protocols, replay gates and traceable numerical evidence while retaining unresolved inference and independence limits. These systems support a research program built around reproducible evaluation and defensible interpretation.</p>
+    <h2>{translate("Research Software and Computational Infrastructure")}</h2>
+    <p>{translate("Data integrity comes before modeling. VNFinLake and MarketLab make temporal eligibility, provenance and reliable forecast releases explicit; VSEF connects provider contracts to information-set boundaries and controlled model comparison. The five-market PIT release makes aggregate evaluation artifacts reproducible. ICUE adds frozen protocols, replay gates and traceable numerical evidence while retaining unresolved inference and independence limits. These systems support a research program built around reproducible evaluation and defensible interpretation.")}</p>
     <ul>
       {projects
         .filter((p) => ['vnfinlake', 'marketlab-vn30'].includes(p.id))
@@ -52,19 +43,17 @@ import {
         ))}
     </ul>
     <p>
-      The university RADAR-base proposal and RIS literature report broaden the portfolio through
-      research infrastructure and telecommunications. They retain their own scope and do not serve
-      as evidence of financial forecasting validity.
+      {translate("The university RADAR-base proposal and RIS literature report broaden the portfolio through research infrastructure and telecommunications. They retain their own scope and do not serve as evidence of financial forecasting validity.")}
     </p>
-    <h2>Three scientific foundations</h2>
+    <h2>{translate("Three scientific foundations")}</h2>
     {pillars.map((p) => (
       <section>
         <h3>{p.title}</h3>
         <p>{p.question}</p>
-        <p>The program examines {p.themes.map((x) => x.toLowerCase()).join(', ')}.</p>
+        <p>{translate("The program examines")} {p.themes.map((x) => x.toLowerCase()).join(', ')}.</p>
       </section>
     ))}
-    <h2>Methods, evidence, and research maturity</h2>
+    <h2>{translate("Methods, evidence, and research maturity")}</h2>
     {['D', 'B', 'A', 'C'].map((id) => {
       const t = tracks.find((t) => t.id === id)!;
       return (
@@ -74,44 +63,38 @@ import {
             <strong>{t.positioning}.</strong> {t.status}
           </p>
           <p>{t.question}</p>
-          <p>Research direction: {t.direction}.</p>
+          <p>{translate("Research direction:")} {t.direction}.</p>
         </section>
       );
     })}
-    <h2>A developing research agenda</h2>
+    <h2>{translate("A developing research agenda")}</h2>
     <p>
-      The current development priority is D → A → B → C. It describes the sequence of research
-      development, while Track D has engineering evidence and Track B has empirical evidence. Track
-      A is methodological work in development. Track C requires further mathematical and statistical
-      preparation.
+      {translate("The current development priority is D → A → B → C. It describes the sequence of research development, while Track D has engineering evidence and Track B has empirical evidence. Track A is methodological work in development. Track C requires further mathematical and statistical preparation.")}
     </p>
     {agenda.map((a) => (
       <p>
         <strong>{a.title}.</strong> {a.status}. {a.description}
       </p>
     ))}
-    <h2>Research progression</h2>
+    <h2>{translate("Research progression")}</h2>
     <p>{progression.map((s) => s.title).join(' → ')}.</p>
     <p>
-      This is an intellectual roadmap. It does not assign achievements or completion dates to
-      prospective work.
+      {translate("This is an intellectual roadmap. It does not assign achievements or completion dates to prospective work.")}
     </p>
-    <h2>Research principles</h2>
+    <h2>{translate("Research principles")}</h2>
     <ol>
       {principles.map((p) => (
         <li>{p}</li>
       ))}
     </ol>
-    <h2>Academic direction</h2>
+    <h2>{translate("Academic direction")}</h2>
     <p>{profile.academicDirection}</p>
     <p>
-      Methodological novelty is not established without a completed literature audit. A reproducible
-      computation does not, by itself, establish inferential validity. Missing results and negative
-      findings must remain visible in research reporting.
+      {translate("Methodological novelty is not established without a completed literature audit. A reproducible computation does not, by itself, establish inferential validity. Missing results and negative findings must remain visible in research reporting.")}
     </p>
     <p>
-      <a href={url('publications/')}>Conference research records ↗</a> ·{' '}
-      <a href={url('research/agenda/')}>Full research agenda ↗</a>
+      <a href={url('publications/')}>{translate("Conference research records ↗")}</a> ·{' '}
+      <a href={url('research/agenda/')}>{translate("Full research agenda ↗")}</a>
     </p>
   </article>
 </Layout>

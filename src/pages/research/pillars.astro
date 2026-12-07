@@ -2,22 +2,26 @@
 import Layout from '../../layouts/Layout.astro';
 import Pillars from '../../components/Pillars.astro';
 import Alignment from '../../components/Alignment.astro';
+import { pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
 ---
 
-<Layout title="Three research pillars">
+<Layout title={translate("Three research pillars")}>
   <div class="page-intro">
-    <p class="eyebrow">RESEARCH / PILLARS</p>
+    <p class="eyebrow">{translate("RESEARCH / PILLARS")}</p>
     <h1>
-      Three foundations.
+      {translate("Three foundations.")}
       <br />
-      <span>One standard of evidence.</span>
+      <span>{translate("One standard of evidence.")}</span>
     </h1>
-    <p class="page-deck">Temporal integrity, reliable forecasts, and transferable conclusions.</p>
-    <p>Enduring scientific questions that organize the research program.</p>
+    <p class="page-deck">{translate("Temporal integrity, reliable forecasts, and transferable conclusions.")}</p>
+    <p>{translate("Enduring scientific questions that organize the research program.")}</p>
   </div>
   <Pillars detailed />
   <section class="section">
-    <h2>How the methods connect</h2>
+    <h2>{translate("How the methods connect")}</h2>
     <Alignment />
   </section>
 </Layout>

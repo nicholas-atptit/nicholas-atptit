@@ -1,19 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { url } from '../lib/content';
+
+import { pageLocale, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
 ---
 
-<Layout title="Page not found">
+<Layout title={translate("Page not found")}>
   <div class="page-intro">
-    <p class="eyebrow">404 / INFORMATION NOT FOUND</p>
+    <p class="eyebrow">{translate("404 / INFORMATION NOT FOUND")}</p>
     <h1>
-      This path needs
+      {translate("This path needs")}
       <br />
-      <span>a new direction.</span>
+      <span>{translate("a new direction.")}</span>
     </h1>
-    <p>The page may have moved. Explore the research program or return home.</p>
+    <p>{translate("The page may have moved. Explore the research program or return home.")}</p>
     <a class="button primary" href={url()}>
-      Return home ↗
+      {translate("Return home ↗")}
     </a>
   </div>
 </Layout>

@@ -303,6 +303,33 @@ button:hover {
   align-items: center;
   gap: 20px;
 }
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font: 11px var(--mono);
+}
+.language-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  min-height: 32px;
+}
+.language-switch a + a {
+  border-inline-start: 1px solid var(--line);
+}
+.language-switch a[aria-current='true'] {
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 420px) {
+  .site-header .header-cv {
+    display: none;
+  }
+}
 .icon-button {
   border: 0;
   background: none;

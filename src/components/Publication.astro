@@ -1,10 +1,16 @@
 ---
-import { type publications, presentationLabel, incompleteReference, url } from '../lib/content';
+import { type publications, presentationLabel, incompleteReference, publicationDisplayTitle } from '../lib/content';
 interface Props {
   paper: (typeof publications)[number];
   compact?: boolean;
 }
 const { paper: p, compact = false } = Astro.props;
+import { pageLocale, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const viTitle = publicationDisplayTitle(p, locale);
+const url = (path = '') => pageUrl(locale, path);
 ---
 
 <article
@@ -19,35 +25,36 @@ const { paper: p, compact = false } = Astro.props;
   data-status={p.publicationStatus}
   data-pillars={p.pillars.join(' ')}
   data-tracks={p.tracks.join(' ')}
-  data-search={`${p.title} ${p.venue} ${p.contributionRole} ${p.authors?.join(' ') || ''} ${p.keywords.join(' ')} ${p.summary}`.toLowerCase()}
+  data-search={`${p.title} ${viTitle ?? ''} ${p.venue} ${p.contributionRole} ${p.authors?.join(' ') || ''} ${p.keywords.join(' ')} ${p.summary}`}
 >
   <meta itemprop="creativeWorkStatus" content="Accepted conference record" />
   <div class="publication-margin">
     <span class="pub-year mono">{p.year}</span>
-    <span class="pub-status">{p.acceptanceDescription || 'Accepted'}</span>
+    <span class="pub-status">{p.acceptanceDescription || translate('Accepted')}</span>
   </div>
   <div class="publication-body">
     <p class="publication-venue mono">
-      {p.venueShort} <span> / {p.contributionRole}</span>
+      {p.venueShort} <span> / {translate(p.contributionRole)}</span>
     </p>
     <h3>
-      <a itemprop="url" href={url(`publications/#${p.id}`)}><span itemprop="name">{p.title}</span></a>
+      <a itemprop="url" href={url(`publications/#${p.id}`)}><span itemprop="name" lang="en">{p.title}</span></a>
     </h3>
+    {viTitle && <p class="small"><span class="muted">{translate('Vietnamese title translation')}</span> · {viTitle}</p>}
     <p class="pub-authors">
       {p.authors?.join('; ')}
     </p>
     <div class="pub-meta">
       <span>
-        {presentationLabel(p)}
+        {presentationLabel(p, locale)}
       </span>
       <span>
-        {p.pillars.join(' · ')} / Track {p.tracks.join(', ')}
+        {p.pillars.join(' · ')} {translate("/ Track")} {p.tracks.join(', ')}
       </span>
     </div>
     {!compact && (
       <details>
         <summary>
-          Research details & reference <span aria-hidden="true">＋</span>
+          {translate("Research details & reference")} <span aria-hidden="true">＋</span>
         </summary>
         <div class="paper-details">
           <p>{p.summary}</p>
@@ -58,19 +65,22 @@ const { paper: p, compact = false } = Astro.props;
           </div>
 
           <div class="publication-actions">
-            <button class="copy-reference" data-reference={incompleteReference(p)}>
-              Copy reference
+            <button class="copy-reference" data-reference={incompleteReference(p)}
+              data-copied={translate('Copied ✓')} data-success={translate('Reference copied.')}
+              data-unavailable={translate('Clipboard unavailable. Select and copy the reference below.')}
+              data-fallback-label={translate('Incomplete reference to copy')}>
+              {translate("Copy reference")}
             </button>
 
-            {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI ↗</a>}
-            {p.officialUrl && <a href={p.officialUrl}>Official record ↗</a>}
-            {p.authorizedPdf && <a href={p.authorizedPdf}>Paper PDF ↗</a>}
-            {p.codeRepository && <a href={p.codeRepository}>Code ↗</a>}
+            {p.doi && <a href={`https://doi.org/${p.doi}`}>{translate("DOI ↗")}</a>}
+            {p.officialUrl && <a href={p.officialUrl}>{translate("Official record ↗")}</a>}
+            {p.authorizedPdf && <a href={p.authorizedPdf}>{translate("Paper PDF ↗")}</a>}
+            {p.codeRepository && <a href={p.codeRepository}>{translate("Code ↗")}</a>}
             {p.resourceLinks.map((link) => <a href={link.url}>{link.label} ↗</a>)}
           </div>
           <span class="copy-status" role="status"></span>
           <p class="small mono">
-            <a href={`#${p.id}`}>Permanent link ↗</a>
+            <a href={`#${p.id}`}>{translate("Permanent link ↗")}</a>
           </p>
         </div>
       </details>

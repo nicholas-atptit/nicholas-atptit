@@ -4,6 +4,11 @@ export default defineConfig({
   base: '/nicholas-atptit',
   output: 'static',
   trailingSlash: 'always',
+  i18n: {
+    locales: ['en', 'vi'],
+    defaultLocale: 'en',
+    routing: { prefixDefaultLocale: false },
+  },
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'never' },
 });

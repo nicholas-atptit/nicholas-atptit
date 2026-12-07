@@ -1,14 +1,20 @@
 ---
-import { vnfinlake as v } from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { vnfinlake: v } = contentFor(locale);
+
 ---
 
 <div class="engineering-metrics">
   {v.metrics.map((m) => (
     <div data-engineering-metric={m.id}>
-      <strong>{m.value.toLocaleString('en-US')}</strong>
+      <strong>{m.value.toLocaleString(locale === 'vi' ? 'vi-VN' : 'en-US')}</strong>
       <span>{m.label}</span>
       <small>{m.scope}</small>
     </div>
   ))}
 </div>
-<p class="small mono snapshot-caption">{v.snapshotLabel} · Historical implementation evidence</p>
+<p class="small mono snapshot-caption">{v.snapshotLabel} {translate("· Historical implementation evidence")}</p>

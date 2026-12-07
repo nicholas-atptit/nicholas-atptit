@@ -1,34 +1,39 @@
 ---
-import { vnfinlake as v } from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { displayNumber, pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { vnfinlake: v } = contentFor(locale);
+
 ---
 
 <div data-experiment-explorer>
-  <div class="engineering-controls" role="group" aria-label="Select operational experiment">
+  <div class="engineering-controls" role="group" aria-label={translate("Select operational experiment")}>
     {['Live pipeline', 'Collector restart', 'Object recovery', 'Scheduled workflows'].map(
       (x, i) => (
         <button data-experiment={i} aria-pressed={i === 0}>
-          {String(i + 1).padStart(2, '0')} / {x}
+          {String(i + 1).padStart(2, '0')} / {translate(x)}
         </button>
       ),
     )}
   </div>
   <section data-experiment-panel="0" class="experiment-panel">
-    <h3>Different clocks. Different questions.</h3>
+    <h3>{translate("Different clocks. Different questions.")}</h3>
     <p>
-      December 3, 2026 · 20-minute observation · all 30 securities · 236 API requests · 3,301 new
-      price records.
+      {translate("December 3, 2026 · 20-minute observation · all 30 securities · 236 API requests · 3,301 new price records.")}
     </p>
     <div class="latency-charts">
       {['ms', 's'].map((unit) => (
         <figure>
           <h4>
-            {unit === 'ms'
+            {translate(unit === 'ms'
               ? 'Transport & request duration · milliseconds'
-              : 'State & display age · seconds'}
+              : 'State & display age · seconds')}
           </h4>
           <div class="chart-key">
-            <span>p50</span>
-            <span>p95</span>
+            <span>{translate("p50")}</span>
+            <span>{translate("p95")}</span>
           </div>
           {v.latency
             .filter((x) => x.unit === unit)
@@ -36,17 +41,17 @@ import { vnfinlake as v } from '../../lib/content';
               <div class="measurement-row">
                 <div>
                   <strong>{x.label}</strong>
-                  <small>n = {x.n.toLocaleString('en-US')}</small>
+                  <small>{translate("n =")} {x.n.toLocaleString(locale === 'vi' ? 'vi-VN' : 'en-US')}</small>
                 </div>
                 <div class="measurement-bars">
                   <div style={`--measurement:${(100 * x.p50) / (unit === 'ms' ? 1000 : 16)}%`}>
                     <span>
-                      p50 {x.p50} {unit}
+                      {translate("p50")} {displayNumber(locale, x.p50, unit === 's' ? 1 : 0)} {unit}
                     </span>
                   </div>
                   <div style={`--measurement:${(100 * x.p95) / (unit === 'ms' ? 1000 : 16)}%`}>
                     <span>
-                      p95 {x.p95} {unit}
+                      {translate("p95")} {displayNumber(locale, x.p95, unit === 's' ? 1 : 0)} {unit}
                     </span>
                   </div>
                 </div>
@@ -54,68 +59,60 @@ import { vnfinlake as v } from '../../lib/content';
               </div>
             ))}
           <figcaption>
-            Linear scale: 0–{unit === 'ms' ? '1,000 ms' : '16 s'}. Percentiles from different stages
-            must not be added.
+            {translate("Linear scale: 0–")}{unit === 'ms' ? '1,000 ms' : '16 s'}{translate(". Percentiles from different stages must not be added.")}
           </figcaption>
         </figure>
       ))}
     </div>
     <p class="finding-callout">
-      Browser display age p95: 14.5 seconds — above the 10-second target.
+      {translate("Browser display age p95: 14.5 seconds — above the 10-second target.")}
     </p>
     <p class="small">
-      The browser sample covers 36 price changes for FPT over 12 minutes. The client clock was not
-      synchronized; measurements from one location and one security do not establish general
-      end-to-end latency. Provider-to-collector p95 of 89 ms is one stage only.
+      {translate("The browser sample covers 36 price changes for FPT over 12 minutes. The client clock was not synchronized; measurements from one location and one security do not establish general end-to-end latency. Provider-to-collector p95 of 89 ms is one stage only.")}
     </p>
   </section>
   <section data-experiment-panel="1" class="experiment-panel" hidden>
-    <h3>Startup is one part of recovery.</h3>
-    <p>A controlled collector restart during the December 3 market lunch break.</p>
+    <h3>{translate("Startup is one part of recovery.")}</h3>
+    <p>{translate("A controlled collector restart during the December 3 market lunch break.")}</p>
     <div class="recovery-measures">
       {v.collectorRecovery.map((x) => (
         <figure>
-          <strong>{x.seconds} s</strong>
+          <strong>{displayNumber(locale, x.seconds)} {translate("s")}</strong>
           <figcaption>{x.label}</figcaption>
           <div class="recovery-bar" style={`--measurement:${(100 * x.seconds) / 120}%`}></div>
         </figure>
       ))}
     </div>
     <p>
-      The new task confirmed 183 subscriptions. Total interruption was approximately 117 seconds;
-      19.7 seconds measures only new-task startup. The storage gap was approximately 65 seconds.
+      {translate("The new task confirmed 183 subscriptions. Total interruption was approximately 117 seconds; 19.7 seconds measures only new-task startup. The storage gap was approximately 65 seconds.")}
     </p>
     <p class="small">
-      No matched trades occurred in the lunch-break window. Some non-trade events were lost; this
-      experiment does not establish zero data loss or automatic recovery during active trading.
+      {translate("No matched trades occurred in the lunch-break window. Some non-trade events were lost; this experiment does not establish zero data loss or automatic recovery during active trading.")}
     </p>
   </section>
   <section data-experiment-panel="2" class="experiment-panel" hidden>
-    <h3>Recover an object. Verify its bytes.</h3>
-    <p>S3 Versioning experiment · December 3, 2026 · one test object per size.</p>
+    <h3>{translate("Recover an object. Verify its bytes.")}</h3>
+    <p>{translate("S3 Versioning experiment · December 3, 2026 · one test object per size.")}</p>
     <div class="recovery-measures">
       {v.objectRecovery.map((x) => (
         <figure>
-          <strong>{x.seconds.toFixed(2)} s</strong>
-          <figcaption>{x.size} · SHA-256 matched</figcaption>
+          <strong>{displayNumber(locale, x.seconds, 2)} {translate("s")}</strong>
+          <figcaption>{x.size} {translate("· SHA-256 matched")}</figcaption>
           <div class="recovery-bar" style={`--measurement:${(100 * x.seconds) / 6}%`}></div>
         </figure>
       ))}
     </div>
     <p>
-      Recovery includes server-side version copy and read-back verification. All three recovered
-      objects matched the original SHA-256; no versions were lost in these experiments.
+      {translate("Recovery includes server-side version copy and read-back verification. All three recovered objects matched the original SHA-256; no versions were lost in these experiments.")}
     </p>
     <p class="small">
-      These are object-level measurements, not full-platform RTO, general zero-RPO guarantees or
-      region-level disaster recovery.
+      {translate("These are object-level measurements, not full-platform RTO, general zero-RPO guarantees or region-level disaster recovery.")}
     </p>
   </section>
   <section data-experiment-panel="3" class="experiment-panel" hidden>
-    <h3>Configured schedules and observed execution.</h3>
+    <h3>{translate("Configured schedules and observed execution.")}</h3>
     <p>
-      Report cutoff: after the December 3, 2026 evening reconciliation. Schedule times use Vietnam
-      local time.
+      {translate("Report cutoff: after the December 3, 2026 evening reconciliation. Schedule times use Vietnam local time.")}
     </p>
     <div class="schedule-list">
       {v.schedules.map((x) => (
@@ -127,9 +124,7 @@ import { vnfinlake as v } from '../../lib/content';
       ))}
     </div>
     <p class="small">
-      Corrective manual executions established acquisition, training, inference and release across
-      documented runs. No single run established every branch. Enabled schedules alone do not
-      establish fully verified automation.
+      {translate("Corrective manual executions established acquisition, training, inference and release across documented runs. No single run established every branch. Enabled schedules alone do not establish fully verified automation.")}
     </p>
   </section>
 </div>

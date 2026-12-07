@@ -41,7 +41,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - name: Verify generated profile
-        run: git diff --exit-code -- README.md assets/github
+        run: git diff --exit-code -- README.md README.vi.md assets/github public/projects
       # Publish the document bytes from the reviewed commit.
       - run: npm run links
       - run: npm run test:release

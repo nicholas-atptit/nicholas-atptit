@@ -5,41 +5,48 @@ import Heading from '../../components/SectionHeading.astro';
 import Alignment from '../../components/Alignment.astro';
 import Progression from '../../components/Progression.astro';
 import ResearchTimeline from '../../components/ResearchTimeline.astro';
-import { identity, tracks, principles, url } from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { pageLocale, pageUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { identity, tracks, principles } = contentFor(locale);
+
 ---
 
-<Layout title="Research architecture">
+<Layout title={translate("Research architecture")}>
   <div class="page-intro">
-    <p class="eyebrow">RESEARCH / THE SCIENTIFIC PROGRAM</p>
+    <p class="eyebrow">{translate("RESEARCH / THE SCIENTIFIC PROGRAM")}</p>
     <h1>
-      Trust starts with
+      {translate("Trust starts with")}
       <br />
-      <span>the information set.</span>
+      <span>{translate("the information set.")}</span>
     </h1>
     <p class="page-deck">{identity.title}</p>
     <p>{identity.subtitle}</p>
     <div class="subnav">
-      <a href={url('research/pillars/')}>Three pillars ↗</a>
-      <a href={url('research/tracks/')}>Four tracks ↗</a>
-      <a href={url('research/agenda/')}>Research agenda ↗</a>
-      <a href={url('research/statement/')}>Research statement ↗</a>
+      <a href={url('research/pillars/')}>{translate("Three pillars ↗")}</a>
+      <a href={url('research/tracks/')}>{translate("Four tracks ↗")}</a>
+      <a href={url('research/agenda/')}>{translate("Research agenda ↗")}</a>
+      <a href={url('research/statement/')}>{translate("Research statement ↗")}</a>
     </div>
   </div>
   <section class="question-panel">
-    <p class="eyebrow">CENTRAL RESEARCH QUESTION</p>
+    <p class="eyebrow">{translate("CENTRAL RESEARCH QUESTION")}</p>
     <blockquote>{identity.question}</blockquote>
   </section>
   <section class="section">
-    <Heading number="01" label="SCIENTIFIC FOUNDATIONS" title="Three research pillars" />
+    <Heading number="01" label={translate("SCIENTIFIC FOUNDATIONS")} title={translate("Three research pillars")} />
     <Pillars detailed />
   </section>
   <section class="section">
     <Heading
       number="02"
-      label="METHODOLOGICAL APPROACHES"
-      title="Four connected research tracks"
+      label={translate("METHODOLOGICAL APPROACHES")}
+      title={translate("Four connected research tracks")}
       href={url('research/tracks/')}
-      linkText="Read all tracks"
+      linkText={translate('Read all tracks')}
     />
     <div class="track-overview">
       {['D', 'A', 'B', 'C'].map((id) => {
@@ -55,28 +62,27 @@ import { identity, tracks, principles, url } from '../../lib/content';
       })}
     </div>
     <p class="small muted">
-      Development priority: D → A → B → C. Priority describes the agenda; current evidence and
-      prospective interests are labelled separately.
+      {translate("Development priority: D → A → B → C. Priority describes the agenda; current evidence and prospective interests are labelled separately.")}
     </p>
   </section>
   <section class="section">
-    <Heading number="03" label="RELATIONSHIP MAP" title="Research alignment" />
+    <Heading number="03" label={translate("RELATIONSHIP MAP")} title={translate("Research alignment")} />
     <Alignment />
   </section>
   <section class="section">
     <Heading
       number="04"
-      label="INTELLECTUAL PROGRESSION"
-      title="From prediction to reliable evidence"
+      label={translate("INTELLECTUAL PROGRESSION")}
+      title={translate("From prediction to reliable evidence")}
     />
     <Progression />
   </section>
   <section class="section">
-    <Heading number="05" label="RESEARCH SCHEDULE & CURRENT WORK" title="Research, in time" />
+    <Heading number="05" label={translate("RESEARCH SCHEDULE & CURRENT WORK")} title={translate("Research, in time")} />
     <ResearchTimeline />
   </section>
   <section class="section">
-    <Heading number="06" label="RESEARCH PRINCIPLES" title="Rigor before claims" />
+    <Heading number="06" label={translate("RESEARCH PRINCIPLES")} title={translate("Rigor before claims")} />
     <ol class="principles">
       {principles.map((p, i) => (
         <li>

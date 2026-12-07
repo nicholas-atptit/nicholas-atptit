@@ -1,21 +1,28 @@
 ---
-import { engineering, projects, url } from '../lib/content';
+import { contentFor } from '../lib/content';
+import { pageLocale, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { engineering, projects } = contentFor(locale);
+
 ---
 <div class="capability-matrix" data-capability-matrix>
-  <label for="capability-focus">Explore a capability</label>
+  <label for="capability-focus">{translate("Explore a capability")}</label>
   <select id="capability-focus" data-capability-filter>
-    <option value="">All capabilities</option>
+    <option value="">{translate("All capabilities")}</option>
     {engineering.capabilities.map((c) => <option value={c.id}>{c.title}</option>)}
   </select>
-  <p class="small muted">Qualitative evidence categories describe project contributions. Proposed scope is shown separately from implementation.</p>
-  <p role="status" data-capability-count>{engineering.capabilities.length} capabilities</p>
+  <p class="small muted">{translate("Qualitative evidence categories describe project contributions. Proposed scope is shown separately from implementation.")}</p>
+  <p role="status" data-capability-count data-singular={translate('capability')} data-plural={translate('capabilities')}>{engineering.capabilities.length} {translate("capabilities")}</p>
   <div class="capability-rows">
     {engineering.capabilities.map((c) => (
       <article data-capability={c.id} class="capability-row">
         <div><p class="eyebrow">{c.section}</p><h3>{c.title}</h3><p>{c.description}</p></div>
         <ul>{c.evidence.map((e) => {
           const p = projects.find((p) => p.id === e.projectId)!;
-          return <li><a href={url(`projects/${p.slug}/`)}>{p.title.split(' — ')[0]}</a><span class:list={['evidence-class', {'proposed-scope': e.classification === 'Proposed scope'}]}>{e.classification}</span></li>;
+          return <li><a href={url(`projects/${p.slug}/`)}>{p.title.split(' — ')[0]}</a><span class:list={['evidence-class', {'proposed-scope': e.classification === 'Proposed scope'}]}>{translate(e.classification)}</span></li>;
         })}</ul>
       </article>
     ))}
@@ -29,7 +36,7 @@ import { engineering, projects, url } from '../lib/content';
       row.hidden = Boolean(select.value && row.dataset.capability !== select.value);
       if (!row.hidden) count++;
     });
-    const status = document.querySelector('[data-capability-count]');
-    if (status) status.textContent = `${count} ${count === 1 ? 'capability' : 'capabilities'}`;
+    const status = document.querySelector<HTMLElement>('[data-capability-count]');
+    if (status) status.textContent = `${count} ${count === 1 ? status.dataset.singular : status.dataset.plural}`;
   });
 </script>

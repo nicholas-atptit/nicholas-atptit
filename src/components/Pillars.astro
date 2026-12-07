@@ -1,6 +1,12 @@
 ---
-import { pillars, url } from '../lib/content';
+import { contentFor } from '../lib/content';
 import Diagram from './PillarDiagram.astro';
+import { pageLocale, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { pillars } = contentFor(locale);
 interface Props {
   detailed?: boolean;
 }
@@ -11,7 +17,7 @@ const { detailed = false } = Astro.props;
   {pillars.map((p, i) => (
     <article id={p.id} class:list={['pillar-row', p.id.toLowerCase()]}>
       <div class="pillar-index">
-        <span class="mono">P{String(i + 1).padStart(2, '0')}</span>
+        <span class="mono">{translate("P")}{String(i + 1).padStart(2, '0')}</span>
         <div class="pillar-symbol" aria-hidden="true">
           {['⌁', '∿', '⋈'][i]}
         </div>
@@ -28,8 +34,8 @@ const { detailed = false } = Astro.props;
         </div>
         {detailed && (
           <p class="mono">
-            <a href={url(`publications/?pillar=${p.id}`)}>Explore related publications ↗</a> ·{' '}
-            <a href={url(`projects/?pillar=${p.id}`)}>Projects ↗</a>
+            <a href={url(`publications/?pillar=${p.id}`)}>{translate("Explore related publications ↗")}</a> ·{' '}
+            <a href={url(`projects/?pillar=${p.id}`)}>{translate("Projects ↗")}</a>
           </p>
         )}
       </div>

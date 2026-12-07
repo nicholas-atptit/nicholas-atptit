@@ -6,16 +6,13 @@ import Pillars from '../components/Pillars.astro';
 import Publication from '../components/Publication.astro';
 import Alignment from '../components/Alignment.astro';
 import FlagshipProject from '../components/projects/FlagshipProject.astro';
-import {
-  profile,
-  identity,
-  metrics,
-  publications,
-  projects,
-  engineering,
-  principles,
-  url,
-} from '../lib/content';
+import { contentFor, metrics } from '../lib/content';
+import { pageLocale, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { profile, identity, publications, projects, engineering, principles } = contentFor(locale);
 const identityWords = identity.title.split(' ');
 ---
 
@@ -27,47 +24,47 @@ const identityWords = identity.title.split(' ');
     <div class="hero-masthead">
       <p class="hero-kicker">
         <span class="hero-mark" aria-hidden="true"></span>
-        <span>Academic Research Portfolio</span>
+        <span>{translate("Academic Research Portfolio")}</span>
       </p>
       <p class="hero-dateline mono">
-        HANOI, VIETNAM <span aria-hidden="true">·</span> VOL. 01 <span aria-hidden="true">·</span>{' '}
+        {translate("HANOI, VIETNAM")} <span aria-hidden="true">·</span> {translate("VOL. 01")} <span aria-hidden="true">·</span>{' '}
         2026
       </p>
     </div>
     <div class="hero-copy">
       <h1>
-        {identityWords[0]}
-        <br />
-        <span>{identityWords[1]}</span>
-        <br />
-        {identityWords.slice(2, 4).join(' ')}
-        <br />
-        <em>{identityWords.slice(4).join(' ')}</em>
+        {locale === 'vi' ? <span class="hero-title-vi">{identity.title}</span> : <>
+          {identityWords[0]}
+          <br />
+          <span>{identityWords[1]}</span>
+          <br />
+          {identityWords.slice(2, 4).join(' ')}
+          <br />
+          <em>{identityWords.slice(4).join(' ')}</em>
+        </>}
       </h1>
       <p class="hero-abstract">
-        A research program on when financial machine learning evidence can be trusted — built around
-        point-in-time data integrity, forecast reliability, and cross-market generalization.
+        {translate("A research program on when financial machine learning evidence can be trusted — built around point-in-time data integrity, forecast reliability, and cross-market generalization.")}
       </p>
       <div class="hero-lede">
         <p class="hero-intro">
-          Undergraduate researcher connecting data engineering, statistical rigor, and financial
-          machine learning.
+          {translate("Undergraduate researcher connecting data engineering, statistical rigor, and financial machine learning.")}
         </p>
         <div class="hero-actions">
           <a class="button primary" href={url('research/')}>
-            Explore research <span aria-hidden="true">↗</span>
+            {translate("Explore research")} <span aria-hidden="true">↗</span>
           </a>
           <a class="button secondary" href={url('engineering/')}>
-            Explore engineering <span aria-hidden="true">↗</span>
+            {translate("Explore engineering")} <span aria-hidden="true">↗</span>
           </a>
         </div>
         <p class="hero-affiliation">
           <span>
-            PTIT <small>DATA ENGINEERING</small>
+            {translate("PTIT")} <small>{translate("DATA ENGINEERING")}</small>
           </span>
           <i aria-hidden="true"></i>
           <span>
-            NEU <small>BANKING &amp; FINANCE</small>
+            {translate("NEU")} <small>{translate("BANKING & FINANCE")}</small>
           </span>
         </p>
       </div>
@@ -76,79 +73,79 @@ const identityWords = identity.title.split(' ');
   </section>
   <div class="evidence-strip">
     <p class="mono">
-      AN UNDERGRADUATE RESEARCH PROGRAM
+      {translate("AN UNDERGRADUATE RESEARCH PROGRAM")}
       <br />
-      <span class="muted">Grounded in data. Guided by evidence.</span>
+      <span class="muted">{translate("Grounded in data. Guided by evidence.")}</span>
     </p>
     <div>
       <strong data-metric="accepted">{metrics.accepted.toString().padStart(2, '0')}</strong>
       <span>
-        Accepted conference papers<small>2026</small>
+        {translate("Accepted conference papers")}<small>2026</small>
       </span>
     </div>
     <div>
       <strong data-metric="first-author">{metrics.firstAuthor.toString().padStart(2, '0')}</strong>
       <span>
-        First-author accepted papers<small>2026</small>
+        {translate("First-author accepted papers")}<small>2026</small>
       </span>
     </div>
     <a href={url('about/')}>
-      Meet Nicholas <span aria-hidden="true">↗</span>
+      {translate("Meet Nicholas")} <span aria-hidden="true">↗</span>
     </a>
   </div>
-  <div class="home-paths" aria-label="Explore the portfolio">
-    <a href={url('research/')}><strong>Research ↗</strong><span>Publications, scientific pillars and research tracks.</span></a>
-    <a href={url('engineering/')}><strong>Engineering ↗</strong><span>{engineering.identity}</span></a>
+  <div class="home-paths" aria-label={translate("Explore the portfolio")}>
+    <a href={url('research/')}><strong>{translate("Research ↗")}</strong><span>{translate("Publications, scientific pillars and research tracks.")}</span></a>
+    <a href={url('engineering/')}><strong>{translate("Engineering ↗")}</strong><span>{engineering.identity}</span></a>
   </div>
   <FlagshipProject />
   <section class="section" aria-labelledby="engineering-selected-title">
-    <p class="eyebrow">SELECTED ENGINEERING &amp; RESEARCH SOFTWARE</p><h2 id="engineering-selected-title">The systems behind the evidence.</h2>
+    <p class="eyebrow">{translate("SELECTED ENGINEERING & RESEARCH SOFTWARE")}</p><h2 id="engineering-selected-title">{translate("The systems behind the evidence.")}</h2>
     <div class="engineering-selected">{engineering.featured.slice(1).map((id) => {
       const p = projects.find((p) => p.id === id)!;
       return <article><p class="eyebrow">{p.category}</p><h3><a href={url(`projects/${p.slug}/`)}>{p.title} ↗</a></h3><p>{p.summary}</p><p class="small muted">{p.status}</p></article>;
     })}</div>
-    <a class="text-link" href={url('engineering/')}>Explore engineering capabilities ↗</a>
+    <a class="text-link" href={url('engineering/')}>{translate("Explore engineering capabilities ↗")}</a>
   </section>
   <section class="section research-overview">
-    <Heading number="01" label="THE RESEARCH QUESTION" title="When can we trust the evidence?" />
+    <Heading number="01" label={translate("THE RESEARCH QUESTION")} title={translate("When can we trust the evidence?")} />
     <div class="question-layout">
       <p class="lead-question">{identity.question}</p>
       <div>
         <p>{profile.summary}</p>
         <a class="text-link" href={url('research/statement/')}>
-          Read the research statement ↗
+          {translate("Read the research statement ↗")}
         </a>
       </div>
     </div>
     <div class="research-flow mono">
-      <span>ONE RESEARCH IDENTITY</span>
+      <span>{translate("ONE RESEARCH IDENTITY")}</span>
       <i>→</i>
-      <span>THREE SCIENTIFIC PILLARS</span>
+      <span>{translate("THREE SCIENTIFIC PILLARS")}</span>
       <i>→</i>
-      <span>FOUR RESEARCH TRACKS</span>
+      <span>{translate("FOUR RESEARCH TRACKS")}</span>
       <i>→</i>
-      <span>REPRODUCIBLE EVIDENCE</span>
+      <span>{translate("REPRODUCIBLE EVIDENCE")}</span>
     </div>
     <Pillars />
   </section>
   <section class="section">
     <Heading
       number="02"
-      label="RESEARCH ARCHITECTURE"
-      title="Connected questions. Shared foundations."
-      description="Four methodological tracks support three enduring scientific problems."
+      label={translate("RESEARCH ARCHITECTURE")}
+      title={translate("Connected questions. Shared foundations.")}
+      description={translate("Four methodological tracks support three enduring scientific problems.")}
       href={url('research/tracks/')}
-      linkText="Explore the tracks"
+      linkText={translate('Explore the tracks')}
     />
     <Alignment />
   </section>
   <section class="section">
     <Heading
       number="03"
-      label="SELECTED RESEARCH RECORDS"
-      title="Publications & conference papers"
+      label={translate("SELECTED RESEARCH RECORDS")}
+      title={translate("Publications & conference papers")}
       href={url('publications/')}
-      linkText="Full publication library"
+      linkText={translate('Full publication library')}
     />
     <div class="publications-list">
       {[publications[4], publications[1], publications[0]].map((p) => (
@@ -156,22 +153,21 @@ const identityWords = identity.title.split(' ');
       ))}
     </div>
     <p class="small muted">
-      Acceptance, presentation and proceedings publication are separate milestones. The library
-      records each paper's current status.
+      {translate("Acceptance, presentation and proceedings publication are separate milestones. The library records each paper's current status.")}
     </p>
   </section>
   <section class="section philosophy">
-    <Heading number="05" label="RESEARCH PHILOSOPHY" title="Evidence is a responsibility." />
+    <Heading number="05" label={translate("RESEARCH PHILOSOPHY")} title={translate("Evidence is a responsibility.")} />
     <div class="principle-layout">
       <p class="large-copy">
         {profile.tagline}
         <br />
         <span class="muted">
-          A guiding principle,
+          {translate("A guiding principle,")}
           <br />
-          from the first observation
+          {translate("from the first observation")}
           <br />
-          to the final claim.
+          {translate("to the final claim.")}
         </span>
       </p>
       <ol class="principles">
@@ -185,18 +181,18 @@ const identityWords = identity.title.split(' ');
     </div>
   </section>
   <section class="next-section">
-    <p class="eyebrow">THE NEXT QUESTIONS</p>
+    <p class="eyebrow">{translate("THE NEXT QUESTIONS")}</p>
     <h2>
-      Building toward trustworthy
+      {translate("Building toward trustworthy")}
       <br />
-      financial learning systems.
+      {translate("financial learning systems.")}
     </h2>
     <p>{profile.academicDirection}</p>
     <a class="button primary" href={url('research/agenda/')}>
-      Explore the research agenda ↗
+      {translate("Explore the research agenda ↗")}
     </a>
     <a class="text-link" href={url('contact/')}>
-      Start a conversation ↗
+      {translate("Start a conversation ↗")}
     </a>
   </section>
 </Layout>

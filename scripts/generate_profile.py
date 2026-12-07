@@ -270,8 +270,10 @@ def generate(root=ROOT):
     render_readme(root, data)
     from generate_v44 import generate_v44
     generate_v44(root, data)
+    from generate_localized import generate_localized
+    generate_localized(root, data)
     count = len(list((root/'assets/github').glob('*.svg'))) + len(list((root/'public/projects').rglob('*.svg')))
-    print(f"Generated README.md; {count} SVG files from data/*.json")
+    print(f"Generated README.md and README.vi.md with {count} localized SVG files from the public registry")
 
 
 if __name__ == "__main__":

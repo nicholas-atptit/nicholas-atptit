@@ -1,5 +1,11 @@
 ---
-import { progression } from '../lib/content';
+import { contentFor } from '../lib/content';
+import { pageLocale } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { progression } = contentFor(locale);
+
 ---
 
 <ol class="progression">
@@ -13,6 +19,5 @@ import { progression } from '../lib/content';
   ))}
 </ol>
 <p class="small muted">
-  An intellectual progression and research roadmap; later stages describe directions, not dated
-  achievements.
+  {translate("An intellectual progression and research roadmap; later stages describe directions, not dated achievements.")}
 </p>

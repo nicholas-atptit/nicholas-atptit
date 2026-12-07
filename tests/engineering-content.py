@@ -13,7 +13,9 @@ from validate_engineering import validate_engineering
 data={name:json.loads((ROOT/'data'/f'{name}.json').read_text(encoding='utf-8')) for name in ['projects','publications']}
 assert not validate_engineering(ROOT,data)
 mutations=[('eligibleSecurities',30),('selectedRecords',1792),('algorithms',16),('acquiredDaily',48644)]
-with tempfile.TemporaryDirectory(prefix='engineering-',dir=ROOT/'.cache') as tmp:
+cache = ROOT / '.cache'
+cache.mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory(prefix='engineering-',dir=cache) as tmp:
     root=Path(tmp);shutil.copytree(ROOT/'data',root/'data');shutil.copytree(ROOT/'public',root/'public')
     path=root/'data/projects/vnfinlake.json';original=path.read_bytes()
     for key,value in mutations:

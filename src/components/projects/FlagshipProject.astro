@@ -1,37 +1,43 @@
 ---
-import { projects, vnfinlake as v, url } from '../../lib/content';
+import { contentFor } from '../../lib/content';
 import MetricGrid from './MetricGrid.astro';
+import { pageLocale, pageUrl, assetUrl, svgUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { projects, vnfinlake: v } = contentFor(locale);
 const p = projects.find((p) => p.flagship)!;
 ---
 
 <section class="section flagship" aria-labelledby="flagship-title">
   <div class="engineering-masthead">
-    <p class="eyebrow">FLAGSHIP ENGINEERING PROJECT</p>
+    <p class="eyebrow">{translate("FLAGSHIP ENGINEERING PROJECT")}</p>
     <span class="mono">2026 / {p.version}</span>
   </div>
   <div class="flagship-heading">
     <h2 id="flagship-title">
-      VNFinLake
+      {translate("VNFinLake")}
       <span>
-        Financial data.
+        {translate("Financial data.")}
         <br />
-        <em>Engineered end to end.</em>
+        <em>{translate("Engineered end to end.")}</em>
       </span>
     </h2>
     <div>
       <p class="eyebrow">{p.role}</p>
       <p class="project-lede">{p.summary}</p>
-      <p class="small muted">{p.status} · PTIT</p>
+      <p class="small muted">{p.status} {translate("· PTIT")}</p>
       <div class="hero-actions">
         <a class="button primary" href={url('projects/vnfinlake/')}>
-          View case study ↗
+          {translate("View case study ↗")}
         </a>
         <a class="text-link" href={p.repositoryUrl}>
-          GitHub repository ↗
+          {translate("GitHub repository ↗")}
         </a>
         {p.applicationAvailable && (
           <a class="text-link" href={p.applicationUrl}>
-            Live application ↗
+            {translate("Live application ↗")}
           </a>
         )}
       </div>
@@ -40,11 +46,11 @@ const p = projects.find((p) => p.flagship)!;
   <a
     class="flagship-graphic"
     href={url('projects/vnfinlake/#architecture')}
-    aria-label="Explore the Hanoi–Singapore architecture"
+    aria-label={translate("Explore the Hanoi–Singapore architecture")}
   >
     <img
-      src={url('projects/vnfinlake/vnfinlake-architecture.svg')}
-      alt="Historical REST acquisition in Hanoi Local Zone and persistent streaming in Singapore converge on a private data lake and auditable machine learning releases."
+      src={svgUrl(locale, 'projects/vnfinlake/vnfinlake-architecture.svg')}
+      alt={translate("Historical REST acquisition in Hanoi Local Zone and persistent streaming in Singapore converge on a private data lake and auditable machine learning releases.")}
       width="1200"
       height="520"
       loading="lazy"
@@ -53,27 +59,26 @@ const p = projects.find((p) => p.flagship)!;
   <MetricGrid />
   <div class="flagship-interface">
     <div>
-      <p class="eyebrow">THE APPLICATION / BENCHMARK-AWARE DESIGN</p>
-      <h3>A visible contract between models and evidence.</h3>
+      <p class="eyebrow">{translate("THE APPLICATION / BENCHMARK-AWARE DESIGN")}</p>
+      <h3>{translate("A visible contract between models and evidence.")}</h3>
       <p>
-        The interface keeps machine learning algorithms and statistical baselines in one inspectable
-        registry. Forecast unavailability stays explicit.
+        {translate("The interface keeps machine learning algorithms and statistical baselines in one inspectable registry. Forecast unavailability stays explicit.")}
       </p>
       <a class="text-link" href={url('projects/vnfinlake/#application')}>
-        View the application gallery ↗
+        {translate("View the application gallery ↗")}
       </a>
     </div>
     <figure>
       <a href={url('projects/vnfinlake/#application')}>
         <img
-          src={url(v.screenshots[0].src)}
-          alt="VNFinLake application model registry, with algorithms and baselines labeled separately"
+          src={assetUrl(v.screenshots[0].src)}
+          alt={translate("VNFinLake application model registry, with algorithms and baselines labeled separately")}
           width={v.screenshots[0].width}
           height={v.screenshots[0].height}
           loading="lazy"
         />
       </a>
-      <figcaption>Application interface · December 3, 2026</figcaption>
+      <figcaption>{translate("Application interface · December 3, 2026")}</figcaption>
     </figure>
   </div>
 </section>

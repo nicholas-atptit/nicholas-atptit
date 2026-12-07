@@ -1,21 +1,29 @@
 ---
-import { alignment, tracks, pillars, publications, projects, url } from '../lib/content';
+import { contentFor } from '../lib/content';
+import { pageLocale, pageUrl } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { alignment, tracks, pillars, publications, projects } = contentFor(locale);
+
 ---
 
-<div class="alignment-module" data-alignment>
+<div class="alignment-module" data-alignment data-track-label={translate('Track')}
+  data-initial={translate('Select a pillar or track to trace its research connections.')}
+  data-selected={translate('{selection} selected · {count} related research records and projects. Relationships are qualitative.')}>
   <div class="alignment-controls">
-    <span class="mono">SELECT A RELATIONSHIP</span>
-    <button data-reset>Reset selection ↺</button>
+    <span class="mono">{translate("SELECT A RELATIONSHIP")}</span>
+    <button data-reset>{translate("Reset selection ↺")}</button>
   </div>
   <div class="table-scroll">
     <table class="alignment-table">
       <caption class="sr-only">
-        Qualitative research alignment. Select a track or pillar to highlight relationships and
-        related work.
+        {translate("Qualitative research alignment. Select a track or pillar to highlight relationships and related work.")}
       </caption>
       <thead>
         <tr>
-          <th scope="col">Research track</th>
+          <th scope="col">{translate("Research track")}</th>
           {pillars.map((p) => (
             <th scope="col">
               <button data-pillar={p.id} aria-pressed="false">
@@ -41,7 +49,7 @@ import { alignment, tracks, pillars, publications, projects, url } from '../lib/
                   class:list={['alignment-level', row[p.id as 'P1' | 'P2' | 'P3'].toLowerCase()]}
                 >
                   <i aria-hidden="true"></i>
-                  {row[p.id as 'P1' | 'P2' | 'P3']}
+                  {translate(row[p.id as 'P1' | 'P2' | 'P3'])}
                 </span>
               </td>
             ))}
@@ -51,12 +59,11 @@ import { alignment, tracks, pillars, publications, projects, url } from '../lib/
     </table>
   </div>
   <p class="small muted">
-    Qualitative research-design categories. Primary, secondary and supporting relationships describe
-    the research program.
+    {translate("Qualitative research-design categories. Primary, secondary and supporting relationships describe the research program.")}
   </p>
   <div class="relationship-results">
     <p id="alignment-status" role="status">
-      Select a pillar or track to trace its research connections.
+      {translate("Select a pillar or track to trace its research connections.")}
     </p>
     <div class="related-links">
       {publications.map((p) => (

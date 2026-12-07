@@ -1,22 +1,28 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Alignment from '../../components/Alignment.astro';
-import { tracks, url } from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { pageLocale, pageUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { tracks } = contentFor(locale);
+
 ---
 
-<Layout title="Four research tracks">
+<Layout title={translate("Four research tracks")}>
   <div class="page-intro">
-    <p class="eyebrow">RESEARCH / METHODOLOGICAL TRACKS</p>
+    <p class="eyebrow">{translate("RESEARCH / METHODOLOGICAL TRACKS")}</p>
     <h1>
-      Methods that make
+      {translate("Methods that make")}
       <br />
-      <span>the questions testable.</span>
+      <span>{translate("the questions testable.")}</span>
     </h1>
     <p class="page-deck">
-      Four interconnected approaches, with an explicit distinction between existing evidence and
-      future work.
+      {translate("Four interconnected approaches, with an explicit distinction between existing evidence and future work.")}
     </p>
-    <p class="mono">DEVELOPMENT PRIORITY: D → A → B → C</p>
+    <p class="mono">{translate("DEVELOPMENT PRIORITY: D → A → B → C")}</p>
   </div>
   {['D', 'A', 'B', 'C'].map((id) => {
     const t = tracks.find((t) => t.id === id)!;
@@ -32,7 +38,7 @@ import { tracks, url } from '../../lib/content';
         <p class="lead-question">{t.question}</p>
         <div class="track-columns">
           <div>
-            <h3>Research interests</h3>
+            <h3>{translate("Research interests")}</h3>
             <ul class="theme-list">
               {t.themes.map((x) => (
                 <li>{x}</li>
@@ -40,31 +46,31 @@ import { tracks, url } from '../../lib/content';
             </ul>
           </div>
           <div>
-            <h3>Current positioning</h3>
+            <h3>{translate("Current positioning")}</h3>
             <p>{t.status}</p>
-            <h3>Research direction</h3>
+            <h3>{translate("Research direction")}</h3>
             <p>{t.direction}</p>
             <a class="text-link" href={url(`publications/?track=${id}`)}>
-              Related conference records ↗
+              {translate("Related conference records ↗")}
             </a>
             <a class="text-link" href={url(`research/agenda/#track-${id}`)}>
-              Developing research agenda ↗
+              {translate("Developing research agenda ↗")}
             </a>
           </div>
         </div>
         {id === 'D' ? (
           <figure class="architecture-diagram">
-            <p class="eyebrow">TECHNICAL ARCHITECTURE / CONCEPTUAL</p>
+            <p class="eyebrow">{translate("TECHNICAL ARCHITECTURE / CONCEPTUAL")}</p>
             <ol>
               {[
-                'Data sources',
-                'Ingestion',
-                'Temporal contracts',
-                'Quality gates',
-                'Canonical records',
-                'Information-set validation',
-                'ML benchmark',
-                'Reproducible evidence',
+                translate('Data sources'),
+                translate('Ingestion'),
+                translate('Temporal contracts'),
+                translate('Quality gates'),
+                translate('Canonical records'),
+                translate('Information-set validation'),
+                translate('ML benchmark'),
+                translate('Reproducible evidence'),
               ].map((x, i) => (
                 <li>
                   <span class="mono">0{i + 1}</span>
@@ -73,35 +79,34 @@ import { tracks, url } from '../../lib/content';
               ))}
             </ol>
             <figcaption>
-              Validation boundaries link information availability to downstream empirical claims.
+              {translate("Validation boundaries link information availability to downstream empirical claims.")}
             </figcaption>
           </figure>
         ) : id === 'A' ? (
           <div class="ranking-demo" data-ranking>
             <div>
-              <p class="eyebrow">ILLUSTRATIVE RANKING EXPERIMENT</p>
-              <label for="decision-mode">Evaluation criterion</label>
+              <p class="eyebrow">{translate("ILLUSTRATIVE RANKING EXPERIMENT")}</p>
+              <label for="decision-mode">{translate("Evaluation criterion")}</label>
               <select id="decision-mode">
-                <option value="ranking">Ordering agreement</option>
-                <option value="decision">Top-choice decision regret</option>
+                <option value="ranking">{translate("Ordering agreement")}</option>
+                <option value="decision">{translate("Top-choice decision regret")}</option>
               </select>
               <p>
-                Three synthetic assets have outcomes 3, 2 and 1 utility units. Two predictions
-                disagree in how they rank them. These values illustrate a decision problem, not
-                investment performance.
+                {translate("Three synthetic assets have outcomes 3, 2 and 1 utility units. Two predictions disagree in how they rank them. These values illustrate a decision problem, not investment performance.")}
               </p>
             </div>
             <div>
               <p class="mono">
-                METHOD α: C → B → A<br />
-                METHOD β: A → C → B
+                {translate("METHOD α: C → B → A")}<br />
+                {translate("METHOD β: A → C → B")}
               </p>
-              <p data-ranking-result role="status">
-                Method α: 0/3 ordered pairs. Method β: 2/3 ordered pairs.
+              <p data-ranking-result role="status"
+                data-ranking={translate('Method α: 0/3 ordered pairs. Method β: 2/3 ordered pairs.')}
+                data-regret={translate('Method α: top-choice regret = 2 utility units. Method β: top-choice regret = 0 utility units.')}>
+                {translate("Method α: 0/3 ordered pairs. Method β: 2/3 ordered pairs.")}
               </p>
               <p class="small muted">
-                The best criterion depends on the decision being evaluated. This example establishes
-                no general score dominance.
+                {translate("The best criterion depends on the decision being evaluated. This example establishes no general score dominance.")}
               </p>
             </div>
           </div>
@@ -113,42 +118,40 @@ import { tracks, url } from '../../lib/content';
               ))}
             </div>
             <div>
-              <p class="eyebrow">ILLUSTRATIVE / MISSINGNESS PATTERN</p>
-              <h3>Missing is an information state.</h3>
+              <p class="eyebrow">{translate("ILLUSTRATIVE / MISSINGNESS PATTERN")}</p>
+              <h3>{translate("Missing is an information state.")}</h3>
               <p>
-                A partially observed matrix cannot, by itself, establish whether data are MCAR, MAR
-                or MNAR. Mechanisms and identifying assumptions require investigation.
+                {translate("A partially observed matrix cannot, by itself, establish whether data are MCAR, MAR or MNAR. Mechanisms and identifying assumptions require investigation.")}
               </p>
             </div>
           </figure>
         ) : (
           <figure class="regime-diagram">
-            <p class="eyebrow">ILLUSTRATIVE / REGIME-CONDITIONED EVALUATION</p>
+            <p class="eyebrow">{translate("ILLUSTRATIVE / REGIME-CONDITIONED EVALUATION")}</p>
             <div>
-              <span>Market condition A</span>
-              <i>→ distribution shift →</i>
-              <span>Market condition B</span>
-              <i>→ re-evaluation →</i>
-              <span>Forecast reliability?</span>
+              <span>{translate("Market condition A")}</span>
+              <i>{translate("→ distribution shift →")}</i>
+              <span>{translate("Market condition B")}</span>
+              <i>{translate("→ re-evaluation →")}</i>
+              <span>{translate("Forecast reliability?")}</span>
             </div>
             <figcaption>
-              Transferability remains an empirical question. No performance result is implied.
+              {translate("Transferability remains an empirical question. No performance result is implied.")}
             </figcaption>
           </figure>
         )}
         <details class="literature">
-          <summary>Scientific literature anchors</summary>
+          <summary>{translate("Scientific literature anchors")}</summary>
           <p>{t.anchors.join(' · ')}</p>
           <p class="small muted">
-            Intellectual and literature references; these names do not indicate collaboration,
-            supervision, endorsement or affiliation.
+            {translate("Intellectual and literature references; these names do not indicate collaboration, supervision, endorsement or affiliation.")}
           </p>
         </details>
       </section>
     );
   })}
   <section class="section">
-    <h2>Research alignment</h2>
+    <h2>{translate("Research alignment")}</h2>
     <Alignment />
   </section>
 </Layout>

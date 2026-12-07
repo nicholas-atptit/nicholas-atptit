@@ -49,13 +49,10 @@
       "table": null,
       "diagram": {
         "caption": "Figure 1. Original overview of workload responsibilities.",
-        "nodes": [
-          "Hanoi REST worker",
-          "Singapore streaming",
-          "Private S3 / state",
-          "Bounded ML workflow",
-          "Read-only API / CDN",
-          "Research application"
+        "paths": [
+          ["Hanoi REST worker", "Private S3 / state"],
+          ["Singapore streaming", "Private S3 / state"],
+          ["Bounded ML workflow", "Read-only API / CDN", "Research application"]
         ]
       }
     },
@@ -162,13 +159,9 @@
       "table": null,
       "diagram": {
         "caption": "Figure 5. Original trust-boundary overview.",
-        "nodes": [
-          "Anonymous visitor",
-          "Read-only public API",
-          "Private data / artifacts",
-          "Authenticated operator",
-          "Scoped component roles",
-          "Managed secrets"
+        "paths": [
+          ["Anonymous visitor", "Read-only public API", "Approved outputs"],
+          ["Authenticated operator", "Scoped component roles", "Managed secrets"]
         ]
       }
     },

@@ -1,12 +1,27 @@
 ---
-import { vnfinlake as v } from '../../lib/content';
+import { contentFor } from '../../lib/content';
+import { pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { vnfinlake: v } = contentFor(locale);
+const paths: Record<string, string> = {
+  rest: 'DNSE REST → EC2 in Hanoi → SHA-256 verification → S3 in Singapore',
+  stream: 'DNSE WebSocket → Fargate → validation → queue → S3; latest state → DynamoDB',
+  lake: 'Raw → curated → validated datasets → features → models → forecasts → reports',
+  ml: 'EventBridge → Step Functions → Lambda / ECR → runtime verification → immutable release',
+  api: 'Browser ↔ CloudFront ↔ API Gateway ↔ Lambda ↔ approved S3 / DynamoDB outputs',
+  security: 'IAM + Secrets Manager + Cognito → separate public and private boundaries',
+  recovery: 'S3 previous version → restore copy → SHA-256 verification; previous-release pointer retained',
+};
+
 ---
 
 <div class="architecture-explorer technical-panel" data-explorer>
-  <p class="eyebrow">SELECT A WORKLOAD / ILLUSTRATIVE SYSTEM DIAGRAM</p>
-  <div class="engineering-controls" role="group" aria-label="Explore architecture workloads">
+  <p class="eyebrow">{translate("SELECT A WORKLOAD / ILLUSTRATIVE SYSTEM DIAGRAM")}</p>
+  <div class="engineering-controls" role="group" aria-label={translate("Explore architecture workloads")}>
     {v.explorer.map((f, i) => (
-      <button data-flow={f.id} aria-pressed={i === 0}>
+      <button data-flow={f.id} data-flow-path-label={translate(paths[f.id])} aria-pressed={i === 0}>
         {f.label}
       </button>
     ))}
@@ -14,7 +29,7 @@ import { vnfinlake as v } from '../../lib/content';
   <p class="explorer-description" data-flow-description aria-live="polite">
     {v.explorer[0].description}
   </p>
-  <div class="architecture-map" aria-label="AWS architecture components">
+  <div class="architecture-map" aria-label={translate("AWS architecture components")}>
     {v.nodes.map((n) => (
       <div
         class:list={['architecture-node', { 'is-active': n.flows.includes('rest') }]}
@@ -26,12 +41,11 @@ import { vnfinlake as v } from '../../lib/content';
       </div>
     ))}
   </div>
-  <div class="architecture-path" aria-label="Selected data flow" data-flow-path>
-    DNSE REST → EC2 in Hanoi → SHA-256 verification → S3 in Singapore
+  <div class="architecture-path" aria-label={translate("Selected data flow")} data-flow-path>
+    {translate(paths.rest)}
   </div>
   <p class="small muted">
-    Hanoi Local Zone extends the Singapore parent Region. EC2 performs on-demand REST acquisition.
-    Streaming, storage, computation and delivery remain in Singapore.
+    {translate("Hanoi Local Zone extends the Singapore parent Region. EC2 performs on-demand REST acquisition. Streaming, storage, computation and delivery remain in Singapore.")}
   </p>
   {v.explorer.map((f) => (
     <template data-flow-copy={f.id}>{f.description}</template>

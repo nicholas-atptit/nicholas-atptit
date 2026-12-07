@@ -1,48 +1,32 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import {
-  profile,
-  identity,
-  education,
-  experience,
-  affiliations,
-  publications,
-  projects,
-  vnfinlake,
-  engineering,
-  tracks,
-  pillars,
-  alignment,
-  progression,
-  agenda,
-  principles,
-  presentationLabel,
-  skills,
-  certifications,
-  links,
-  metrics,
-  monthYear,
-  url,
-} from '../../lib/content';
+import { contentFor, presentationLabel, metrics, monthYear } from '../../lib/content';
+import { pageLocale, pageUrl, pdfUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const url = (path = '') => pageUrl(locale, path);
+const { profile, identity, education, experience, affiliations, publications, projects, vnfinlake, engineering, tracks, pillars, alignment, progression, agenda, principles, skills, certifications, links } = contentFor(locale);
+
 ---
 
-<Layout title="Academic CV">
+<Layout title={translate("Academic CV")}>
   <div class="cv-toolbar">
-    <p class="eyebrow">ACADEMIC CV / PUBLIC EDITION</p>
+    <p class="eyebrow">{translate("ACADEMIC CV / PUBLIC EDITION")}</p>
     <div>
-      <a class="button primary" href={url('cv/Luong-Minh-Quan-Academic-CV.pdf')} download>
-        Download PDF ↓
+      <a class="button primary" href={pdfUrl(locale, 'cv/Luong-Minh-Quan-Academic-CV.pdf')} download>
+        {translate("Download PDF ↓")}
       </a>
       <button class="button secondary" data-print>
-        Print CV ↗
+        {translate("Print CV ↗")}
       </button>
     </div>
   </div>
   <article class="cv-document">
     <header class="cv-header">
-      <p class="eyebrow">CURRICULUM VITAE / DECEMBER 2026</p>
-      <h1>{profile.name}</h1>
-      <p class="cv-native">{profile.nativeName} · Nicholas</p>
+      <p class="eyebrow">{translate("CURRICULUM VITAE / DECEMBER 2026")}</p>
+      <h1>{locale === 'vi' ? profile.nativeName : profile.name}</h1>
+      <p class="cv-native">{locale === 'vi' ? profile.name : profile.nativeName} {translate("· Nicholas")}</p>
       <p>
         {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a>
       </p>
@@ -58,39 +42,39 @@ import {
       <p>{profile.professionalIdentity}</p>
     </header>
     <section>
-      <h2>Research summary</h2>
+      <h2>{translate("Research summary")}</h2>
       <p>{profile.introduction}</p>
       <p>{profile.summary}</p>
       <p>{profile.cvProfile}</p>
       <p>
-        {`${metrics.accepted} accepted conference records in 2026, including ${metrics.firstAuthor} first-authored records.`}
+        {translate('{accepted} accepted conference records in 2026, including {first} first-authored records.').replace('{accepted}', String(metrics.accepted)).replace('{first}', String(metrics.firstAuthor))}
       </p>
     </section>
     <section>
-      <h2>Education</h2>
+      <h2>{translate("Education")}</h2>
       {education.map((e) => (
         <div class="cv-entry">
           <h3>
             {e.institution} ({e.abbreviation})
           </h3>
           <p>
-            <strong>{e.degree}</strong> · Expected {monthYear(e.expectedGraduation)}
+            <strong>{e.degree}</strong> {translate("· Expected")} {monthYear(e.expectedGraduation, locale)}
           </p>
           {e.specialization && <p>{e.specialization}</p>}
-          {e.coursework.length > 0 && <p>Relevant coursework: {e.coursework.join('; ')}.</p>}
+          {e.coursework.length > 0 && <p>{translate("Relevant coursework:")} {e.coursework.join('; ')}.</p>}
         </div>
       ))}
     </section>
     {['professional', 'research'].map((cat) => (
       <section>
-        <h2>{cat === 'professional' ? 'Professional experience' : 'Research experience'}</h2>
+        <h2>{translate(cat === 'professional' ? 'Professional experience' : 'Research experience')}</h2>
         {experience
           .filter((e) => e.category === cat)
           .map((e) => (
             <div class="cv-entry">
               <h3>{e.title}</h3>
               <p>
-                <strong>{e.organization}</strong> · {e.period}
+                <strong>{e.organization}</strong> · {translate(e.period)}
               </p>
               {e.statusNote && <p class="small">{e.statusNote}</p>}
               <ul>
@@ -103,21 +87,21 @@ import {
       </section>
     ))}
     <section>
-      <h2>Research affiliations</h2>
+      <h2>{translate("Research affiliations")}</h2>
       {affiliations.map((a) => (
         <div class="cv-entry">
           <h3>
             {a.title} — {a.organization}
           </h3>
           <p>
-            {a.period} · {a.status}
+            {translate(a.period)} · {a.status}
           </p>
           <p>{a.description}</p>
         </div>
       ))}
     </section>
     <section>
-      <h2>Publications & accepted conference records</h2>
+      <h2>{translate("Publications & accepted conference records")}</h2>
 
       {publications
         .filter((p) => p.publicVisibility)
@@ -127,18 +111,18 @@ import {
               {i + 1}. {p.title}
             </h3>
             <p>
-              <strong>{p.venue}</strong> · {p.year} · {p.contributionRole}
+              <strong>{p.venue}</strong> · {p.year} · {translate(p.contributionRole)}
             </p>
             <p>{p.authors?.join('; ')}</p>
             <p>
-              {p.acceptanceDescription || 'Accepted'}. {presentationLabel(p)}
+              {p.acceptanceDescription || translate('Accepted')}. {presentationLabel(p, locale)}
             </p>
             <p>{p.summary}</p>
           </div>
         ))}
     </section>
     <section>
-      <h2>Selected financial research projects</h2>
+      <h2>{translate("Selected financial research projects")}</h2>
       {projects
         .filter((p) => p.publicVisibility && p.classifications?.includes('Financial Research'))
         .map((p) => (
@@ -160,7 +144,7 @@ import {
         ))}
     </section>
     <section>
-      <h2>Flagship Engineering &amp; Research Software</h2>
+      <h2>{translate("Flagship Engineering & Research Software")}</h2>
       <p>{engineering.identity}</p>
       {projects
         .filter((p) => p.flagship)
@@ -168,10 +152,10 @@ import {
           <div class="cv-entry cv-project-group">
             <h3>{p.title}</h3>
             <p>
-              <strong>{p.role}</strong> · {p.year} · PTIT · Cloud Computing ({p.courseCode})
+              <strong>{p.role}</strong> · {p.year} {translate("· PTIT · Cloud Computing (")}{p.courseCode})
             </p>
             <p>
-              {p.status} · Lecturer: {p.supervisor}
+              {p.status} {translate("· Lecturer:")} {p.supervisor}
             </p>
             <ul>
               {p.cvBullets?.map((x) => (
@@ -181,37 +165,35 @@ import {
             <p>
               {vnfinlake.snapshotLabel}:{' '}
               {vnfinlake.metrics
-                .map((m) => `${m.value.toLocaleString('en-US')} ${m.label}`)
+                .map((m) => `${m.value.toLocaleString(locale === 'vi' ? 'vi-VN' : 'en-US')} ${m.label}`)
                 .join('; ')}
-              . The candle count spans six resolutions; the registry contains{' '}
-              {vnfinlake.secondaryMetrics.algorithms} ML algorithms and{' '}
-              {vnfinlake.secondaryMetrics.baselines} baselines;{' '}
-              {vnfinlake.secondaryMetrics.eligibleSecurities} securities were forecast-eligible.
+              {translate(". The candle count spans six resolutions; the registry contains")}{' '}
+              {vnfinlake.secondaryMetrics.algorithms} {translate("ML algorithms and")}{' '}
+              {vnfinlake.secondaryMetrics.baselines} {translate("baselines;")}{' '}
+              {vnfinlake.secondaryMetrics.eligibleSecurities} {translate("securities were forecast-eligible.")}
             </p>
             <p>
-              Random Walk had the lowest independent-test regression MAE at all four horizons.
-              Scheduled primary EOD after fixes remained unobserved at the report cutoff; browser
-              freshness exceeded the target. Recovery measurements are component-level.
+              {translate("Random Walk had the lowest independent-test regression MAE at all four horizons. Scheduled primary EOD after fixes remained unobserved at the report cutoff; browser freshness exceeded the target. Recovery measurements are component-level.")}
             </p>
             <p>
-              <a href={p.repositoryUrl}>Historical Sydney prototype: {p.repositoryUrl}</a>
+              <a href={p.repositoryUrl}>{translate("Historical Sydney prototype:")} {p.repositoryUrl}</a>
               <br />
-              <a href={p.applicationUrl}>Application: {p.applicationUrl}</a>
+              <a href={p.applicationUrl}>{translate("Application:")} {p.applicationUrl}</a>
               <br />
-              <a href={url(`projects/${p.slug}/`)}>Full engineering case study</a>
+              <a href={url(`projects/${p.slug}/`)}>{translate("Full engineering case study")}</a>
               <br />
-              <a href={url(vnfinlake.technicalReport.path)}>Condensed public technical report</a>
+              <a href={pdfUrl(locale, vnfinlake.technicalReport.path)}>{translate("Condensed public technical report")}</a>
             </p>
           </div>
         ))}
     </section>
     {['Flagship Engineering & Research Software','Selected Scientific Software and Reproducibility','Selected Applied Engineering'].map((group) => (
-      <section><h2>{group === 'Flagship Engineering & Research Software' ? 'Selected Research Software' : group}</h2>
-        {projects.filter((p) => p.cvGroup === group && !['vnfinlake','marketlab-vn30'].includes(p.id)).map((p) => <div class="cv-entry"><h3>{p.title}</h3><p><strong>{p.role}</strong> · {p.status}</p><ul>{p.cvBullets?.map((b) => <li>{b}</li>)}</ul><p class="small"><a href={p.repositoryUrl}>Repository</a> · <a href={url(`projects/${p.slug}/`)}>Case study</a></p></div>)}
+      <section><h2>{translate(group === 'Flagship Engineering & Research Software' ? 'Selected Research Software' : group)}</h2>
+        {projects.filter((p) => p.cvGroup === group && !['vnfinlake','marketlab-vn30'].includes(p.id)).map((p) => <div class="cv-entry"><h3>{p.title}</h3><p><strong>{p.role}</strong> · {p.status}</p><ul>{p.cvBullets?.map((b) => <li>{b}</li>)}</ul><p class="small"><a href={p.repositoryUrl}>{translate("Repository")}</a> · <a href={url(`projects/${p.slug}/`)}>{translate("Case study")}</a></p></div>)}
       </section>
     ))}
     <section class="cv-project-group">
-      <h2>Selected University Research Projects</h2>
+      <h2>{translate("Selected University Research Projects")}</h2>
       {projects
         .filter((p) => p.classifications?.includes('University Research'))
         .map((p) => (
@@ -223,7 +205,7 @@ import {
             <p>
               {p.institution} · {p.faculty}
             </p>
-            <p>Academic supervisor: {p.supervisor}</p>
+            <p>{translate("Academic supervisor:")} {p.supervisor}</p>
             <p>
               {p.status}. {p.summary}
             </p>
@@ -234,7 +216,7 @@ import {
         ))}
     </section>
     <section class="cv-project-group">
-      <h2>Selected Engineering &amp; Coursework Projects</h2>
+      <h2>{translate("Selected Engineering & Coursework Projects")}</h2>
       {projects
         .filter((p) => p.id === 'marketlab-vn30')
         .map((p) => (
@@ -244,7 +226,7 @@ import {
               <strong>{p.role}</strong> · {p.year} · {p.course}
             </p>
             <p>{p.summary}</p>
-            <p>{p.scope.join('; ')}. The 176 executions repeat 44 cases.</p>
+            <p>{p.scope.join('; ')}{translate(". The 176 executions repeat 44 cases.")}</p>
             <p>{p.methodology.join(' ')}</p>
             <p class="small">{p.limitations.slice(0, 2).join(' ')}</p>
             <p>
@@ -254,14 +236,14 @@ import {
         ))}
     </section>
     <section>
-      <h2>Research mentoring</h2>
+      <h2>{translate("Research mentoring")}</h2>
       {experience
         .filter((e) => e.category === 'mentoring')
         .map((e) => (
           <div class="cv-entry">
             <h3>{e.title}</h3>
             <p>
-              {e.organization} · {e.period}
+              {e.organization} · {translate(e.period)}
             </p>
             {e.statusNote && <p>{e.statusNote}</p>}
             <ul>
@@ -273,15 +255,13 @@ import {
         ))}
     </section>
     <section>
-      <h2>Research software & infrastructure</h2>
+      <h2>{translate("Research software & infrastructure")}</h2>
       <p>
-        Point-in-time benchmarks, repeatable data-quality checks, reproducible evaluation workflows,
-        and fail-closed event-registry construction form the research infrastructure portfolio.
-        Dataset release drift and versioning is a research-infrastructure direction.
+        {translate("Point-in-time benchmarks, repeatable data-quality checks, reproducible evaluation workflows, and fail-closed event-registry construction form the research infrastructure portfolio. Dataset release drift and versioning is a research-infrastructure direction.")}
       </p>
     </section>
     <section>
-      <h2>Four research tracks</h2>
+      <h2>{translate("Four research tracks")}</h2>
       <p>{identity.question}</p>
       {tracks.map((t) => (
         <div class="cv-entry">
@@ -294,7 +274,7 @@ import {
       ))}
     </section>
     <section>
-      <h2>Three research pillars</h2>
+      <h2>{translate("Three research pillars")}</h2>
       {pillars.map((p) => (
         <div class="cv-entry">
           <h3>
@@ -305,21 +285,21 @@ import {
       ))}
     </section>
     <section>
-      <h2>Research alignment matrix</h2>
-      <p>Qualitative relationships between the four research tracks and three pillars.</p>
+      <h2>{translate("Research alignment matrix")}</h2>
+      <p>{translate("Qualitative relationships between the four research tracks and three pillars.")}</p>
       {alignment.map((row) => (
         <p>
-          <strong>Track {row.track}:</strong> P1 — {row.P1}; P2 — {row.P2}; P3 — {row.P3}.
+          <strong>{translate("Track")} {row.track}:</strong> {translate("P1 —")} {translate(row.P1)}{translate("; P2 —")} {translate(row.P2)}{translate("; P3 —")} {translate(row.P3)}.
         </p>
       ))}
     </section>
     <section>
-      <h2>Research progression</h2>
+      <h2>{translate("Research progression")}</h2>
       <p>{progression.map((p) => p.title).join(' → ')}.</p>
-      <p>This is an intellectual roadmap; prospective stages are research directions.</p>
+      <p>{translate("This is an intellectual roadmap; prospective stages are research directions.")}</p>
     </section>
     <section>
-      <h2>Research agenda</h2>
+      <h2>{translate("Research agenda")}</h2>
       {agenda.map((a) => (
         <p>
           <strong>{a.title}.</strong> {a.status}. {a.description}
@@ -327,7 +307,7 @@ import {
       ))}
     </section>
     <section>
-      <h2>Research principles</h2>
+      <h2>{translate("Research principles")}</h2>
       <ol>
         {principles.map((p) => (
           <li>{p}</li>
@@ -335,7 +315,7 @@ import {
       </ol>
     </section>
     <section>
-      <h2>Technical skills</h2>
+      <h2>{translate("Technical skills")}</h2>
       {skills.map((s) => (
         <p>
           <strong>{s.category}:</strong> {s.items.join('; ')}.
@@ -343,7 +323,7 @@ import {
       ))}
     </section>
     <section>
-      <h2>Leadership & activities</h2>
+      <h2>{translate("Leadership & activities")}</h2>
       {experience
         .filter((e) => e.category === 'leadership')
         .map((e) => (
@@ -351,7 +331,7 @@ import {
             <h3>
               {e.title} — {e.organization}
             </h3>
-            <p>{e.period}</p>
+            <p>{translate(e.period)}</p>
             <ul>
               {e.responsibilities.map((x) => (
                 <li>{x}</li>
@@ -361,14 +341,14 @@ import {
         ))}
     </section>
     <section>
-      <h2>Languages &amp; qualifications</h2>
+      <h2>{translate("Languages & qualifications")}</h2>
       <ul>
         {['Vietnamese', 'English', 'French'].map((language) => {
           const items = certifications.filter((c) => c.language === language);
           if (!items.length) return null;
           return (
             <li>
-              <strong>{language}:</strong>{' '}
+              <strong>{translate(language)}:</strong>{' '}
               {items.map((c) => `${c.qualification}${c.year ? ` (${c.year})` : ''}`).join('; ')}.
             </li>
           );
@@ -376,11 +356,11 @@ import {
       </ul>
     </section>
     <section>
-      <h2>Academic direction</h2>
+      <h2>{translate("Academic direction")}</h2>
       <p>{profile.academicDirection}</p>
     </section>
     <footer class="cv-end small">
-      {profile.name} · {profile.location} · {profile.email}
+      {locale === 'vi' ? profile.nativeName : profile.name} · {profile.location} · {profile.email}
     </footer>
   </article>
 </Layout>

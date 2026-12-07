@@ -4,6 +4,7 @@ import education from '../../data/education.json';
 import experience from '../../data/experience.json';
 import affiliations from '../../data/affiliations.json';
 import publications from '../../data/publications.json';
+import publicationTitles from '../../data/locales/vi/publication-titles.json';
 import projectRecords from '../../data/projects.json';
 import pillars from '../../data/research_pillars.json';
 import tracks from '../../data/research_tracks.json';
@@ -16,6 +17,8 @@ import certifications from '../../data/certifications.json';
 import links from '../../data/links.json';
 import vnfinlake from '../../data/projects/vnfinlake.json';
 import engineering from '../../data/engineering.json';
+import type { Locale } from './locale';
+import { localized, translation } from './translate';
 export interface ResearchProject {
   id: string;
   slug: string;
@@ -121,25 +124,43 @@ const MONTHS = [
   'December',
 ];
 /** Render an ISO YYYY-MM value as "Month YYYY" for public display. */
-export function monthYear(value: string | null | undefined): string {
+export function monthYear(value: string | null | undefined, locale: Locale = 'en'): string {
   if (!value) return '';
   const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(value);
-  return match ? `${MONTHS[Number(match[2]) - 1]} ${match[1]}` : value;
+  if (!match) return translation(locale)(value);
+  return locale === 'vi' ? `tháng ${Number(match[2])}/${match[1]}` : `${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
 }
-export function academicDate(value: string): string {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    day: 'numeric',
+export function academicDate(value: string, locale: Locale = 'en'): string {
+  return new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
+    month: locale === 'vi' ? '2-digit' : 'long',
+    day: locale === 'vi' ? '2-digit' : 'numeric',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${value}T00:00:00Z`));
 }
-export function presentationLabel(p: (typeof publications)[number]): string {
-  if (p.presentationStatus === 'presented') return 'Presented';
+export function presentationLabel(p: (typeof publications)[number], locale: Locale = 'en'): string {
+  const t = translation(locale);
+  if (p.presentationStatus === 'presented') return t('Presented');
   if (p.presentationStatus === 'scheduled')
-    return `Presentation scheduled${p.presentationDate ? ` · ${academicDate(p.presentationDate)}` : p.presentationSchedule ? ` · ${p.presentationSchedule}` : ''}`;
+    return `${t('Presentation scheduled')}${p.presentationDate ? ` · ${academicDate(p.presentationDate, locale)}` : p.presentationSchedule ? ` · ${t(p.presentationSchedule)}` : ''}`;
   return '';
 }
+
+const canonical = { profile, identity, education, experience, affiliations, publications, projects, pillars,
+  tracks, alignment, agenda, progression, principles, skills, certifications, links, vnfinlake, engineering };
+const viPublicationTitles: Readonly<Record<string, string>> = publicationTitles;
+export function publicationDisplayTitle(record: (typeof publications)[number], locale: Locale) {
+  return locale === 'vi' ? viPublicationTitles[record.id] : undefined;
+}
+
+const localizedCanonical = Object.fromEntries(Object.entries(canonical).map(([name, records]) => [
+  name, localized('vi', records),
+])) as typeof canonical;
+// Bibliographic titles remain authoritative regardless of a displayed translation.
+for (const [index, record] of localizedCanonical.publications.entries()) {
+  record.title = publications[index].title;
+}
+export const contentFor = (locale: Locale) => locale === 'vi' ? localizedCanonical : canonical;
 export function incompleteReference(p: (typeof publications)[number]) {
   return `${p.title}. ${p.venue}, ${p.year}. ${p.contributionRole}. Accepted conference record.`;
 }

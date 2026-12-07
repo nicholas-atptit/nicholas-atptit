@@ -1,0 +1,29 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { projectRoutes, staticRoutes } from '../../lib/routes';
+import type { ResearchProject } from '../../lib/content';
+
+export function getStaticPaths() {
+  return [
+    ...Object.entries(staticRoutes).map(([path, view]) => ({
+      params: { path: path ? path.slice(0, -1) : undefined },
+      props: { view },
+    })),
+    ...projectRoutes.map((project) => ({
+      params: { path: `projects/${project.slug}` },
+      props: { view: 'projects/[slug]', project },
+    })),
+  ];
+}
+
+const views = import.meta.glob<{ default: AstroComponentFactory }>(['../*.astro', '../research/*.astro', '../engineering/*.astro', '../publications/*.astro', '../projects/*.astro', '../cv/*.astro'], { eager: true });
+interface Props {
+  view: string;
+  project?: ResearchProject;
+}
+const { view, project } = Astro.props;
+const module = views[`../${view}.astro`];
+if (!module) throw new Error(`Missing Vietnamese view for ${view}`);
+const View = module.default;
+---
+<View project={project} />

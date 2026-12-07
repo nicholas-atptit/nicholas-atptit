@@ -18,9 +18,11 @@ npm run test:privacy
 npm test
 ```
 
-`report` builds the condensed VNFinLake PDF from `data/vnfinlake_report.json` and updates its SHA-256 in the project registry. Run it before `build` so the case-study checksum stays synchronized. The original university DOCX is not part of this repository.
+`report` builds both condensed VNFinLake PDF editions from `data/vnfinlake_report.json` and its Vietnamese overlay. It updates both SHA-256 values in the project registry. Run it before `build` so the case-study checksums stay synchronized. The original university DOCX is held privately.
 
-`build` generates the profile README and SVGs, validates content/capabilities and builds the static site. `cv` generates the canonical Academic CV, companion Engineering CV and Research Statement from the built registry-driven routes. PDF generation uses installed Chrome on Windows and Playwright Chromium elsewhere. The resulting public artifacts should be inspected after regeneration.
+`build` generates both profile READMEs and locale-specific SVGs, validates the content and builds the static site. `cv` generates both editions of the Academic CV, Engineering CV and Research Statement from the built registry-driven routes. PDF generation uses installed Chrome on Windows and Playwright Chromium elsewhere. Inspect the public artifacts after regeneration.
+
+See the [bilingual maintenance guide](BILINGUAL-MAINTENANCE.md) and [terminology glossary](TERMINOLOGY.md) for registry and translation edits.
 
 Commit the reviewed PDFs with any source changes that affect their content. The deployment workflow serves those committed bytes. This keeps the published files identical to the PDFs reviewed for the release.
 

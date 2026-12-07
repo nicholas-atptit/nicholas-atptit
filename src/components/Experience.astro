@@ -1,10 +1,16 @@
 ---
-import { education, experience, affiliations, certifications, monthYear } from '../lib/content';
+import { contentFor, monthYear } from '../lib/content';
+import { pageLocale } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
+const { education, experience, affiliations, certifications } = contentFor(locale);
+
 ---
 
 <section class="record-section" id="education">
-  <p class="eyebrow">01 / ACADEMIC BACKGROUND</p>
-  <h2>Two degrees. A shared research direction.</h2>
+  <p class="eyebrow">{translate("01 / ACADEMIC BACKGROUND")}</p>
+  <h2>{translate("Two degrees. A shared research direction.")}</h2>
   <div class="education-grid">
     {education.map((e) => (
       <article>
@@ -12,9 +18,9 @@ import { education, experience, affiliations, certifications, monthYear } from '
         <h3>{e.institution}</h3>
         <p class="record-title">{e.degree}</p>
         {e.specialization && <p>{e.specialization}</p>}
-        <p class="mono">Expected {monthYear(e.expectedGraduation)}</p>
+        <p class="mono">{translate("Expected")} {monthYear(e.expectedGraduation, locale)}</p>
         {e.coursework.length > 0 && (
-          <p class="small muted">Relevant coursework: {e.coursework.join(' · ')}</p>
+          <p class="small muted">{translate("Relevant coursework:")} {e.coursework.join(' · ')}</p>
         )}
       </article>
     ))}
@@ -25,17 +31,17 @@ import { education, experience, affiliations, certifications, monthYear } from '
     <p class="eyebrow">
       0{i + 2} /{' '}
       {category === 'mentoring'
-        ? 'RESEARCH MENTORING'
+        ? translate('RESEARCH MENTORING')
         : category === 'leadership'
-          ? 'LEADERSHIP & ACTIVITIES'
-          : `${category.toUpperCase()} EXPERIENCE`}
+          ? translate('LEADERSHIP & ACTIVITIES')
+          : translate(category === 'professional' ? 'PROFESSIONAL EXPERIENCE' : 'RESEARCH EXPERIENCE')}
     </p>
     {experience
       .filter((e) => e.category === category)
       .map((e) => (
         <article class="experience-row">
           <div>
-            <p class="mono">{e.period}</p>
+            <p class="mono">{translate(e.period)}</p>
             {e.statusNote && <p class="small muted">{e.statusNote}</p>}
           </div>
           <div>
@@ -52,7 +58,7 @@ import { education, experience, affiliations, certifications, monthYear } from '
   </section>
 ))}
 <section class="record-section" id="affiliations">
-  <p class="eyebrow">06 / RESEARCH AFFILIATIONS</p>
+  <p class="eyebrow">{translate("06 / RESEARCH AFFILIATIONS")}</p>
   {affiliations.map((a) => (
     <article class="affiliation-row">
       <div>
@@ -62,20 +68,20 @@ import { education, experience, affiliations, certifications, monthYear } from '
         <h2>{a.title}</h2>
         <h3>{a.organization}</h3>
         <p>{a.description}</p>
-        <p class="small muted">{a.period}</p>
+        <p class="small muted">{translate(a.period)}</p>
       </div>
     </article>
   ))}
 </section>
 <section class="record-section">
-  <p class="eyebrow">07 / LANGUAGES &amp; QUALIFICATIONS</p>
+  <p class="eyebrow">{translate("07 / LANGUAGES & QUALIFICATIONS")}</p>
   <div class="qualification-grid">
     {['Vietnamese', 'English', 'French'].map((language) => {
       const items = certifications.filter((c) => c.language === language);
       if (!items.length) return null;
       return (
         <article>
-          <h3>{language}</h3>
+          <h3>{translate(language)}</h3>
           {items.length === 1 && !items[0].year ? (
             <p>{items[0].qualification}</p>
           ) : (

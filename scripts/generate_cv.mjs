@@ -17,7 +17,6 @@ const root =
     : resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const base = '/nicholas-atptit/';
-const pdfName = 'Luong-Minh-Quan-Academic-CV.pdf';
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -90,70 +89,77 @@ try {
   });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  const response = await page.goto(`${origin}${base}cv/`, { waitUntil: 'networkidle' });
-  if (response?.status() !== 200) throw new Error('Built CV route did not return HTTP 200.');
-  await page.locator('.cv-document').waitFor();
-  await page.evaluate(() => document.fonts.ready);
-  await usePublicPrintLinks(page);
-  await page.emulateMedia({ media: 'print', reducedMotion: 'reduce', colorScheme: 'light' });
-  if (errors.length) throw new Error(`CV page errors: ${errors.join('; ')}`);
-  const publicCV = resolve(root, 'public', 'cv');
-  const distCV = resolve(dist, 'cv');
-  await mkdir(publicCV, { recursive: true });
-  await mkdir(distCV, { recursive: true });
-  const pdfPath = resolve(publicCV, pdfName);
-  const bytes = await page.pdf({
-    path: pdfPath,
-    format: 'A4',
-    printBackground: true,
-    preferCSSPageSize: true,
-    tagged: true,
-    outline: true,
-    displayHeaderFooter: true,
-    headerTemplate: '<div></div>',
-    footerTemplate:
-      '<div style="font-family:Arial,sans-serif;font-size:8px;color:#475569;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>Luong Minh Quan · Academic CV</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
-    margin: { top: '15mm', right: '16mm', bottom: '18mm', left: '16mm' },
-  });
-  await copyFile(pdfPath, resolve(distCV, pdfName));
+  const documents = [];
   for (const doc of [
-    {route:'research/statement/',dir:'research',name:'Luong-Minh-Quan-Research-Statement.pdf',label:'Research Statement'},
-    {route:'engineering/cv/',dir:'cv',name:'Luong-Minh-Quan-Engineering-CV.pdf',label:'Engineering CV'},
+    { route: 'cv/', dir: 'cv', name: 'Academic-CV', labels: ['Academic CV', 'Hồ sơ học thuật'] },
+    { route: 'research/statement/', dir: 'research', name: 'Research-Statement', labels: ['Research Statement', 'Định hướng nghiên cứu'] },
+    { route: 'engineering/cv/', dir: 'cv', name: 'Engineering-CV', labels: ['Engineering CV', 'Hồ sơ năng lực kỹ thuật'] },
   ]) {
-    await page.goto(`${origin}${base}${doc.route}`,{waitUntil:'networkidle'});
-    await page.evaluate(() => document.fonts.ready);
-    await usePublicPrintLinks(page);
-    await page.emulateMedia({media:'print',reducedMotion:'reduce',colorScheme:'light'});
-    const target=resolve(root,'public',doc.dir,doc.name);
-    await mkdir(dirname(target),{recursive:true});
-    await page.pdf({path:target,format:'A4',printBackground:true,preferCSSPageSize:true,tagged:true,outline:true,displayHeaderFooter:true,headerTemplate:'<div></div>',footerTemplate:`<div style="font-family:Arial;font-size:8px;color:#475569;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>Luong Minh Quan · ${doc.label}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,margin:{top:'15mm',right:'16mm',bottom:'18mm',left:'16mm'}});
-    await mkdir(resolve(dist,doc.dir),{recursive:true});
-    await copyFile(target,resolve(dist,doc.dir,doc.name));
-    console.log(`Generated ${doc.label} PDF from shared registry.`);
+    await mkdir(resolve(root, 'public', doc.dir), { recursive: true });
+    await mkdir(resolve(dist, doc.dir), { recursive: true });
+    for (const [index, locale] of ['en', 'vi'].entries()) {
+      const route = `${locale === 'vi' ? 'vi/' : ''}${doc.route}`;
+      const response = await page.goto(`${origin}${base}${route}`, { waitUntil: 'networkidle' });
+      if (response?.status() !== 200) throw new Error(`Built document route failed: ${route}`);
+      await page.locator('main h1').waitFor();
+      if ((await page.locator('html').getAttribute('lang')) !== locale) throw new Error(`Unexpected document language: ${route}`);
+      await page.evaluate(() => document.fonts.ready);
+      await usePublicPrintLinks(page);
+      await page.emulateMedia({ media: 'print', reducedMotion: 'reduce', colorScheme: 'light' });
+      if (errors.length) throw new Error(`Document page errors: ${errors.join(', ')}`);
+      const filename = `Luong-Minh-Quan-${doc.name}-${locale.toUpperCase()}.pdf`;
+      const target = resolve(root, 'public', doc.dir, filename);
+      const name = locale === 'vi' ? 'Lương Minh Quân' : 'Luong Minh Quan';
+      const bytes = await page.pdf({
+        path: target, format: 'A4', printBackground: true, preferCSSPageSize: true,
+        tagged: true, outline: true, displayHeaderFooter: true, headerTemplate: '<div></div>',
+        footerTemplate: `<div style="font-family:Arial,sans-serif;font-size:8px;color:#475569;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>${name} · ${doc.labels[index]}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+        margin: { top: '15mm', right: '16mm', bottom: '18mm', left: '16mm' },
+      });
+      await copyFile(target, resolve(dist, doc.dir, filename));
+      if (locale === 'en') {
+        const alias = filename.replace('-EN.pdf', '.pdf');
+        await copyFile(target, resolve(root, 'public', doc.dir, alias));
+        await copyFile(target, resolve(dist, doc.dir, alias));
+      }
+      documents.push({ route, locale, path: `public/${doc.dir}/${filename}`, bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex') });
+      console.log(`Generated ${filename}.`);
+    }
   }
   const profile = JSON.parse(await readFile(resolve(root, 'data', 'profile.json'), 'utf8'));
   const identity = JSON.parse(
     await readFile(resolve(root, 'data', 'research_identity.json'), 'utf8'),
   );
-  const hero = await readFile(resolve(root, 'assets', 'github', 'hero-light.svg'), 'utf8');
+  const translations = {
+    ...JSON.parse(await readFile(resolve(root, 'data', 'locales', 'vi', 'research.json'), 'utf8')),
+    ...JSON.parse(await readFile(resolve(root, 'data', 'locales', 'vi', 'common.json'), 'utf8')),
+  };
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.emulateMedia({ media: 'screen', reducedMotion: 'reduce', colorScheme: 'light' });
-  await page.setContent(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escape(profile.name)}</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:'Segoe UI',Arial,sans-serif;width:1200px;height:630px;overflow:hidden}svg{display:block;width:1200px;height:332px}.identity{padding:28px 40px 0;border-top:1px solid #e2e8f0}.identity h1{font-size:35px;line-height:1.22;letter-spacing:-1px;max-width:1040px;margin:0 0 18px}.identity p{font-size:20px;color:#475569;margin:0;line-height:1.5}.identity footer{font-family:monospace;color:#2563eb;font-size:14px;margin-top:26px}*{animation:none!important}</style></head><body>${hero}<section class="identity"><h1>${escape(identity.title)}</h1><p>${escape(identity.subtitle)}</p><footer>ACADEMIC PORTFOLIO / ${escape(profile.username)} / PTIT + NEU</footer></section></body></html>`,
-  );
-  await page.evaluate(() => document.fonts.ready);
-  const socialPath = resolve(root, 'public', 'social-preview.png');
-  await page.screenshot({ path: socialPath, type: 'png' });
-  await copyFile(socialPath, resolve(dist, 'social-preview.png'));
+  for (const locale of ['en', 'vi']) {
+    const suffix = locale === 'vi' ? '-vi' : '';
+    const hero = await readFile(resolve(root, 'assets', 'github', `hero-light${suffix}.svg`), 'utf8');
+    const name = locale === 'vi' ? profile.nativeName : profile.name;
+    const title = locale === 'vi' ? translations[identity.title] || identity.title : identity.title;
+    const subtitle = locale === 'vi' ? translations[identity.subtitle] : identity.subtitle;
+    const footer = locale === 'vi' ? 'HỒ SƠ HỌC THUẬT' : 'ACADEMIC PORTFOLIO';
+    await page.setContent(
+      `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>${escape(name)}</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:'Segoe UI',Arial,sans-serif;width:1200px;height:630px;overflow:hidden}svg{display:block;width:1200px;height:332px}.identity{padding:28px 40px 0;border-top:1px solid #e2e8f0}.identity h1{font-size:35px;line-height:1.22;letter-spacing:-1px;max-width:1040px;margin:0 0 18px}.identity p{font-size:20px;color:#475569;margin:0;line-height:1.5}.identity footer{font-family:monospace;color:#2563eb;font-size:14px;margin-top:26px}*{animation:none!important}</style></head><body>${hero}<section class="identity"><h1>${escape(title)}</h1><p>${escape(subtitle)}</p><footer>${footer} / ${escape(profile.username)} / PTIT + NEU</footer></section></body></html>`,
+    );
+    await page.evaluate(() => document.fonts.ready);
+    const socialName = `social-preview${suffix}.png`;
+    const socialPath = resolve(root, 'public', socialName);
+    await page.screenshot({ path: socialPath, type: 'png' });
+    await copyFile(socialPath, resolve(dist, socialName));
+  }
   const receipt = {
-    source: 'Built /nicholas-atptit/cv/ page consuming data/*.json',
+    source: 'Built English and Vietnamese document routes from the shared registry',
     generatedAt: new Date().toISOString(),
     browser: browser.version(),
     browserChannel: channel ?? 'playwright-chromium',
-    bytes: bytes.length,
-    sha256: createHash('sha256').update(bytes).digest('hex'),
-    pdf: `public/cv/${pdfName}`,
-    socialImage: 'public/social-preview.png',
+    documents,
+    socialImages: ['public/social-preview.png', 'public/social-preview-vi.png'],
     socialImageSize: { width: 1200, height: 630 },
     pageErrors: errors,
   };
@@ -163,9 +169,7 @@ try {
     resolve(evidence, 'cv-generation.json'),
     JSON.stringify(receipt, null, 2) + '\n',
   );
-  console.log(`Generated ${receipt.pdf} (${bytes.length} bytes), copied into dist/cv/`);
-  console.log(`SHA-256 ${receipt.sha256}`);
-  console.log('Generated public/social-preview.png and dist/social-preview.png (1200 × 630)');
+  console.log('Generated English and Vietnamese social preview images (1200 × 630).');
 } finally {
   if (browser) await browser.close();
   await new Promise((resolveClosed) => server.close(resolveClosed));

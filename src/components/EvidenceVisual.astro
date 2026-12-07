@@ -8,11 +8,15 @@ const rows = Array.from({ length: 23 }, (_, i) => {
   });
   return points.join(' ');
 });
+import { pageLocale } from '../lib/locale';
+import { translation } from '../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const translate = translation(locale);
 ---
 
 <figure class="evidence-visual" data-pointer-visual>
   <div class="visual-top">
-    <span class="mono">FIG. 01 / FROM DATA TO EVIDENCE</span>
+    <span class="mono">{translate("FIG. 01 / FROM DATA TO EVIDENCE")}</span>
     <span class="live-dot" aria-hidden="true"></span>
   </div>
   <div class="visual-stage">
@@ -22,11 +26,9 @@ const rows = Array.from({ length: 23 }, (_, i) => {
       role="img"
       aria-labelledby="evidence-title evidence-desc"
     >
-      <title id="evidence-title">From Data to Evidence</title>
+      <title id="evidence-title">{translate("From Data to Evidence")}</title>
       <desc id="evidence-desc">
-        Illustrative computational graph: temporal integrity connects data observations to
-        statistical learning, forecast evaluation, and cross-market transferability. The
-        mathematical surface is abstract branding, not an empirical result.
+        {translate("Illustrative computational graph: temporal integrity connects data observations to statistical learning, forecast evaluation, and cross-market transferability. The mathematical surface is abstract branding, not an empirical result.")}
       </desc>
       <defs>
         <linearGradient id="mesh" x1="0" y1="0" x2="1" y2="1">
@@ -87,26 +89,26 @@ const rows = Array.from({ length: 23 }, (_, i) => {
       ))}
     </svg>
     <div class="visual-label label-one">
-      <span>01</span> Temporal integrity
+      <span>01</span> {translate("Temporal integrity")}
     </div>
     <div class="visual-label label-two">
-      <span>02</span> Statistical learning
+      <span>02</span> {translate("Statistical learning")}
     </div>
     <div class="visual-label label-three">
-      <span>03</span> Forecast evaluation
+      <span>03</span> {translate("Forecast evaluation")}
     </div>
     <div class="visual-label label-four">
-      <span>04</span> Transferability
+      <span>04</span> {translate("Transferability")}
     </div>
   </div>
   <div class="visual-equations">
-    <span>t(event) ≤ t(available)</span><span>ℒ(ŷ, y) → evidence</span>
-    <span>Valid information set</span><span>P(source) ≠ P(target)</span>
+    <span>{translate("t(event) ≤ t(available)")}</span><span>{translate("ℒ(ŷ, y) → evidence")}</span>
+    <span>{translate("Valid information set")}</span><span>{translate("P(source) ≠ P(target)")}</span>
   </div>
   <figcaption>
-    <span class="diagram-key">ABSTRACT SCIENTIFIC VISUALIZATION</span>
+    <span class="diagram-key">{translate("ABSTRACT SCIENTIFIC VISUALIZATION")}</span>
     <span>
-      Interact to explore <span aria-hidden="true">↗</span>
+      {translate("Interact to explore")} <span aria-hidden="true">↗</span>
     </span>
   </figcaption>
 </figure>
