@@ -10,6 +10,7 @@ const institutions = JSON.parse(readFileSync('data/education.json', 'utf8')) as 
 }[];
 const education = {
   ptit: ['data-structures-algorithms', 'database-systems', 'object-oriented-programming', 'operating-systems', 'cloud-computing', 'probability-statistics'],
+  neu: ['econometrics', 'statistical-analysis', 'database-systems', 'data-structures-algorithms', 'macroeconomics'],
 };
 const vietnamese: Record<string, string> = {
   'data-structures-algorithms': 'Cấu trúc dữ liệu và giải thuật',
@@ -18,15 +19,18 @@ const vietnamese: Record<string, string> = {
   'operating-systems': 'Hệ điều hành',
   'cloud-computing': 'Điện toán đám mây',
   'probability-statistics': 'Xác suất và thống kê',
+  econometrics: 'Kinh tế lượng',
+  'statistical-analysis': 'Phân tích thống kê',
+  macroeconomics: 'Kinh tế vĩ mô',
 };
 const editions = [
-  { locale: 'en', prefix: '', labels: catalog, dates: ['June 2029'], heading: 'Relevant Coursework', faculty: 'Faculty of Telecommunications 1', readme: 'README.md', svg: 'academic-background.svg' },
-  { locale: 'vi', prefix: 'vi/', labels: vietnamese, dates: ['tháng 6/2029'], heading: 'Các học phần liên quan', faculty: 'Khoa Viễn thông 1', readme: 'README.vi.md', svg: 'academic-background-vi.svg' },
+  { locale: 'en', prefix: '', labels: catalog, dates: ['June 2029', 'September 2027'], heading: 'Relevant Coursework', faculty: 'Faculty of Telecommunications 1', specialization: 'Financial Technology and Digital Banking', readme: 'README.md', svg: 'academic-background.svg' },
+  { locale: 'vi', prefix: 'vi/', labels: vietnamese, dates: ['tháng 6/2029', 'tháng 9/2027'], heading: 'Các học phần liên quan', faculty: 'Khoa Viễn thông 1', specialization: 'Công nghệ tài chính và Ngân hàng số', readme: 'README.vi.md', svg: 'academic-background-vi.svg' },
 ] as const;
 
 test('canonical coursework is recognized, unique within each institution and independent of completion claims', () => {
   expect(institutions.map(({ id, coursework }) => [id, coursework])).toEqual(Object.entries(education));
-  expect(institutions.map(({ expectedGraduation }) => expectedGraduation)).toEqual(['2029-06']);
+  expect(institutions.map(({ expectedGraduation }) => expectedGraduation)).toEqual(['2029-06', '2027-09']);
   expect(Object.keys(catalog).sort()).toEqual(Object.keys(vietnamese).sort());
   for (const label of Object.values(catalog)) expect(label).toMatch(/^[\p{L} -]+$/u);
 });
@@ -37,21 +41,22 @@ for (const edition of editions) {
       await page.goto(`${base}${edition.prefix}${route}`);
       for (const [index, [institution, courses]] of Object.entries(education).entries()) {
         const record = page.locator(`[data-education="${institution}"]`);
-        const expected = courses;
+        const expected = route === 'engineering/cv/' && institution === 'neu' ? courses.slice(0, 2) : courses;
         const shown = record.locator('[data-course-id]');
         await expect(record.locator('[data-coursework-heading]')).toHaveText(edition.heading);
         await expect(shown).toHaveText(expected.map((id) => edition.labels[id]));
         expect(await shown.evaluateAll((items) => items.map((item) => item.getAttribute('data-course-id')))).toEqual(expected);
         await expect(record).toContainText(edition.dates[index]);
-        if (route !== 'engineering/cv/') await expect(record).toContainText(edition.faculty);
+        if (route !== 'engineering/cv/') await expect(record).toContainText(index === 0 ? edition.faculty : edition.specialization);
       }
     }
 
     const readme = readFileSync(edition.readme, 'utf8');
     const svg = readFileSync(`assets/github/${edition.svg}`, 'utf8');
     const educationSection = readme.split(/\n## (?:Academic background|Học vấn)\n/u)[1]?.split(/\n## /u)[0];
-    expect(educationSection?.split(`**${edition.heading}**`)).toHaveLength(2);
+    expect(educationSection?.split(`**${edition.heading}**`)).toHaveLength(3);
     expect(educationSection).toContain(edition.faculty);
+    expect(educationSection).toContain(edition.specialization);
     expect(educationSection).toContain(`assets/github/${edition.svg}`);
     for (const [index, courses] of Object.values(education).entries()) {
       const names = courses.map((id) => edition.labels[id]);

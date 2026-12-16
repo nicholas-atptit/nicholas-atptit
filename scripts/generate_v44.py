@@ -99,7 +99,7 @@ def render_readme(root,data,engineering):
     for c in engineering['capabilities']:
         evidence='; '.join(f'[{projects[e["projectId"]]["title"].split(" — ")[0]}]({site}projects/{projects[e["projectId"]]["slug"]}/) ({e["classification"]})' for e in c['evidence'])
         md += [f'| {c["title"]} | {evidence} |']
-    md += ['',f'[Interactive capability matrix]({site}engineering/#capabilities)','','## Academic background','','![PTIT undergraduate degree and relevant coursework](assets/github/academic-background.svg)','']
+    md += ['',f'[Interactive capability matrix]({site}engineering/#capabilities)','','## Academic background','','![PTIT and NEU degrees and relevant coursework](assets/github/academic-background.svg)','']
     from generate_profile import friendly_graduation
     for degree in data['education']:
         md += [f'### {degree["institution"]} ({degree["abbreviation"]})', '', degree['degree'], '']

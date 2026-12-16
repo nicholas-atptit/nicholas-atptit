@@ -146,15 +146,17 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
         require(not any(k in rec for k in ("date", "year", "completedDate")), "Do not invent dates for the intellectual progression")
 
     education = index("education")
-    require(set(education) == {"ptit"}, "PTIT must be the only enrolled degree; NEU mentorship must not appear as education")
-    for key, degree, graduation in (("ptit", "Bachelor of Engineering in Data Engineering", "2029-06"),):
+    require({"ptit", "neu"} <= set(education), "Both PTIT and NEU enrollment records must be retained")
+    for key, degree, graduation in (("ptit", "Bachelor of Engineering in Data Engineering", "2029-06"), ("neu", "Bachelor of Banking and Finance", "2027-09")):
         require(key in education, f"Required degree missing: {key}")
         require(education.get(key, {}).get("degree") == degree, f"Preserve the {key} degree")
         require(education.get(key, {}).get("expectedGraduation") == graduation, f"Preserve expected graduation for {key}")
+    require(education.get("neu", {}).get("specialization") == "Financial Technology and Digital Banking", "NEU specialization missing")
     require(education.get("ptit", {}).get("faculty") == "Faculty of Telecommunications 1", "PTIT faculty missing")
     required_courses = {
         "ptit": {"data-structures-algorithms", "database-systems", "object-oriented-programming",
                  "operating-systems", "cloud-computing", "probability-statistics"},
+        "neu": {"econometrics", "statistical-analysis", "database-systems", "data-structures-algorithms", "macroeconomics"},
     }
     for course, label in data["coursework"].items():
         require(bool(re.fullmatch(r"[a-z]+(?:-[a-z]+)*", course)), f"Invalid coursework ID: {course}")

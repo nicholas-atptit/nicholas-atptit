@@ -168,7 +168,7 @@ def render_assets(root: Path, data: dict):
         body += f'<path class="flow" d="M610 {y-7}H1140" stroke="{PALETTE["teal"]}"/>'
     body += text(38, 461, "TECHNICAL ARCHITECTURE / NO EMPIRICAL PERFORMANCE CLAIMS", 12, "muted", family="mono")
     assets["research-infrastructure.svg"] = canvas("Research infrastructure", "Conceptual architecture showing the route from data sources through temporal validation to reproducible evidence.", body, 493)
-    body = label("Academic background / Undergraduate degree")
+    body = label("Academic background / Two complementary degrees")
     y = 98
     for degree in data["education"]:
         body += text(38, y, degree["abbreviation"], 34, "blue", 400, "serif")
@@ -183,7 +183,7 @@ def render_assets(root: Path, data: dict):
             row, column = divmod(index, 3)
             body += text(195+column*325, y+153+row*27, data["coursework"][course], 17, "muted")
         y += 198 + ((len(degree["coursework"]) + 2) // 3 - 1) * 27
-    assets["academic-background.svg"] = canvas("PTIT undergraduate education", "Undergraduate education at PTIT; the expected graduation date is not a completed degree.", body, y+5)
+    assets["academic-background.svg"] = canvas("PTIT and NEU education", "Undergraduate education; expected graduation dates are not completed degrees.", body, y+5)
     assets["footer.svg"] = canvas("Turning data into evidence", "Data integrity before model complexity. Reproducibility before publication.", label("Nicholas / Luong Minh Quan") + text(38, 100, "Scientific evidence before novelty claims.", 34, weight=400, family="serif") + text(38, 143, "TEMPORALLY VALID. REPRODUCIBLE. STATISTICALLY RELIABLE. TRANSFERABLE.", 12, "muted", family="mono", letter_spacing="1"), 180)
     for name, content in assets.items():
         (out / name).write_text(content, encoding="utf-8", newline="\n")
@@ -236,7 +236,7 @@ def render_readme(root: Path, data: dict):
     md += ["", "Research candidates are proposed investigations, not completed contributions or verified novelty claims. Closed and deferred directions remain visible to avoid selective reporting.", "", "## Technical stack", "", "![Technical research toolkit](assets/github/tech-stack.svg)", ""]
     for skill in data["skills"]:
         md += [f'**{skill["category"]}:** ' + ", ".join(skill["items"]), ""]
-    md += ["## Academic background", "", "![PTIT undergraduate degree and relevant coursework](assets/github/academic-background.svg)", ""]
+    md += ["## Academic background", "", "![Both undergraduate degrees: PTIT and NEU](assets/github/academic-background.svg)", ""]
     for degree in data["education"]:
         md += [f'### {degree["institution"]} — {degree["abbreviation"]}', "", degree["degree"], ""]
         for detail in (degree.get("faculty"), degree.get("specialization")):

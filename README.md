@@ -16,7 +16,7 @@ Turning data into evidence.
 
 ## About
 
-I am a Data Engineering undergraduate at the Posts and Telecommunications Institute of Technology (PTIT), and a research-oriented developer working at the intersection of Data Science, Machine Learning, Financial Econometrics, and Quantitative Finance.
+I am a Data Engineering and Banking and Finance undergraduate, and a research-oriented developer working at the intersection of Data Science, Machine Learning, Financial Econometrics, and Quantitative Finance.
 
 My research focuses on building trustworthy, reproducible, and statistically reliable machine learning systems for financial markets, with particular attention to temporal data integrity, forecast evaluation, and cross-market generalization.
 
@@ -172,7 +172,7 @@ Presentation scheduled: 2026-12-30.
 
 ## Academic background
 
-![PTIT undergraduate degree and relevant coursework](assets/github/academic-background.svg)
+![PTIT and NEU degrees and relevant coursework](assets/github/academic-background.svg)
 
 ### Posts and Telecommunications Institute of Technology (PTIT)
 
@@ -185,6 +185,18 @@ Expected graduation in June 2029.
 **Relevant Coursework**
 
 Data Structures and Algorithms, Database Systems, Object-Oriented Programming, Operating Systems, Cloud Computing, Probability and Statistics.
+
+### National Economics University (NEU)
+
+Bachelor of Banking and Finance
+
+Financial Technology and Digital Banking
+
+Expected graduation in September 2027.
+
+**Relevant Coursework**
+
+Econometrics, Statistical Analysis, Database Systems, Data Structures and Algorithms, Macroeconomics.
 
 ## Professional experience, research and leadership
 
