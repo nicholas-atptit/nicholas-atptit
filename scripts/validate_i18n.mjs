@@ -71,7 +71,7 @@ for (const record of canonicalPublications.filter((paper) => paper.publicVisibil
 }
 
 const registryFields = {
-  profile: ['tagline', 'headline', 'about', 'bio', 'summary', 'location', 'academicDirection'],
+  profile: ['tagline', 'headline', 'about', 'bio', 'introduction', 'summary', 'location', 'academicDirection'],
   research_identity: ['title', 'subtitle', 'introduction', 'question', 'positioning', 'summary', 'focus', 'objective'],
   research_pillars: ['title', 'shortTitle', 'question', 'description', 'themes', 'meaning'],
   research_tracks: ['title', 'shortTitle', 'question', 'status', 'direction', 'themes', 'description', 'label'],
@@ -81,7 +81,7 @@ const registryFields = {
   engineering: ['identity', 'title', 'section', 'sections', 'description', 'classification'],
   education: ['institution', 'degree', 'faculty', 'specialization'],
   experience: ['role', 'bullets', 'description'],
-  affiliations: ['role', 'status', 'description'],
+  affiliations: ['title', 'organization', 'status', 'description'],
 };
 function requireFields(value, fields, path, field = '') {
   if (Array.isArray(value)) {

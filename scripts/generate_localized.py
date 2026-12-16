@@ -108,7 +108,7 @@ def generate_readme(root, data, messages):
     for capability in engineering['capabilities']:
         examples = ', '.join(f'{project_link(project_by_id[record["projectId"]])} ({t(record["classification"])})' for record in capability['evidence'])
         rows.append(f'| {t(capability["title"])} | {examples} |')
-    rows.extend(['', '## Học vấn', '', '![Chương trình đào tạo và học phần liên quan tại PTIT và NEU](assets/github/academic-background-vi.svg)', ''])
+    rows.extend(['', '## Học vấn', '', '![Học vấn đại học tại PTIT và các học phần liên quan](assets/github/academic-background-vi.svg)', ''])
     for degree in data['education']:
         year, month = degree['expectedGraduation'].split('-')
         rows.extend([f'### {t(degree["institution"])} ({degree["abbreviation"]})', '', t(degree['degree']), ''])

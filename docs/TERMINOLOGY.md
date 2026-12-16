@@ -30,5 +30,9 @@ Use the same term in case studies, publications, diagrams, reports, and CVs. Gi�
 | Research software / cloud-native ML systems | Phần mềm nghiên cứu / hệ thống học máy Cloud-Native |
 | Ingestion / data lake | Tiếp nhận dữ liệu / hồ dữ liệu |
 | Bounded queue / micro-batch | Hàng đợi có giới hạn / lô nhỏ |
+| Undergraduate Research & Teaching Assistant | Trợ lý nghiên cứu và giảng dạy (bậc đại học) |
+| Informal academic mentorship | Hướng dẫn học thuật không chính thức |
+| Unpaid informal academic mentorship arrangement | Hoạt động hướng dẫn học thuật không chính thức, không hưởng lương |
+| Not formal employment or an official university appointment | Không phải quan hệ lao động chính thức hay bổ nhiệm chính thức của trường đại học |
 
 Keep terms such as AWS Lambda, ECS Fargate, MongoDB, REST, WebSocket, MLOps and OHLCV as written. Preserve publication titles, author order, venue names, and reference metadata when exporting a citation. Bản dịch nhan đề chỉ bổ sung thông tin cho người đọc tiếng Việt. Chấp nhận tại hội nghị, trình bày và xuất bản kỷ yếu là các mốc riêng.

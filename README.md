@@ -16,7 +16,7 @@ Turning data into evidence.
 
 ## About
 
-I am a Data Engineering and Banking and Finance undergraduate, and a research-oriented developer working at the intersection of Data Science, Machine Learning, Financial Econometrics, and Quantitative Finance.
+I am a Data Engineering undergraduate at the Posts and Telecommunications Institute of Technology (PTIT), and a research-oriented developer working at the intersection of Data Science, Machine Learning, Financial Econometrics, and Quantitative Finance.
 
 My research focuses on building trustworthy, reproducible, and statistically reliable machine learning systems for financial markets, with particular attention to temporal data integrity, forecast evaluation, and cross-market generalization.
 
@@ -172,7 +172,7 @@ Presentation scheduled: 2026-12-30.
 
 ## Academic background
 
-![PTIT and NEU degrees and relevant coursework](assets/github/academic-background.svg)
+![PTIT undergraduate degree and relevant coursework](assets/github/academic-background.svg)
 
 ### Posts and Telecommunications Institute of Technology (PTIT)
 
@@ -185,18 +185,6 @@ Expected graduation in June 2029.
 **Relevant Coursework**
 
 Data Structures and Algorithms, Database Systems, Object-Oriented Programming, Operating Systems, Cloud Computing, Probability and Statistics.
-
-### National Economics University (NEU)
-
-Bachelor of Banking and Finance
-
-Financial Technology and Digital Banking
-
-Expected graduation in September 2027.
-
-**Relevant Coursework**
-
-Econometrics, Statistical Analysis, Database Systems, Data Structures and Algorithms, Macroeconomics.
 
 ## Professional experience, research and leadership
 
@@ -233,7 +221,7 @@ Faculty Youth Union, PTIT · October 2024 – Present
 
 ## Affiliations and qualifications
 
-**Research Member — DATCOM Lab, National Economics University** · September 2025 – Present. Contribute to research-oriented activities and technical discussions involving data analytics, quantitative methods, and interdisciplinary applications.
+**Undergraduate Research & Teaching Assistant — National Economics University (NEU)** · September 2025 – Present. Under the informal academic mentorship of a Risk Management lecturer, assist with academic research, teaching-related activities, quantitative analysis, financial data analysis, and research development. Regularly participate in research seminars, technical discussions, and collaborative academic activities at DATCOM Lab. This is an unpaid informal academic mentorship arrangement and does not constitute formal employment, an official university appointment, or official DATCOM Lab membership.
 
 **Former Member — DAISY Lab, PTIT** · 2025 – September 2026. Participated in laboratory technical activities related to data, artificial intelligence, and applied computing.
 

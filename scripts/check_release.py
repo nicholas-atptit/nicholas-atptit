@@ -45,9 +45,11 @@ def main():
         if hashlib.sha256(p.read_bytes()).hexdigest() != digest:
             errors.append(f'{p.relative_to(ROOT)}: generated output stale')
     cv = unescape((ROOT / 'dist/cv/index.html').read_text(encoding='utf-8'))
-    required = ['Expected September 2027', 'Expected June 2029', 'September 2025 – Present',
+    required = ['Expected June 2029', 'September 2025 – Present',
                 '2025 – September 2026', 'DALF C1', 'IELTS Academic 8.5', 'TOEIC 970',
-                'Viettel Global', 'Independent Researcher', 'Research Mentor', 'DATCOM Lab',
+                'Viettel Global', 'Independent Researcher', 'Research Mentor',
+                'Undergraduate Research & Teaching Assistant', 'National Economics University (NEU)',
+                'unpaid informal academic mentorship', 'DATCOM Lab',
                 'DAISY Lab', 'Faculty Youth Union', 'PTIT', 'NEU', 'DEFI 2026',
                 'Three research pillars', 'Four research tracks', 'Research alignment matrix',
                 'Research progression', 'Research agenda', 'Research principles', 'Academic direction',
@@ -65,6 +67,9 @@ def main():
             errors.append(f'CV skills missing: {item["category"]}')
     if 'DELF C1' in cv or re.search(r'>[^<]*\b202[79]-\d{2}\b', cv):
         errors.append('CV contains obsolete qualification or raw academic month')
+    for obsolete in ('Research Member', 'Bachelor of Banking and Finance', 'Financial Technology and Digital Banking', 'Two degrees'):
+        if obsolete in cv:
+            errors.append(f'CV contains obsolete affiliation or enrollment claim: {obsolete}')
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'RELEASE CONTENT PASS: {len(content_paths)} registry/profile files; {len(built_paths)} built files; full CV framework and skills; 5 conference records; deterministic outputs')

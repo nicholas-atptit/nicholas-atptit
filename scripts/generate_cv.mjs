@@ -148,8 +148,12 @@ try {
       const title = locale === 'vi' ? translations[identity.title] || identity.title : identity.title;
       const subtitle = locale === 'vi' ? translations[identity.subtitle] : identity.subtitle;
       const footer = locale === 'vi' ? 'HỒ SƠ HỌC THUẬT' : 'ACADEMIC PORTFOLIO';
+      const affiliationLabel =
+        locale === 'vi'
+          ? 'PTIT / HƯỚNG DẪN HỌC THUẬT TẠI NEU'
+          : 'PTIT / NEU ACADEMIC MENTORSHIP';
       await page.setContent(
-        `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>${escape(name)}</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:'Segoe UI',Arial,sans-serif;width:1200px;height:630px;overflow:hidden}svg{display:block;width:1200px;height:332px}.identity{padding:28px 40px 0;border-top:1px solid #e2e8f0}.identity h1{font-size:35px;line-height:1.22;letter-spacing:-1px;max-width:1040px;margin:0 0 18px}.identity p{font-size:20px;color:#475569;margin:0;line-height:1.5}.identity footer{font-family:monospace;color:#2563eb;font-size:14px;margin-top:26px}*{animation:none!important}</style></head><body>${hero}<section class="identity"><h1>${escape(title)}</h1><p>${escape(subtitle)}</p><footer>${footer} / ${escape(profile.username)} / PTIT + NEU</footer></section></body></html>`,
+        `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>${escape(name)}</title><style>*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:'Segoe UI',Arial,sans-serif;width:1200px;height:630px;overflow:hidden}svg{display:block;width:1200px;height:332px}.identity{padding:28px 40px 0;border-top:1px solid #e2e8f0}.identity h1{font-size:35px;line-height:1.22;letter-spacing:-1px;max-width:1040px;margin:0 0 18px}.identity p{font-size:20px;color:#475569;margin:0;line-height:1.5}.identity footer{font-family:monospace;color:#2563eb;font-size:14px;margin-top:26px}*{animation:none!important}</style></head><body>${hero}<section class="identity"><h1>${escape(title)}</h1><p>${escape(subtitle)}</p><footer>${footer} / ${escape(profile.username)} / ${affiliationLabel}</footer></section></body></html>`,
       );
       await page.evaluate(() => document.fonts.ready);
       const socialName = `social-preview${suffix}.png`;

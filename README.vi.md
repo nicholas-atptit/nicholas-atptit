@@ -16,7 +16,7 @@ Biến dữ liệu thành bằng chứng.
 
 ## Giới thiệu
 
-Tôi là sinh viên ngành Kỹ thuật dữ liệu và Tài chính – Ngân hàng, đồng thời phát triển phần mềm phục vụ nghiên cứu tại giao điểm của khoa học dữ liệu, học máy, kinh tế lượng tài chính và tài chính định lượng.
+Tôi là sinh viên ngành Kỹ thuật dữ liệu tại Học viện Công nghệ Bưu chính Viễn thông (PTIT), đồng thời là phát triển phần mềm phục vụ nghiên cứu tại giao điểm của khoa học dữ liệu, học máy, kinh tế lượng tài chính và tài chính định lượng.
 
 Tôi nghiên cứu cách xây dựng các hệ thống học máy tài chính đáng tin cậy, có khả năng tái lập và có cơ sở thống kê vững chắc. Nghiên cứu tập trung vào tính toàn vẹn của dữ liệu theo thời gian, đánh giá dự báo và khả năng khái quát hóa liên thị trường.
 
@@ -203,7 +203,7 @@ Luong Minh Quan; Nguyen Thi Nguyet Ha
 
 ## Học vấn
 
-![Chương trình đào tạo và học phần liên quan tại PTIT và NEU](assets/github/academic-background-vi.svg)
+![Học vấn đại học tại PTIT và các học phần liên quan](assets/github/academic-background-vi.svg)
 
 ### Học viện Công nghệ Bưu chính Viễn thông (PTIT)
 
@@ -216,18 +216,6 @@ Dự kiến tốt nghiệp tháng 6/2029.
 **Các học phần liên quan**
 
 Cấu trúc dữ liệu và giải thuật, Cơ sở dữ liệu, Lập trình hướng đối tượng, Hệ điều hành, Điện toán đám mây, Xác suất và thống kê.
-
-### Đại học Kinh tế Quốc dân (NEU)
-
-Cử nhân ngành Tài chính – Ngân hàng
-
-Công nghệ tài chính và Ngân hàng số
-
-Dự kiến tốt nghiệp tháng 9/2027.
-
-**Các học phần liên quan**
-
-Kinh tế lượng, Phân tích thống kê, Cơ sở dữ liệu, Cấu trúc dữ liệu và giải thuật, Kinh tế vĩ mô.
 
 ## Kinh nghiệm và hoạt động
 
@@ -264,9 +252,9 @@ Cố vấn nghiên cứu bậc đại học · đang thực hiện
 
 ## Đơn vị nghiên cứu
 
-**Thành viên nghiên cứu · DATCOM Lab, Đại học Kinh tế Quốc dân** · tháng 9/2025 – nay
+**Trợ lý nghiên cứu và giảng dạy (bậc đại học) · Đại học Kinh tế Quốc dân (NEU)** · tháng 9/2025 – nay
 
-Đóng góp vào hoạt động nghiên cứu và thảo luận kỹ thuật về phân tích dữ liệu, phương pháp định lượng và ứng dụng liên ngành.
+Dưới sự hướng dẫn học thuật của giảng viên môn Quản trị rủi ro tại Trường Đại học Kinh tế Quốc dân, tham gia hỗ trợ các hoạt động nghiên cứu khoa học, giảng dạy, phân tích định lượng, phân tích dữ liệu tài chính và phát triển nghiên cứu. Thường xuyên tham gia seminar, trao đổi chuyên môn và các hoạt động học thuật tại DATCOM Lab. Đây là hoạt động hướng dẫn học thuật không chính thức, không hưởng lương; không cấu thành quan hệ lao động chính thức, không phải bổ nhiệm chính thức của trường đại học và không phải thành viên chính thức của DATCOM Lab.
 
 **Cựu thành viên · DAISY Lab, PTIT** · 2025 – tháng 9/2026
 
