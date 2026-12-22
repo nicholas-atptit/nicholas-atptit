@@ -227,7 +227,7 @@ Dự kiến tốt nghiệp tháng 9/2027.
 
 **Các học phần liên quan**
 
-Kinh tế lượng, Phân tích thống kê, Cơ sở dữ liệu, Cấu trúc dữ liệu và giải thuật, Kinh tế vĩ mô.
+Kinh tế lượng, Phân tích thống kê, Kinh tế vĩ mô, Quản trị tài chính.
 
 ## Kinh nghiệm và hoạt động
 

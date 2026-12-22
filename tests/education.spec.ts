@@ -10,7 +10,7 @@ const institutions = JSON.parse(readFileSync('data/education.json', 'utf8')) as 
 }[];
 const education = {
   ptit: ['data-structures-algorithms', 'database-systems', 'object-oriented-programming', 'operating-systems', 'cloud-computing', 'probability-statistics'],
-  neu: ['econometrics', 'statistical-analysis', 'database-systems', 'data-structures-algorithms', 'macroeconomics'],
+  neu: ['econometrics', 'statistical-analysis', 'macroeconomics', 'financial-management'],
 };
 const vietnamese: Record<string, string> = {
   'data-structures-algorithms': 'Cấu trúc dữ liệu và giải thuật',
@@ -22,6 +22,7 @@ const vietnamese: Record<string, string> = {
   econometrics: 'Kinh tế lượng',
   'statistical-analysis': 'Phân tích thống kê',
   macroeconomics: 'Kinh tế vĩ mô',
+  'financial-management': 'Quản trị tài chính',
 };
 const editions = [
   { locale: 'en', prefix: '', labels: catalog, dates: ['June 2029', 'September 2027'], heading: 'Relevant Coursework', faculty: 'Faculty of Telecommunications 1', specialization: 'Financial Technology and Digital Banking', readme: 'README.md', svg: 'academic-background.svg' },
@@ -32,6 +33,14 @@ test('canonical coursework is recognized, unique within each institution and ind
   expect(institutions.map(({ id, coursework }) => [id, coursework])).toEqual(Object.entries(education));
   expect(institutions.map(({ expectedGraduation }) => expectedGraduation)).toEqual(['2029-06', '2027-09']);
   expect(Object.keys(catalog).sort()).toEqual(Object.keys(vietnamese).sort());
+  const ptitOnly = ['database-systems', 'data-structures-algorithms'];
+  const neuRecord = institutions.find(({ id }) => id === 'neu')!;
+  const ptitRecord = institutions.find(({ id }) => id === 'ptit')!;
+  for (const id of ptitOnly) {
+    expect(neuRecord.coursework).not.toContain(id);
+    expect(ptitRecord.coursework).toContain(id);
+    expect(catalog[id]).toBeTruthy(); // shared registry keeps the subjects for PTIT
+  }
   for (const label of Object.values(catalog)) expect(label).toMatch(/^[\p{L} -]+$/u);
 });
 
@@ -41,7 +50,7 @@ for (const edition of editions) {
       await page.goto(`${base}${edition.prefix}${route}`);
       for (const [index, [institution, courses]] of Object.entries(education).entries()) {
         const record = page.locator(`[data-education="${institution}"]`);
-        const expected = route === 'engineering/cv/' && institution === 'neu' ? courses.slice(0, 2) : courses;
+        const expected = courses;
         const shown = record.locator('[data-course-id]');
         await expect(record.locator('[data-coursework-heading]')).toHaveText(edition.heading);
         await expect(shown).toHaveText(expected.map((id) => edition.labels[id]));
@@ -63,6 +72,12 @@ for (const edition of editions) {
       expect(educationSection).toContain(names.join(', '));
       expect(educationSection).toContain(edition.dates[index]);
       for (const name of names) expect(svg).toContain(`>${name}</text>`);
+    }
+    // Owner-confirmed: Database Systems and Data Structures and Algorithms are PTIT-only.
+    const neuLine = educationSection!.split('\n').find((line) => line.startsWith(edition.labels.econometrics))!;
+    for (const id of ['database-systems', 'data-structures-algorithms']) {
+      expect(neuLine).not.toContain(edition.labels[id]);
+      expect(svg.split(`>${edition.labels[id]}</text>`).length - 1).toBe(1);
     }
     expect(readme).toContain('[English](README.md) | [Tiếng Việt](README.vi.md)');
   });

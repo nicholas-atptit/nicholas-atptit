@@ -156,8 +156,11 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
     required_courses = {
         "ptit": {"data-structures-algorithms", "database-systems", "object-oriented-programming",
                  "operating-systems", "cloud-computing", "probability-statistics"},
-        "neu": {"econometrics", "statistical-analysis", "database-systems", "data-structures-algorithms", "macroeconomics"},
+        "neu": {"econometrics", "statistical-analysis", "macroeconomics", "financial-management"},
     }
+    # Owner-confirmed (V4.7.4): these two subjects belong to PTIT only and must never appear under NEU.
+    require(not ({"database-systems", "data-structures-algorithms"} & set(education.get("neu", {}).get("coursework", []))), "NEU must not list Database Systems or Data Structures and Algorithms")
+    require({"database-systems", "data-structures-algorithms"} <= set(education.get("ptit", {}).get("coursework", [])), "PTIT must retain Database Systems and Data Structures and Algorithms")
     for course, label in data["coursework"].items():
         require(bool(re.fullmatch(r"[a-z]+(?:-[a-z]+)*", course)), f"Invalid coursework ID: {course}")
         require(isinstance(label, str) and bool(label.strip()), f"Coursework needs an English display name: {course}")
