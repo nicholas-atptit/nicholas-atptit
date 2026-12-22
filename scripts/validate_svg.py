@@ -16,7 +16,10 @@ def validate(root=ROOT):
         errors.append("Missing required assets: " + ", ".join(sorted(missing)))
     for p in paths:
         try:
-            raw = p.read_text(encoding="utf-8")
+            data = p.read_bytes()
+            assert not data.startswith(b"\xef\xbb\xbf"), "UTF-8 BOM is forbidden"
+            assert b"\r" not in data, "LF line endings are required (found CR)"
+            raw = data.decode("utf-8")
             tree = ET.fromstring(raw)
             assert tree.tag == NS + "svg", "SVG root namespace is required"
             assert tree.get("viewBox"), "viewBox is required"
@@ -36,7 +39,7 @@ def validate(root=ROOT):
                     assert "javascript:" not in v.lower(), "Executable URL forbidden"
             assert "prefers-reduced-motion" in raw, "Motion preference fallback is required"
             assert len(raw.encode("utf-8")) < 150_000, "Asset exceeds 150 KB budget"
-        except (ET.ParseError, AssertionError) as exc:
+        except (ET.ParseError, AssertionError, UnicodeDecodeError) as exc:
             errors.append(f"{p.name}: {exc}")
     if errors:
         print("\n".join(errors))

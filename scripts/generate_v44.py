@@ -65,8 +65,8 @@ def generate_v44(root,data):
         if diagram.get('layout')=='nexar':body+=text(650,638,'BUILD ARTIFACT / SEPARATE FROM RUNTIME',13,'teal',400,'mono')
         body+=text(40,690,'EXPLANATORY ARCHITECTURE / IMPLEMENTATION SCOPE IN THE CASE STUDY',14,'muted',400,'mono')
         svg=canvas(diagram['title'],'Original explanatory workflow. '+diagram['caption'],body,720)
-        (root/f'public/projects/{p["id"]}-workflow.svg').write_text(svg,encoding='utf-8')
-        (root/f'assets/github/{p["id"]}-workflow.svg').write_text(svg,encoding='utf-8')
+        (root/f'public/projects/{p["id"]}-workflow.svg').write_text(svg,encoding='utf-8',newline='\n')
+        (root/f'assets/github/{p["id"]}-workflow.svg').write_text(svg,encoding='utf-8',newline='\n')
     # A compact coordinated capability asset; interactive matrix lives on the site.
     body=label('Engineering / qualitative capability-to-evidence mapping')
     for i,c in enumerate(engineering['capabilities']):
@@ -75,8 +75,8 @@ def generate_v44(root,data):
         body+=text(40,y+27,' · '.join(names)[:115],15,'muted')
     body+=text(40,640,'RADAR-BASE: PROPOSED SCOPE / NO NUMERICAL PROFICIENCY SCORES',14,'teal',400,'mono')
     svg=canvas('Engineering capability matrix','Project evidence, including implemented research software and a separately marked RADAR-base proposal.',body,680)
-    (root/'assets/github/engineering-capabilities.svg').write_text(svg,encoding='utf-8')
-    (root/'public/projects/engineering-capabilities.svg').write_text(svg,encoding='utf-8')
+    (root/'assets/github/engineering-capabilities.svg').write_text(svg,encoding='utf-8',newline='\n')
+    (root/'public/projects/engineering-capabilities.svg').write_text(svg,encoding='utf-8',newline='\n')
     render_readme(root,data,engineering)
 
 def render_readme(root,data,engineering):
