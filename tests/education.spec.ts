@@ -10,7 +10,7 @@ const institutions = JSON.parse(readFileSync('data/education.json', 'utf8')) as 
 }[];
 const education = {
   ptit: ['data-structures-algorithms', 'database-systems', 'object-oriented-programming', 'operating-systems', 'cloud-computing', 'probability-statistics'],
-  neu: ['econometrics', 'statistical-analysis', 'macroeconomics', 'financial-management'],
+  neu: ['econometrics', 'statistical-analysis', 'microeconomics', 'macroeconomics', 'financial-management', 'financial-accounting'],
 };
 const vietnamese: Record<string, string> = {
   'data-structures-algorithms': 'Cấu trúc dữ liệu và giải thuật',
@@ -23,6 +23,8 @@ const vietnamese: Record<string, string> = {
   'statistical-analysis': 'Phân tích thống kê',
   macroeconomics: 'Kinh tế vĩ mô',
   'financial-management': 'Quản trị tài chính',
+  microeconomics: 'Kinh tế vi mô',
+  'financial-accounting': 'Kế toán tài chính',
 };
 const editions = [
   { locale: 'en', prefix: '', labels: catalog, dates: ['June 2029', 'September 2027'], heading: 'Relevant Coursework', faculty: 'Faculty of Telecommunications 1', specialization: 'Financial Technology and Digital Banking', readme: 'README.md', svg: 'academic-background.svg' },
@@ -38,6 +40,8 @@ test('canonical coursework is recognized, unique within each institution and ind
   const ptitRecord = institutions.find(({ id }) => id === 'ptit')!;
   for (const id of ptitOnly) {
     expect(neuRecord.coursework).not.toContain(id);
+    expect(neuRecord.coursework).toHaveLength(6);
+    expect(ptitRecord.coursework).toHaveLength(6);
     expect(ptitRecord.coursework).toContain(id);
     expect(catalog[id]).toBeTruthy(); // shared registry keeps the subjects for PTIT
   }

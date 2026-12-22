@@ -156,7 +156,7 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
     required_courses = {
         "ptit": {"data-structures-algorithms", "database-systems", "object-oriented-programming",
                  "operating-systems", "cloud-computing", "probability-statistics"},
-        "neu": {"econometrics", "statistical-analysis", "macroeconomics", "financial-management"},
+        "neu": {"econometrics", "statistical-analysis", "microeconomics", "macroeconomics", "financial-management", "financial-accounting"},
     }
     # Owner-confirmed (V4.7.4): these two subjects belong to PTIT only and must never appear under NEU.
     require(not ({"database-systems", "data-structures-algorithms"} & set(education.get("neu", {}).get("coursework", []))), "NEU must not list Database Systems or Data Structures and Algorithms")

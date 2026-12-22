@@ -196,7 +196,7 @@ Expected graduation in September 2027.
 
 **Relevant Coursework**
 
-Econometrics, Statistical Analysis, Macroeconomics, Financial Management.
+Econometrics, Statistical Analysis, Microeconomics, Macroeconomics, Financial Management, Financial Accounting.
 
 ## Professional experience, research and leadership
 
