@@ -93,7 +93,7 @@ def generate_readme(root, data, messages):
             f'*Nhan đề tiếng Việt:* {titles.get(p["id"], p["title"])}', '', '; '.join(p['authors'] or []), '',
             f'{p["venue"]} · {p["year"]} · {t(p["contributionRole"])} · {t(p.get("acceptanceDescription", "Accepted"))}.', ''])
         if p['presentationStatus'] == 'presented':
-            rows.extend([t('Presented') + '.', ''])
+            rows.extend([' · '.join(t(part) for part in __import__('generate_v44').presented_parts(p)) + '.', ''])
         elif p['presentationStatus'] == 'scheduled':
             rows.extend([f'{t("Presentation scheduled")} · {t(p.get("presentationSchedule") or "")}.', ''])
         for link in p['resourceLinks']:

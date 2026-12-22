@@ -133,7 +133,7 @@ Các quan hệ dự báo học được ở một thị trường hay điều ki
 
 CIECI 2026, University of Economics and Business, Vietnam National University, Hanoi · 2026 · Tác giả thứ nhất · Đã được chấp nhận.
 
-Đã trình bày.
+Đã trình bày tại hội nghị.
 
 ### [Do Current-Constituent Universes Distort Equity Forecasting Evidence? A Point-in-Time Benchmark Across Five ASEAN Markets](https://nicholas-atptit.github.io/nicholas-atptit/vi/publications/#paper-02)
 
@@ -143,7 +143,7 @@ CIECI 2026, University of Economics and Business, Vietnam National University, H
 
 RIVF 2026, VinUniversity · 2026 · Tác giả thứ hai · Đã được chấp nhận.
 
-Đã lên lịch trình bày · tháng 12/2026.
+Đã trình bày tại hội nghị · 18–20/12/2026 · Đại học VinUni, Hà Nội, Việt Nam · Có trong kỷ yếu sơ bộ.
 
 [Mã nguồn và tệp kết quả tổng hợp](https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets)
 
@@ -165,7 +165,7 @@ SEDBM 2026, Academy of Finance · 2026 · Đồng chủ trì và tác giả liê
 
 RIVF 2026, VinUniversity · 2026 · Tác giả thứ nhất · Đã được chấp nhận.
 
-Đã lên lịch trình bày · tháng 12/2026.
+Đã trình bày tại hội nghị · 18–20/12/2026 · Đại học VinUni, Hà Nội, Việt Nam · Có trong kỷ yếu sơ bộ.
 
 ### [When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets](https://nicholas-atptit.github.io/nicholas-atptit/vi/publications/#paper-05)
 

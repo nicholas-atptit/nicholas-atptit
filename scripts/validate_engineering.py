@@ -8,6 +8,9 @@ def digest(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
 
 
+# Acceptance, authorship and bibliographic fields stay locked; conference lifecycle fields may advance with evidence.
+LIFECYCLE_FIELDS={'resourceLinks','presentationStatus','presentationSchedule','presentationLocation','proceedingsStatus','proceedingsReleaseDate','paperId','lastVerifiedDate'}
+
 def validate_engineering(root:Path, data:dict):
     errors=[]
     def require(condition,message):
@@ -20,7 +23,7 @@ def validate_engineering(root:Path, data:dict):
         require(id in projects,'previous project missing: '+id)
         require(digest({k:projects.get(id,{}).get(k) for k in entry['keys']})==entry['sha256'],'previous project changed: '+id)
     # V4.4 adds resource links only; bibliographic, author and acceptance records stay locked.
-    require(digest([{k:v for k,v in p.items() if k!='resourceLinks'} for p in data['publications']])==baseline['publicationsSha256'],'five original conference records must remain unchanged')
+    require(digest([{k:v for k,v in p.items() if k not in LIFECYCLE_FIELDS} for p in data['publications']])==baseline['publicationsSha256'],'five original conference records must remain unchanged')
     ids={'vnfinlake','marketlab-vn30','radarbase-kubernetes','ris-6g'}
     require(ids<=projects.keys(),'all four additions are required')
     require(sum(p.get('flagship') is True for p in records)==1 and projects['vnfinlake'].get('flagship') is True,'exactly one VNFinLake flagship record required')

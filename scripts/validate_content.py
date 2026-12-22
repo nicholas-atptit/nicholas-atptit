@@ -265,6 +265,22 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
     require("paper-05" in pubs and pubs["paper-05"].get("venueShort") == "DEFI 2026", "Mandatory fifth DEFI record missing")
     require(pubs.get("paper-05", {}).get("presentationStatus") != "presented" or as_of >= date(2026, 12, 30), "DEFI scheduled presentation cannot be counted completed before its date")
 
+    # IEEE RIVF 2026: verified against the tentative proceedings archive (EDAS, released 2026-12-20).
+    rivf_expected = {"paper-04": ("871", 1, "First Author"), "paper-02": ("1084", 2, "Second Author")}
+    for pid, (paper_id, position, role) in rivf_expected.items():
+        rec = pubs.get(pid, {})
+        where = f"publication {pid}"
+        require(rec.get("venueShort") == "RIVF 2026", f"{where}: expected RIVF 2026 record")
+        require(rec.get("paperId") == paper_id, f"{where}: RIVF paper ID must match the proceedings")
+        require(rec.get("ownerAuthorPosition") == position and rec.get("contributionRole") == role, f"{where}: RIVF author position changed")
+        require(rec.get("acceptanceStatus") == "accepted" and rec.get("presentationStatus") == "presented", f"{where}: RIVF must be accepted and presented")
+        require(rec.get("proceedingsStatus") == "tentative" and rec.get("proceedingsReleaseDate") == "2026-12-20", f"{where}: tentative proceedings metadata required")
+        require(rec.get("publicationStatus") != "published" and rec.get("doi") is None and rec.get("publicationDate") is None, f"{where}: no final publication or DOI is verified")
+    for rec in data["publications"]:
+        if rec.get("proceedingsStatus") == "tentative":
+            require(rec.get("publicationStatus") != "published", f"publication {rec.get('id')}: tentative proceedings do not establish publication")
+            check_iso(rec.get("proceedingsReleaseDate"), f"publication {rec.get('id')}.proceedingsReleaseDate")
+
     slug_seen: set[str] = set()
     for rec in data["projects"]:
         where = f"project {rec.get('id')}"

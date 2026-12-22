@@ -148,7 +148,7 @@ def render_assets(root: Path, data: dict):
         height = title_bottom+143
         body = label(f'{pub["year"]} / {pub["venueShort"]} / {pub["contributionRole"]}')
         body += lines(38, 99, pub["title"], 78, 26, 32, weight=600)
-        body += text(38, title_bottom+43, pub.get("acceptanceDescription", "Accepted").upper() + (" · PRESENTED" if pub["presentationStatus"] == "presented" else ""), 13, "teal", 600, "mono")
+        body += text(38, title_bottom+43, pub.get("acceptanceDescription", "Accepted").upper() + (" · PRESENTED" + (" · IN TENTATIVE PROCEEDINGS" if pub.get("proceedingsStatus") == "tentative" else "") if pub["presentationStatus"] == "presented" else ""), 13, "teal", 600, "mono")
         body += text(38, title_bottom+75, " / ".join(pub["pillars"]) + "  ·  Tracks " + ", ".join(pub["tracks"]), 14, "muted", family="mono")
         assets[f"publication-{i:02}.svg"] = canvas(pub["title"], f'{pub["contributionRole"]}; {pub.get("acceptanceDescription", "Accepted")}.', body, height)
     body = label("Technical stack / Demonstrated toolkit")
@@ -222,7 +222,7 @@ def render_readme(root: Path, data: dict):
     md += ["## Publications and working papers", "", "![Publication records, with acceptance distinguished from proceedings publication](assets/github/publications-header.svg)", "", f'**{accepted} accepted conference research records in 2026; {first} first-author accepted records.**', "", "Accepted conference research and presentation status.", ""]
     for i, pub in enumerate(pubs, 1):
         authors = "; ".join(pub["authors"]) if pub["authors"] else ""
-        md += [f'<a href="{site}publications/#{pub["id"]}"><img src="assets/github/publication-{i:02}.svg" alt="{ESC(pub["title"])} — accepted research record" width="1200"></a>', "", f'### {pub["title"]}', "", authors, "", f'**{pub["contributionRole"]}** · {pub["venue"]} · {pub["year"]}', "", pub.get("acceptanceDescription", "Accepted") + (". Presented." if pub["presentationStatus"] == "presented" else "."), ""]
+        md += [f'<a href="{site}publications/#{pub["id"]}"><img src="assets/github/publication-{i:02}.svg" alt="{ESC(pub["title"])} — accepted research record" width="1200"></a>', "", f'### {pub["title"]}', "", authors, "", f'**{pub["contributionRole"]}** · {pub["venue"]} · {pub["year"]}', "", pub.get("acceptanceDescription", "Accepted") + (". " + " · ".join(__import__("generate_v44").presented_parts(pub)) + "." if pub["presentationStatus"] == "presented" else "."), ""]
         if pub.get("presentationStatus") == "scheduled":
             from datetime import date
             scheduled = date.fromisoformat(pub["presentationDate"]).strftime("%B %d, %Y").replace(" 0", " ") if pub.get("presentationDate") else pub.get("presentationSchedule", "")

@@ -140,7 +140,13 @@ export function academicDate(value: string, locale: Locale = 'en'): string {
 }
 export function presentationLabel(p: (typeof publications)[number], locale: Locale = 'en'): string {
   const t = translation(locale);
-  if (p.presentationStatus === 'presented') return t('Presented');
+  if (p.presentationStatus === 'presented') {
+    const parts = [t('Presented')];
+    if (p.presentationSchedule) parts.push(t(p.presentationSchedule));
+    if (p.presentationLocation) parts.push(t(p.presentationLocation));
+    if (p.proceedingsStatus === 'tentative') parts.push(t('Included in Tentative Proceedings'));
+    return parts.join(' · ');
+  }
   if (p.presentationStatus === 'scheduled')
     return `${t('Presentation scheduled')}${p.presentationDate ? ` · ${academicDate(p.presentationDate, locale)}` : p.presentationSchedule ? ` · ${t(p.presentationSchedule)}` : ''}`;
   return '';

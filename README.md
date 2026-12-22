@@ -116,7 +116,7 @@ Presented.
 
 RIVF 2026, VinUniversity · 2026 · Second Author. Accepted.
 
-Presentation scheduled: December 2026.
+Presented · December 18–20, 2026 · VinUniversity, Hanoi, Vietnam · Included in Tentative Proceedings.
 
 [Source and aggregate artifacts](https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets)
 
@@ -134,7 +134,7 @@ SEDBM 2026, Academy of Finance · 2026 · Co-lead & Corresponding Author. Accept
 
 RIVF 2026, VinUniversity · 2026 · First Author. Accepted.
 
-Presentation scheduled: December 2026.
+Presented · December 18–20, 2026 · VinUniversity, Hanoi, Vietnam · Included in Tentative Proceedings.
 
 ### [When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets](https://nicholas-atptit.github.io/nicholas-atptit/publications/#paper-05)
 

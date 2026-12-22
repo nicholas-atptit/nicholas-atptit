@@ -51,10 +51,10 @@
     "type": "conference",
     "conferenceType": "international conference",
     "year": 2026,
-    "paperId": null,
+    "paperId": "1084",
     "acceptanceStatus": "accepted",
-    "presentationStatus": "scheduled",
-    "proceedingsStatus": "unknown",
+    "presentationStatus": "presented",
+    "proceedingsStatus": "tentative",
     "publicationStatus": "accepted",
     "presentationDate": null,
     "publicationDate": null,
@@ -68,7 +68,7 @@
     "title": "Do Current-Constituent Universes Distort Equity Forecasting Evidence? A Point-in-Time Benchmark Across Five ASEAN Markets",
     "venue": "RIVF 2026, VinUniversity",
     "venueShort": "RIVF 2026",
-    "presentationSchedule": "December 2026",
+    "presentationSchedule": "December 18–20, 2026",
     "summary": "Examined survivorship and selection bias in historical equity-forecasting evaluations by contrasting current-constituent universes with point-in-time benchmarks across five ASEAN markets, assessing how dataset construction affects reported model performance.",
     "keywords": [
       "Survivorship bias",
@@ -98,7 +98,10 @@
         "label": "Reproducibility documentation",
         "url": "https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets/blob/main/docs/REPRODUCIBILITY.md"
       }
-    ]
+    ],
+    "presentationLocation": "VinUniversity, Hanoi, Vietnam",
+    "proceedingsReleaseDate": "2026-12-20",
+    "lastVerifiedDate": "2026-12-22"
   },
   {
     "authors": null,
@@ -152,10 +155,10 @@
     "type": "conference",
     "conferenceType": "international conference",
     "year": 2026,
-    "paperId": null,
+    "paperId": "871",
     "acceptanceStatus": "accepted",
-    "presentationStatus": "scheduled",
-    "proceedingsStatus": "unknown",
+    "presentationStatus": "presented",
+    "proceedingsStatus": "tentative",
     "publicationStatus": "accepted",
     "presentationDate": null,
     "publicationDate": null,
@@ -169,7 +172,7 @@
     "title": "Cross-Sectional Excess-Return Predictability in ASEAN Equity Markets: A Comparative Benchmark of Machine Learning and Traditional Methods",
     "venue": "RIVF 2026, VinUniversity",
     "venueShort": "RIVF 2026",
-    "presentationSchedule": "December 2026",
+    "presentationSchedule": "December 18–20, 2026",
     "summary": "Developed a comparative evaluation framework for cross-sectional excess-return prediction in ASEAN equity markets, benchmarking traditional statistical approaches against machine-learning methods under consistent validation procedures and assessing cross-market performance differences.",
     "keywords": [
       "Comparative forecasting benchmarks",
@@ -188,7 +191,10 @@
     "relatedProjects": [
       "asean-data-audit"
     ],
-    "resourceLinks": []
+    "resourceLinks": [],
+    "presentationLocation": "VinUniversity, Hanoi, Vietnam",
+    "proceedingsReleaseDate": "2026-12-20",
+    "lastVerifiedDate": "2026-12-22"
   },
   {
     "authors": [

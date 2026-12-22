@@ -35,6 +35,18 @@ def special_layout(diagram,body):
         return body
     return None
 
+
+def presented_parts(pub):
+    """Ordered English display parts for a presented record (shared by README generators)."""
+    parts = ["Presented"]
+    if pub.get("presentationSchedule"):
+        parts.append(pub["presentationSchedule"])
+    if pub.get("presentationLocation"):
+        parts.append(pub["presentationLocation"])
+    if pub.get("proceedingsStatus") == "tentative":
+        parts.append("Included in Tentative Proceedings")
+    return parts
+
 def generate_v44(root,data):
     engineering=json.loads((root/'data/engineering.json').read_text(encoding='utf-8'))
     for p in data['projects']:
@@ -88,7 +100,7 @@ def render_readme(root,data,engineering):
     md += [f'[Scientific tracks and methods]({site}research/tracks/) · [Research agenda]({site}research/agenda/) · [Research statement]({site}research/statement/)','','## Publications','',f'**{accepted} accepted conference research records in 2026; {first} first-author accepted records.**','', 'Acceptance, presentation and proceedings publication are separate milestones.','']
     for pub in pubs:
         md += [f'### [{pub["title"]}]({site}publications/#{pub["id"]})','', '; '.join(pub['authors'] or []), '',f'{pub["venue"]} · {pub["year"]} · {pub["contributionRole"]}. '+pub.get('acceptanceDescription','Accepted')+'.','']
-        if pub['presentationStatus']=='presented':md+=['Presented.','']
+        if pub['presentationStatus']=='presented':md+=[' · '.join(presented_parts(pub))+'.','']
         elif pub['presentationStatus']=='scheduled':md+=['Presentation scheduled'+(': '+str(pub.get('presentationDate') or pub.get('presentationSchedule')) if pub.get('presentationDate') or pub.get('presentationSchedule') else '')+'.','']
         for link in pub.get('resourceLinks',[]):md += [f'[{link["label"]}]({link["url"]})','']
     md += ['## Research and engineering catalog','',f'[All project case studies]({site}projects/) · [Project and repository lineage]({site}engineering/lineage/)','']
