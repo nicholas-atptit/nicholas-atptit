@@ -233,6 +233,8 @@ Faculty Youth Union, PTIT · October 2024 – Present
 
 ## Affiliations and qualifications
 
+**Research Lab Member — Data Science Lab (DS Lab), PTIT** · December 2026 – Present. Member of the Data Science Lab at the Posts and Telecommunications Institute of Technology.
+
 **Undergraduate Research & Teaching Assistant — National Economics University (NEU)** · September 2025 – Present. Under the informal academic mentorship of a Risk Management lecturer, assist with academic research, teaching-related activities, quantitative analysis, financial data analysis, and research development. Regularly participate in research seminars, technical discussions, and collaborative academic activities at DATCOM Lab. This is an unpaid informal academic mentorship arrangement and does not constitute formal employment, an official university appointment, or official DATCOM Lab membership.
 
 **Former Member — DAISY Lab, PTIT** · 2025 – September 2026. Participated in laboratory technical activities related to data, artificial intelligence, and applied computing.

@@ -264,6 +264,10 @@ Cố vấn nghiên cứu bậc đại học · đang thực hiện
 
 ## Đơn vị nghiên cứu
 
+**Thành viên phòng nghiên cứu · Phòng nghiên cứu Khoa học dữ liệu (DS Lab), PTIT** · Tháng 12/2026 – Hiện tại
+
+Thành viên Phòng nghiên cứu Khoa học dữ liệu tại Học viện Công nghệ Bưu chính Viễn thông.
+
 **Trợ lý nghiên cứu và giảng dạy (bậc đại học) · Đại học Kinh tế Quốc dân (NEU)** · tháng 9/2025 – nay
 
 Dưới sự hướng dẫn học thuật của giảng viên môn Quản trị rủi ro tại Trường Đại học Kinh tế Quốc dân, tham gia hỗ trợ các hoạt động nghiên cứu khoa học, giảng dạy, phân tích định lượng, phân tích dữ liệu tài chính và phát triển nghiên cứu. Thường xuyên tham gia seminar, trao đổi chuyên môn và các hoạt động học thuật tại DATCOM Lab. Đây là hoạt động hướng dẫn học thuật không chính thức, không hưởng lương; không cấu thành quan hệ lao động chính thức, không phải bổ nhiệm chính thức của trường đại học và không phải thành viên chính thức của DATCOM Lab.

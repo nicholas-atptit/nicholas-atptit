@@ -180,7 +180,10 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
         list_fields(rec, ("responsibilities",), f"experience {rec.get('id')}")
         require(rec.get("category") in {"professional", "research", "mentoring", "leadership"}, f"Invalid experience category: {rec.get('id')}")
     affiliations = index("affiliations")
-    require({"datcom", "daisy"} <= set(affiliations), "Both laboratory affiliations must be retained")
+    require({"datcom", "daisy", "dslab"} <= set(affiliations), "DATCOM, DAISY and DS Lab affiliations must be retained")
+    dslab = affiliations.get("dslab", {})
+    require(dslab.get("status") == "current" and dslab.get("period") == "December 2026 \u2013 Present" and dslab.get("organization") == "Data Science Lab (DS Lab), PTIT" and dslab.get("title") == "Research Lab Member", "DS Lab must match the owner-confirmed record")
+    require(dslab.get("organization") != affiliations.get("daisy", {}).get("organization"), "DS Lab must remain distinct from DAISY Lab")
     require(affiliations.get("daisy", {}).get("status") == "former", "DAISY membership must remain former")
     # Owner-confirmed corrections (supersede the October 2026 CV).
     datcom = affiliations.get("datcom", {})

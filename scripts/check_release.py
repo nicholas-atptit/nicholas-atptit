@@ -50,7 +50,7 @@ def main():
                 'Viettel Global', 'Independent Researcher', 'Research Mentor',
                 'Undergraduate Research & Teaching Assistant', 'National Economics University (NEU)',
                 'unpaid informal academic mentorship', 'DATCOM Lab',
-                'DAISY Lab', 'Faculty Youth Union', 'PTIT', 'NEU', 'DEFI 2026',
+                'DAISY Lab', 'DS Lab', 'Faculty Youth Union', 'PTIT', 'NEU', 'DEFI 2026',
                 'Three research pillars', 'Four research tracks', 'Research alignment matrix',
                 'Research progression', 'Research agenda', 'Research principles', 'Academic direction',
                 'Trustworthy Data-Centric Machine Learning for Financial Markets',

@@ -1,5 +1,14 @@
 [
   {
+    "id": "dslab",
+    "title": "Research Lab Member",
+    "organization": "Data Science Lab (DS Lab), PTIT",
+    "period": "December 2026 – Present",
+    "startDate": "2026-12",
+    "description": "Member of the Data Science Lab at the Posts and Telecommunications Institute of Technology.",
+    "status": "current"
+  },
+  {
     "id": "datcom",
     "title": "Undergraduate Research & Teaching Assistant",
     "organization": "National Economics University (NEU)",
