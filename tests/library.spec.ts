@@ -113,10 +113,12 @@ test('library pages pass automated accessibility checks in both themes and do no
   for (const [width, height] of [[360, 800], [1440, 900]] as const) {
     await page.setViewportSize({ width, height });
     for (const theme of ['light', 'dark']) {
+      // Load pages already themed: switching in place lets colour transitions skew the contrast audit.
+      await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
       for (const prefix of prefixes) {
         for (const route of routes) {
           await page.goto(`${base}${prefix}${route}`);
-          await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+          await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
           expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), `${prefix}${route}`).toBe(false);
           if (prefix === '' || width === 360) {
             const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
