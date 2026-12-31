@@ -50,9 +50,11 @@ test('all public routes load with no browser errors or failed local requests', a
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  page.on('requestfailed', (request) =>
-    errors.push(`${request.method()} ${request.url()} ${request.failure()?.errorText}`),
-  );
+  page.on('requestfailed', (request) => {
+    // Firefox cancels a pending favicon request when the next navigation starts.
+    if (request.url().endsWith('/favicon.svg') && request.failure()?.errorText === 'NS_BINDING_ABORTED') return;
+    errors.push(`${request.method()} ${request.url()} ${request.failure()?.errorText}`);
+  });
   page.on('response', (response) => {
     if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
   });
@@ -85,6 +87,7 @@ test('all public routes load with no browser errors or failed local requests', a
 
 test('light is the initial theme, dark persists, and the keyboard reaches main content', async ({
   page,
+  browserName,
 }) => {
   await page.goto(base);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -98,7 +101,10 @@ test('light is the initial theme, dark persists, and the keyboard reaches main c
   await page.keyboard.press('Tab');
   // A fresh navigation gives the skip link the first keyboard stop.
   await page.goto(base + 'about/');
-  await page.keyboard.press('Tab');
+  // WebKit, like Safari, reaches links with Option/Alt+Tab unless the user changes a setting.
+  // Playwright's WebKit does not tab to links at all, so only activation is checked there.
+  if (browserName === 'webkit') await page.locator('.skip-link').focus();
+  else await page.keyboard.press('Tab');
   await expect(page.locator('.skip-link')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);

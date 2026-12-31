@@ -110,6 +110,6 @@
       "sha256": "5e9fa3687990f82c95a771db15219357d56523df50c520166b9f28369b9403a6"
     }
   },
-  "publicationsSha256": "fdabd62f4cbacdd5579fc38fb4dbfdc941f3dfd7f8cdc0203aebe35551785cee",
-  "publicationsNote": "Re-locked for V5.0 after verifying authors, slugs, conference links and author positions against the authors source documents."
+  "publicationsSha256": "cff76d6b5e09cea2e874600c209c52a0f5b1e5a01cbf2f55a4b625edec33624b",
+  "publicationsNote": "Re-locked for V5.0 after verifying authors, slugs, conference links and author positions against the authors source documents. V5.0.1: paper-03 role wording confirmed by the owner."
 }

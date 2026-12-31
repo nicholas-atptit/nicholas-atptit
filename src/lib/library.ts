@@ -52,6 +52,7 @@ export interface Artifact {
   bytes?: number;
   pages?: number;
   image: ImageVariant[];
+  sharing: { status: 'established' | 'confirmation_required' | 'restricted' | 'insufficient_evidence' };
 }
 export interface Overview {
   motivation: string;
@@ -64,7 +65,8 @@ export interface Overview {
 
 export const conferences = conferenceRecords as Conference[];
 export const awards = awardRecords as Award[];
-export const artifacts = artifactRecords as unknown as Artifact[];
+/* Only files whose sharing eligibility is established exist in public/ and on the site. */
+export const artifacts = (artifactRecords as unknown as Artifact[]).filter((a) => a.sharing.status === 'established');
 const overviews = overviewRecords as unknown as Record<string, Record<Locale, Overview>>;
 
 export type Paper = (typeof publications)[number];

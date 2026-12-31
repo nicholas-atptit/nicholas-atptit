@@ -110,20 +110,22 @@ const identityWords = identity.title.split(' ');
   <FlagshipProject />
   {awards.map((award) => {
     const paper = paperById(award.publicationId)!;
-    const featured = artifactByRole('award-featured')!;
-    const portrait = artifactByRole('award-mobile')!;
-    const certificate = artifactByRole('award-certificate')!;
+    const featured = artifactByRole('award-featured');
+    const portrait = artifactByRole('award-mobile');
+    const certificate = artifactByRole('award-certificate');
     return (
       <section class="section" aria-labelledby="distinction-title" data-distinction>
         <p class="eyebrow">{translate("SELECTED ACADEMIC DISTINCTION")}</p>
         <h2 id="distinction-title">{award.title[locale]} — {conferenceById(award.conferenceId)!.acronym}</h2>
-        <div class="distinction">
+        <div class={featured ? "distinction" : "distinction distinction-text"}>
+          {featured && (
           <picture class="distinction-picture">
-            <source media="(max-width: 700px)" srcset={portrait.image.map((v) => `${assetUrl(v.path)} ${v.width}w`).join(', ')} sizes="92vw" />
+            <source media="(max-width: 700px)" srcset={(portrait ?? featured).image.map((v) => `${assetUrl(v.path)} ${v.width}w`).join(', ')} sizes="92vw" />
             <img src={assetUrl(featured.image[0]!.path)} srcset={featured.image.map((v) => `${assetUrl(v.path)} ${v.width}w`).join(', ')}
               sizes="(max-width: 700px) 92vw, 620px" width={featured.image.at(-1)!.width} height={featured.image.at(-1)!.height}
               alt={featured.alt[locale]} loading="lazy" decoding="async" />
           </picture>
+          )}
           <div>
             <h3 lang="en"><a href={url(paperPath(paper))}>{paper.title}</a></h3>
             <p>{academicDate(award.date, locale)} · {award.location[locale]}</p>
@@ -132,8 +134,10 @@ const identityWords = identity.title.split(' ');
             <p class="distinction-links">
               <a class="button primary" href={`${url('awards/')}#${award.id}`}>{translate("Award details ↗")}</a>
               <a class="button secondary" href={url(paperPath(paper))}>{translate("Research record ↗")}</a>
+              {certificate && (
               <a class="button secondary" data-lightbox data-width={certificate.image.at(-1)!.width} data-caption={certificate.caption[locale]}
                 href={assetUrl(certificate.image.at(-1)!.path)}>{translate("View certificate")}</a>
+              )}
             </p>
           </div>
         </div>

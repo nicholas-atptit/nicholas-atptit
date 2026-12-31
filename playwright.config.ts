@@ -16,8 +16,8 @@ export default defineConfig({
   ],
   use: {
     baseURL: 'http://127.0.0.1:4321',
-    browserName: 'chromium',
-    ...(process.platform === 'win32' ? { channel: 'chrome' } : {}),
+    browserName: (process.env.PW_BROWSER ?? 'chromium') as 'chromium' | 'firefox' | 'webkit',
+    ...(process.platform === 'win32' && !process.env.PW_BROWSER ? { channel: 'chrome' } : {}),
     viewport: { width: 1440, height: 900 },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

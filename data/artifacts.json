@@ -32,7 +32,10 @@
     ],
     "gallery": "posters",
     "bytes": 434214,
-    "pages": 1
+    "pages": 1,
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "poster-rivf-167",
@@ -67,7 +70,10 @@
     ],
     "gallery": "posters",
     "bytes": 465716,
-    "pages": 1
+    "pages": 1,
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "slides-cieci",
@@ -97,7 +103,10 @@
     ],
     "gallery": "presentations",
     "bytes": 1057586,
-    "pages": 20
+    "pages": 20,
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "slides-defi",
@@ -127,7 +136,10 @@
     ],
     "gallery": "presentations",
     "bytes": 979372,
-    "pages": 20
+    "pages": 20,
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "certificate-rivf-participation",
@@ -172,7 +184,10 @@
     ],
     "gallery": "certificates",
     "bytes": 609756,
-    "pages": 1
+    "pages": 1,
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "award-featured",
@@ -208,7 +223,10 @@
         "height": 590
       }
     ],
-    "role": "award-featured"
+    "role": "award-featured",
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "award-featured-mobile",
@@ -239,7 +257,10 @@
         "height": 640
       }
     ],
-    "role": "award-mobile"
+    "role": "award-mobile",
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "award-certificate",
@@ -272,7 +293,10 @@
     ],
     "gallery": "awards",
     "awardId": "best-paper-award-defi-2026",
-    "role": "award-certificate"
+    "role": "award-certificate",
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "award-ceremony",
@@ -309,7 +333,10 @@
       }
     ],
     "gallery": "awards",
-    "awardId": "best-paper-award-defi-2026"
+    "awardId": "best-paper-award-defi-2026",
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "award-framed",
@@ -346,7 +373,10 @@
       }
     ],
     "gallery": "awards",
-    "awardId": "best-paper-award-defi-2026"
+    "awardId": "best-paper-award-defi-2026",
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "award-documentary",
@@ -383,7 +413,10 @@
       }
     ],
     "gallery": "awards",
-    "awardId": "best-paper-award-defi-2026"
+    "awardId": "best-paper-award-defi-2026",
+    "sharing": {
+      "status": "confirmation_required"
+    }
   },
   {
     "id": "attendance-defi",
@@ -419,6 +452,9 @@
         "height": 960
       }
     ],
-    "gallery": "conference"
+    "gallery": "conference",
+    "sharing": {
+      "status": "confirmation_required"
+    }
   }
 ]

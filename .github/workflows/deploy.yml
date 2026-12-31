@@ -1,11 +1,16 @@
 name: Publish approved academic portfolio
 
 # Public deployment is deliberately manual. Validation never deploys.
+# The review input is a personal declaration by the owner: see docs/RELEASE-GOVERNANCE.md.
 on:
   workflow_dispatch:
     inputs:
-      approve_public_content:
-        description: 'I reviewed this exact revision, public CV and website, and approve public deployment.'
+      release_sha:
+        description: 'Full SHA of the commit to publish (must be the head of this branch).'
+        required: true
+        type: string
+      owner_personally_reviewed:
+        description: 'OWNER ONLY. I myself reviewed the website and PDFs of this commit and approve publication. No assistant, script or delegate may select this.'
         required: true
         default: false
         type: boolean
@@ -19,7 +24,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ inputs.approve_public_content == true }}
+    if: ${{ inputs.owner_personally_reviewed == true && inputs.release_sha == github.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -53,7 +58,7 @@ jobs:
         with:
           path: dist
   deploy:
-    if: ${{ inputs.approve_public_content == true }}
+    if: ${{ inputs.owner_personally_reviewed == true && inputs.release_sha == github.sha }}
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -16,8 +16,6 @@ Biến dữ liệu thành bằng chứng.
 
 ## Thành tích học thuật nổi bật
 
-<a href="https://nicholas-atptit.github.io/nicholas-atptit/vi/awards/#best-paper-award-defi-2026"><img src="public/library/images/defi-2026-best-paper-award-featured-480.webp" alt="Lương Minh Quân cầm khung giải thưởng và hoa trên sân khấu DEFI 2026." width="480"></a>
-
 **Giải Bài báo xuất sắc nhất — DEFI 2026** · Đà Nẵng, Việt Nam · 30/12/2026
 
 *When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets* — Luong Minh Quan; Nguyen Thi Nguyet Ha. Tác giả thứ nhất; trực tiếp nhận giải trên sân khấu.
@@ -165,7 +163,7 @@ RIVF 2026, VinUniversity · 2026 · Tác giả thứ hai · Đã được chấp
 
 Nguyễn Nguyệt Hà; Lương Minh Quân
 
-SEDBM 2026, Academy of Finance · 2026 · Đồng chủ trì và tác giả liên hệ · Đã được chấp nhận.
+SEDBM 2026, Academy of Finance · 2026 · Tác giả thứ hai · Đồng dẫn dắt nghiên cứu · Tác giả liên hệ · Đã được chấp nhận.
 
 ### [Cross-Sectional Excess-Return Predictability in ASEAN Equity Markets: A Comparative Benchmark of Machine Learning and Traditional Methods](https://nicholas-atptit.github.io/nicholas-atptit/vi/publications/#paper-04)
 

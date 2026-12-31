@@ -16,8 +16,6 @@ Turning data into evidence.
 
 ## Selected academic distinction
 
-<a href="https://nicholas-atptit.github.io/nicholas-atptit/awards/#best-paper-award-defi-2026"><img src="public/library/images/defi-2026-best-paper-award-featured-480.webp" alt="Luong Minh Quan holding the framed award and flowers on the DEFI 2026 stage." width="480"></a>
-
 **Best Paper Award — DEFI 2026** · Da Nang, Vietnam · December 30, 2026
 
 *When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets* — Luong Minh Quan; Nguyen Thi Nguyet Ha. First author; received the award on stage.
@@ -136,7 +134,7 @@ Presented · December 18–20, 2026 · VinUniversity, Hanoi, Vietnam · Included
 
 Nguyễn Nguyệt Hà; Lương Minh Quân
 
-SEDBM 2026, Academy of Finance · 2026 · Co-lead & Corresponding Author. Accepted.
+SEDBM 2026, Academy of Finance · 2026 · Second Author · Co-lead · Corresponding Author. Accepted.
 
 ### [Cross-Sectional Excess-Return Predictability in ASEAN Equity Markets: A Comparative Benchmark of Machine Learning and Traditional Methods](https://nicholas-atptit.github.io/nicholas-atptit/publications/asean-comparative-forecasting-benchmark/)
 

@@ -15,7 +15,7 @@ def distinction_block(root: Path, site: str, lang: str) -> list[str]:
         return []
     publications = {p["id"]: p for p in _load(root, "publications")}
     conferences = {c["id"]: c for c in _load(root, "conferences")}
-    artifacts = _load(root, "artifacts")
+    artifacts = [a for a in _load(root, "artifacts") if a["sharing"]["status"] == "established"]
     vi = lang == "vi"
     prefix = site + ("vi/" if vi else "")
     rows = ["## " + ("Thành tích học thuật nổi bật" if vi else "Selected academic distinction"), ""]

@@ -3564,9 +3564,20 @@ blockquote {
 }
 @media (max-width: 620px) {
   .evidence-strip > div { padding-inline: 10px; }
-  .hero-affiliation { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .hero-affiliation i { display: none; }
   .library-nav ~ .page-intro > p.page-deck, .award > p.page-deck { font-size: 16px; letter-spacing: 0; }
 }
 .hero-affiliation { align-items: flex-start; }
-.hero-affiliation small { max-width: 140px; }
+.hero-affiliation small { max-width: none; white-space: nowrap; }
+.hero-affiliation > span { white-space: nowrap; }
+/* The hero column is too narrow for a single row below this width: one affiliation per line. */
+@media (max-width: 1340px) {
+  .hero-affiliation { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-affiliation i { display: none; }
+}
+.distinction.distinction-text { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+/* Printing drops background colour, so filled buttons need dark text; long citation lines must wrap. */
+@media print {
+  .button, .button.primary { background: none !important; color: #000 !important; border: 1px solid #000; }
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .evidence-strip, .distinction, .record-facts > div { break-inside: avoid; }
+}

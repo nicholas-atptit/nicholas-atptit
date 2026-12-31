@@ -1,7 +1,8 @@
 import {test, expect} from '@playwright/test';
 
-test('research, library and mobile controls operate using the keyboard', async ({page, context}) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('research, library and mobile controls operate using the keyboard', async ({page, context, browserName}) => {
+  // Only Chromium accepts clipboard permissions.
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/nicholas-atptit/research/tracks/');
   await page.locator('#theme-toggle').focus();
   await page.keyboard.press('Enter');

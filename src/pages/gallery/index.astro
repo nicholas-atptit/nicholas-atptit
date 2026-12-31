@@ -26,6 +26,10 @@ const categories = (Object.keys(labels) as GalleryCategory[]).filter((c) => item
     <h1>{t('Academic gallery')}</h1>
     <p class="page-deck">{t('Photographs, certificates and research materials from the conference record. Images are cropped and tonally corrected only.')}</p>
   </div>
+  {items.length === 0 ? (
+    <p class="notice">{t('Photographs, certificates, posters and slides are not shown while permission to share each one is being confirmed.')}</p>
+  ) : (
+    <>
   <div class="gallery-filters" role="group" aria-label={t('Filter by category')} data-gallery-filters hidden>
     <button type="button" data-category-filter="" aria-pressed="true">{t('All')}</button>
     {categories.map((category) => <button type="button" data-category-filter={category} aria-pressed="false">{labels[category]}</button>)}
@@ -33,5 +37,7 @@ const categories = (Object.keys(labels) as GalleryCategory[]).filter((c) => item
   <div class="evidence-grid gallery-grid">
     {items.map((artifact) => <EvidenceImage artifact={artifact} />)}
   </div>
+    </>
+  )}
   <Lightbox />
 </Layout>

@@ -43,7 +43,7 @@ REQUIRED_SKILLS = {
 }
 PUB_STATUSES = {"submitted", "under-review", "accepted", "presented", "published", "working-paper", "research-candidate"}
 PRESENTATION_STATUSES = {"presented", "scheduled", "unconfirmed", "not-scheduled", "not-applicable"}
-AUTHOR_ROLES = {"First Author", "Second Author", "Co-lead & Corresponding Author", "Co-author", "Corresponding Author"}
+AUTHOR_ROLES = {"First Author", "Second Author", "Second Author · Co-lead · Corresponding Author", "Co-author", "Corresponding Author"}
 SENSITIVE = re.compile(r"(?i)(?:-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{15,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|(?:api[_-]?key|access[_-]?token|password)\s*[\"']?\s*[:=]\s*[\"'][^\"']{8,})")
 PHONE = re.compile(r"(?<![\w.])(?:\+84[ .-]?|0)(?:\d[ .-]?){8,10}(?!\d)")
 # Implementation-process commentary that must stay out of visitor-facing academic copy.

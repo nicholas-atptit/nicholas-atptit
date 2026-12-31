@@ -37,7 +37,7 @@ const url = (route = '') => pageUrl(locale, route);
           <div><dt>{t('Author role')}</dt><dd>{award.ownerRole[locale]}</dd></div>
           <div><dt>{t('Paper')}</dt><dd lang="en"><a href={url(paperPath(paper))}>{paper.title} ↗</a></dd></div>
         </dl>
-        <div class="evidence-grid">{evidence.map((artifact) => <EvidenceImage artifact={artifact} eager={artifact.role === 'award-certificate'} />)}</div>
+        {evidence.length > 0 && <div class="evidence-grid">{evidence.map((artifact) => <EvidenceImage artifact={artifact} eager={artifact.role === 'award-certificate'} />)}</div>}
       </article>
     );
   })}

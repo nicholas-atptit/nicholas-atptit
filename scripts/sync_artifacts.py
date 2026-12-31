@@ -59,18 +59,19 @@ def measure(record: dict) -> dict:
 
 def main() -> int:
     current = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    updated = [measure(record) for record in current]
+    shared = [r for r in current if r["sharing"]["status"] == "established"]
+    updated = [measure(r) if r in shared else r for r in current]
     if "--check" in sys.argv:
         if updated != current:
             print("ARTIFACT CHECK FAILED: run scripts/sync_artifacts.py", file=sys.stderr)
             return 1
-        listed = {v["path"] for r in current for v in r["image"]} | {r["path"] for r in current if r.get("path")}
+        listed = {v["path"] for r in shared for v in r["image"]} | {r["path"] for r in shared if r.get("path")}
         stray = [p.relative_to(PUBLIC).as_posix() for p in (PUBLIC / "library").rglob("*") if p.is_file()]
         stray = [p for p in stray if p not in listed]
         if stray:
-            print("ARTIFACT CHECK FAILED: unregistered files: " + ", ".join(stray), file=sys.stderr)
+            print("ARTIFACT CHECK FAILED: files without established sharing eligibility: " + ", ".join(stray), file=sys.stderr)
             return 1
-        print(f"ARTIFACT CHECK PASS: {len(current)} artifacts")
+        print(f"ARTIFACT CHECK PASS: {len(shared)} published, {len(current) - len(shared)} withheld")
         return 0
     REGISTRY.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Updated {len(updated)} artifacts")

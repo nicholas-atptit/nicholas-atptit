@@ -57,3 +57,11 @@ The deterministic pipeline for the current photographs (perspective correction,
 cropping, email obscuring) and its corner-coordinate configuration are kept with
 the private originals, in `pipeline/` of the academic materials folder, because
 they refer to private source files.
+
+## Replacing the award certificate image
+
+The current photograph gives a 693 px wide certificate with a glare spot that is left as photographed.
+To improve it, add a sharper photograph or a flat scan beside the other private originals, point the
+certificate entry in the private `pipeline/images.config.json` at it (with new corner coordinates),
+rerun the pipeline, copy the new files into `public/library/images/`, and run
+`scripts/sync_artifacts.py`. Do not upscale or repaint the existing image.
