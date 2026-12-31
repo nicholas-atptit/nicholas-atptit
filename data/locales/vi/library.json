@@ -42,7 +42,6 @@
   "Presentation slides": "Slide trình bày",
   "Academic gallery": "Thư viện minh chứng",
   "ACADEMIC EVIDENCE": "MINH CHỨNG HỌC THUẬT",
-  "Photographs, certificates and research materials from the conference record. Images are cropped and tonally corrected only.": "Ảnh, giấy chứng nhận và tài liệu nghiên cứu từ các hội nghị. Ảnh chỉ được cắt cúp và chỉnh tông màu.",
   "Filter by category": "Lọc theo danh mục",
   "Selected achievement": "Thành tích tiêu biểu",
   "Best Paper Award, DEFI 2026 — first author of the award-winning co-authored paper, December 2026.": "Giải Bài báo xuất sắc nhất, DEFI 2026 — tác giả thứ nhất của công trình đồng tác giả đoạt giải, tháng 12/2026.",
@@ -75,5 +74,6 @@
   "Open image ↗": "Mở ảnh ↗",
   "Close": "Đóng",
   "Co-first author (equal contribution)": "Đồng tác giả thứ nhất (đóng góp ngang nhau)",
-  "December 30, 2026": "30/12/2026"
+  "December 30, 2026": "30/12/2026",
+  "Photographs, certificates and research materials from the conference record.": "Ảnh, giấy chứng nhận và tài liệu nghiên cứu từ các hội nghị."
 }

@@ -3581,3 +3581,32 @@ blockquote {
   pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .evidence-strip, .distinction, .record-facts > div { break-inside: avoid; }
 }
+
+/* Award: the ceremony photograph leads; paper and certificate support it. */
+.award-meta { margin: 0 0 24px; color: var(--muted); }
+.award-feature { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.award-feature-text { grid-template-columns: minmax(0, 720px); }
+.award-photo, .award-certificate { margin: 0; }
+.award-photo img, .award-certificate img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.award-photo figcaption, .award-certificate figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--subtle); }
+.award-record h3 { margin-top: 0; font: 380 24px/1.3 var(--display); }
+.award-certificate { max-width: 300px; margin-block: 20px; }
+.award-record .distinction-links { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 900px) { .award-feature { grid-template-columns: minmax(0, 640px); gap: 24px; } }
+/* Every evidence preview sits in the same 4:3 frame, so mixed proportions line up. */
+.evidence-grid, .document-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
+.evidence-grid figure { margin: 0; min-width: 0; }
+.evidence-grid figure > a, .document-grid .document-preview { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.evidence-grid figure > a img, .document-grid .document-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border: 0; }
+.evidence-grid figure.evidence-contain > a img, .document-grid .document-preview img { object-fit: contain; padding: 10px; box-sizing: border-box; }
+.evidence-grid figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--subtle); }
+@media (max-width: 999px) { .evidence-grid, .document-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .evidence-grid, .document-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Document cards stack inside the shared grid; an open reader takes the whole row. */
+.document-grid .document-card { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.document-grid .document-preview { max-width: none; margin: 0; align-self: stretch; }
+.document-grid .document-actions { margin-bottom: 0; }
+.document-grid .document-card:has(.document-frame:not([hidden])) { grid-column: 1 / -1; }
+.document-grid .document-card:has(.document-frame:not([hidden])) .document-preview { max-width: 360px; align-self: flex-start; width: 100%; }
+.evidence-grid, .document-grid { max-width: 1240px; }
+.award-feature .award-photo { max-width: 600px; }

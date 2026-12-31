@@ -439,14 +439,6 @@
 .schedule-list .mono {
   font-size: 0.75rem;
 }
-.gallery-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-.gallery-grid figure {
-  margin: 0;
-}
 .gallery-open {
   width: 100%;
   border: 1px solid var(--line);
@@ -458,11 +450,6 @@
   width: 100%;
   height: 240px;
   object-fit: contain;
-}
-.gallery-grid figcaption {
-  font-size: 0.8rem;
-  color: var(--muted);
-  padding: 1rem 0;
 }
 .gallery-dialog {
   width: min(1400px, 94vw);
@@ -588,7 +575,6 @@
 @media (max-width: 600px) {
   .flagship-heading,
   .engineering-two-col,
-  .gallery-grid,
   .technology-groups {
     grid-template-columns: 1fr;
   }

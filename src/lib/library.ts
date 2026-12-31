@@ -52,7 +52,9 @@ export interface Artifact {
   bytes?: number;
   pages?: number;
   image: ImageVariant[];
-  sharing: { status: 'established' | 'confirmation_required' | 'restricted' | 'insufficient_evidence' };
+  sharing: { status: 'established' | 'confirmation_required' | 'restricted' | 'insufficient_evidence'; basis?: 'owner_declaration' | 'owner_instruction' | 'verified_permission' };
+  subject: string;
+  fit?: 'contain';
 }
 export interface Overview {
   motivation: string;
@@ -80,10 +82,9 @@ export const awardsForPaper = (id: string) => awards.filter((award) => award.pub
 export const artifactsForPaper = (id: string) => {
   const conferenceId = publications.find((paper) => paper.id === id)?.conferenceId;
   return artifacts.filter((artifact) =>
-    !artifact.role?.startsWith('award-mobile') && artifact.role !== 'award-featured' &&
     (artifact.publicationId === id || (!artifact.publicationId && artifact.conferenceId === conferenceId)));
 };
-export const conferenceArtifacts = (id: string) => artifacts.filter((artifact) => artifact.conferenceId === id && !artifact.role?.startsWith('award-'));
+export const conferenceArtifacts = (id: string) => artifacts.filter((artifact) => artifact.conferenceId === id);
 export const artifactByRole = (role: string) => artifacts.find((artifact) => artifact.role === role);
 export const documentTypes: ArtifactType[] = ['manuscript', 'poster', 'presentation', 'certificate'];
 export const isDocument = (artifact: Artifact) => Boolean(artifact.path) && documentTypes.includes(artifact.type);

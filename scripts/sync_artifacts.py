@@ -60,6 +60,14 @@ def measure(record: dict) -> dict:
 def main() -> int:
     current = json.loads(REGISTRY.read_text(encoding="utf-8"))
     shared = [r for r in current if r["sharing"]["status"] == "established"]
+    subjects = [r["subject"] for r in shared]
+    if len(subjects) != len(set(subjects)):
+        print("ARTIFACT CHECK FAILED: two published records show the same subject", file=sys.stderr)
+        return 1
+    unexplained = [r["id"] for r in shared if r["sharing"].get("basis") not in {"owner_declaration", "owner_instruction", "verified_permission"}]
+    if unexplained:
+        print("ARTIFACT CHECK FAILED: established without a basis: " + ", ".join(unexplained), file=sys.stderr)
+        return 1
     updated = [measure(r) if r in shared else r for r in current]
     if "--check" in sys.argv:
         if updated != current:

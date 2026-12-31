@@ -75,7 +75,8 @@ test('files without established sharing eligibility are neither served nor linke
 test('lightbox opens, steps, zooms, closes with Escape and restores focus', async ({ page }) => {
   test.skip(artifacts.filter((a) => a.gallery).length < 2, 'No published gallery images to open.');
   await page.goto(`${base}gallery/`);
-  const first = page.locator('.gallery-grid a[data-lightbox]').first();
+  // A poster is larger than its frame, so Zoom is offered.
+  const first = page.locator('.gallery-grid [data-evidence="poster-rivf-103"] a[data-lightbox]');
   await first.focus();
   await page.keyboard.press('Enter');
   const dialog = page.locator('dialog.lightbox');
@@ -180,5 +181,48 @@ test('printed pages keep button labels legible and citations inside the page', a
     const colours = await page.locator('.button').evaluateAll((items) => items.map((i) => getComputedStyle(i).color));
     expect(new Set(colours)).toEqual(new Set(['rgb(0, 0, 0)']));
     expect(await page.locator('pre').first().evaluate((pre) => pre.scrollWidth <= pre.clientWidth + 1)).toBe(true);
+  }
+});
+
+test('each surface shows its curated evidence once, with plain captions', async ({ page }) => {
+  const expected: [string, string[]][] = [
+    ['', ['award-featured']],
+    ['awards/', ['award-certificate', 'award-featured']],
+    ['gallery/', ['attendance-defi', 'award-certificate', 'award-featured']],
+    ['conferences/', ['attendance-defi', 'award-certificate', 'award-featured']],
+    ['publications/fail-closed-event-registry/', ['attendance-defi', 'award-certificate', 'award-featured']],
+  ];
+  for (const prefix of prefixes) {
+    for (const [route, ids] of expected) {
+      await page.goto(`${base}${prefix}${route}`);
+      const shown = await page.locator('main figure[data-evidence]').evaluateAll((f) => f.map((x) => x.getAttribute('data-evidence')!));
+      expect(shown.filter((id) => /award|attendance/.test(id)).sort(), `${prefix}${route}`).toEqual(ids);
+      const captions = (await page.locator('main figcaption, main .document-body').allTextContents()).join(' ');
+      expect(captions).not.toMatch(/perspective|colou?r corrected|glare|original photograph|obscured|removed from this public copy|phối cảnh|vệt lóa|chỉnh sáng|lược bỏ|làm mờ/i);
+    }
+  }
+});
+
+test('evidence previews share one frame size at every width, without clipping certificates', async ({ page }) => {
+  for (const [width, columns] of [[360, 1], [390, 1], [768, 2], [1024, 3], [1440, 3], [1920, 3]] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const prefix of prefixes) {
+      await page.goto(`${base}${prefix}publications/fail-closed-event-registry/`);
+      const frames = await page.locator('.evidence-grid figure > a').evaluateAll((a) => a.map((x) => x.getBoundingClientRect()).map((r) => ({ w: r.width, h: r.height, x: Math.round(r.x) })));
+      expect(frames.length).toBe(3);
+      for (const side of ['w', 'h'] as const) expect(Math.max(...frames.map((f) => f[side])) - Math.min(...frames.map((f) => f[side])), `frames at ${width}`).toBeLessThan(1);
+      expect(Math.abs(frames[0]!.w / frames[0]!.h - 4 / 3)).toBeLessThan(0.02);
+      expect(new Set(frames.map((f) => f.x)).size, `columns at ${width}`).toBe(columns);
+      await expect(page.locator('[data-evidence="award-certificate"] img')).toHaveCSS('object-fit', 'contain');
+    }
+  }
+});
+
+test('the CIECI slides are the current deck and superseded files are gone', async ({ page, request }) => {
+  await page.goto(`${base}publications/asean-excess-return-ranking/`);
+  await expect(page.locator('[data-document="slides-cieci"] a[download]')).toHaveAttribute('href', /cieci-2026-asean-ranking-slides\.pdf$/);
+  for (const path of ['library/documents/cieci-2026-asean-ranking-presentation.pdf', 'library/images/cieci-2026-asean-ranking-presentation-preview.webp',
+    'library/images/defi-2026-best-paper-award-documentary-960.webp', 'library/images/defi-2026-best-paper-award-framed-839.webp']) {
+    expect((await request.get(`${base}${path}`)).status(), path).toBe(404);
   }
 });

@@ -1,0 +1,43 @@
+---
+import { artifactByRole, fileSize, largest, paperById, paperPath, srcset, type Award } from '../../lib/library';
+import { assetUrl, pageLocale, pageUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+interface Props { award: Award; detailsLink?: boolean; eager?: boolean; showCertificate?: boolean }
+const { award, detailsLink = false, eager = false, showCertificate = true } = Astro.props;
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const url = (route = '') => pageUrl(locale, route);
+const paper = paperById(award.publicationId)!;
+const photo = artifactByRole('award-featured');
+const certificate = showCertificate ? artifactByRole('award-certificate') : undefined;
+---
+
+<div class:list={['award-feature', { 'award-feature-text': !photo }]}>
+  {photo && (
+    <figure class="award-photo" data-evidence={photo.id}>
+      <a href={assetUrl(largest(photo.image).path)} data-lightbox data-width={largest(photo.image).width} data-caption={photo.caption[locale]}>
+        <img src={assetUrl(largest(photo.image).path)} srcset={srcset(photo.image)} sizes="(max-width: 700px) 92vw, 640px"
+          width={largest(photo.image).width} height={largest(photo.image).height} alt={photo.alt[locale]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      </a>
+      <figcaption>{photo.caption[locale]}</figcaption>
+    </figure>
+  )}
+  <div class="award-record">
+    <h3 lang="en"><a href={url(paperPath(paper))}>{paper.title}</a></h3>
+    <p>{award.recipients.join('; ')}</p>
+    <p class="small muted">{t('Paper ID')} {paper.paperId} · {award.ownerRole[locale]}</p>
+    {certificate && (
+      <figure class="award-certificate" data-evidence={certificate.id}>
+        <a href={assetUrl(largest(certificate.image).path)} data-lightbox data-width={largest(certificate.image).width} data-caption={certificate.caption[locale]}>
+          <img src={assetUrl(certificate.image[0]!.path)} srcset={srcset(certificate.image)} sizes="300px"
+            width={largest(certificate.image).width} height={largest(certificate.image).height} alt={certificate.alt[locale]} loading="lazy" decoding="async" />
+        </a>
+        <figcaption>{certificate.caption[locale]}</figcaption>
+      </figure>
+    )}
+    <p class="distinction-links">
+      <a class="button primary" href={url(paperPath(paper))}>{t('Research record ↗')}</a>
+      {detailsLink && <a class="button secondary" href={`${url('awards/')}#${award.id}`}>{t('Award details ↗')}</a>}
+    </p>
+  </div>
+</div>

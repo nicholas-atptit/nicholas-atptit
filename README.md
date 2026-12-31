@@ -16,6 +16,8 @@ Turning data into evidence.
 
 ## Selected academic distinction
 
+<a href="https://nicholas-atptit.github.io/nicholas-atptit/awards/#best-paper-award-defi-2026"><img src="public/library/images/defi-2026-award-ceremony-480.webp" alt="Luong Minh Quan holding the framed award and flowers on the DEFI 2026 stage." width="480"></a>
+
 **Best Paper Award — DEFI 2026** · Da Nang, Vietnam · December 30, 2026
 
 *When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets* — Luong Minh Quan; Nguyen Thi Nguyet Ha. First author; received the award on stage.

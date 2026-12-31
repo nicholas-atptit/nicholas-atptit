@@ -16,6 +16,8 @@ Biến dữ liệu thành bằng chứng.
 
 ## Thành tích học thuật nổi bật
 
+<a href="https://nicholas-atptit.github.io/nicholas-atptit/vi/awards/#best-paper-award-defi-2026"><img src="public/library/images/defi-2026-award-ceremony-480.webp" alt="Lương Minh Quân cầm khung giải thưởng và hoa trên sân khấu DEFI 2026." width="480"></a>
+
 **Giải Bài báo xuất sắc nhất — DEFI 2026** · Đà Nẵng, Việt Nam · 30/12/2026
 
 *When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets* — Luong Minh Quan; Nguyen Thi Nguyet Ha. Tác giả thứ nhất; trực tiếp nhận giải trên sân khấu.

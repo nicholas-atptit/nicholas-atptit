@@ -8,8 +8,9 @@ import Alignment from '../components/Alignment.astro';
 import FlagshipProject from '../components/projects/FlagshipProject.astro';
 import { academicDate, contentFor, metrics } from '../lib/content';
 import Lightbox from '../components/library/Lightbox.astro';
-import { artifactByRole, awards, conferenceById, paperById, paperPath } from '../lib/library';
-import { assetUrl, pageLocale, pageUrl } from '../lib/locale';
+import AwardFeature from '../components/library/AwardFeature.astro';
+import { awards, conferenceById } from '../lib/library';
+import { pageLocale, pageUrl } from '../lib/locale';
 import { translation } from '../lib/translate';
 const locale = pageLocale(Astro.url.pathname);
 const translate = translation(locale);
@@ -108,42 +109,14 @@ const identityWords = identity.title.split(' ');
     <a href={url('engineering/')}><strong>{translate("Engineering ↗")}</strong><span>{engineering.identity}</span></a>
   </div>
   <FlagshipProject />
-  {awards.map((award) => {
-    const paper = paperById(award.publicationId)!;
-    const featured = artifactByRole('award-featured');
-    const portrait = artifactByRole('award-mobile');
-    const certificate = artifactByRole('award-certificate');
-    return (
-      <section class="section" aria-labelledby="distinction-title" data-distinction>
-        <p class="eyebrow">{translate("SELECTED ACADEMIC DISTINCTION")}</p>
-        <h2 id="distinction-title">{award.title[locale]} — {conferenceById(award.conferenceId)!.acronym}</h2>
-        <div class={featured ? "distinction" : "distinction distinction-text"}>
-          {featured && (
-          <picture class="distinction-picture">
-            <source media="(max-width: 700px)" srcset={(portrait ?? featured).image.map((v) => `${assetUrl(v.path)} ${v.width}w`).join(', ')} sizes="92vw" />
-            <img src={assetUrl(featured.image[0]!.path)} srcset={featured.image.map((v) => `${assetUrl(v.path)} ${v.width}w`).join(', ')}
-              sizes="(max-width: 700px) 92vw, 620px" width={featured.image.at(-1)!.width} height={featured.image.at(-1)!.height}
-              alt={featured.alt[locale]} loading="lazy" decoding="async" />
-          </picture>
-          )}
-          <div>
-            <h3 lang="en"><a href={url(paperPath(paper))}>{paper.title}</a></h3>
-            <p>{academicDate(award.date, locale)} · {award.location[locale]}</p>
-            <p>{award.recipients.join('; ')}</p>
-            <p class="muted">{award.ownerRole[locale]}</p>
-            <p class="distinction-links">
-              <a class="button primary" href={`${url('awards/')}#${award.id}`}>{translate("Award details ↗")}</a>
-              <a class="button secondary" href={url(paperPath(paper))}>{translate("Research record ↗")}</a>
-              {certificate && (
-              <a class="button secondary" data-lightbox data-width={certificate.image.at(-1)!.width} data-caption={certificate.caption[locale]}
-                href={assetUrl(certificate.image.at(-1)!.path)}>{translate("View certificate")}</a>
-              )}
-            </p>
-          </div>
-        </div>
-      </section>
-    );
-  })}
+  {awards.map((award) => (
+    <section class="section" aria-labelledby="distinction-title" data-distinction>
+      <p class="eyebrow">{translate("SELECTED ACADEMIC DISTINCTION")}</p>
+      <h2 id="distinction-title">{award.title[locale]} — {conferenceById(award.conferenceId)!.acronym}</h2>
+      <p class="award-meta">{academicDate(award.date, locale)} · {award.location[locale]}</p>
+      <AwardFeature award={award} detailsLink showCertificate={false} />
+    </section>
+  ))}
   <Lightbox />
   <section class="section" aria-labelledby="engineering-selected-title">
     <p class="eyebrow">{translate("SELECTED ENGINEERING & RESEARCH SOFTWARE")}</p><h2 id="engineering-selected-title">{translate("The systems behind the evidence.")}</h2>

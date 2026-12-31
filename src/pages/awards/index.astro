@@ -1,10 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import LibraryNav from '../../components/library/LibraryNav.astro';
-import EvidenceImage from '../../components/library/EvidenceImage.astro';
+import AwardFeature from '../../components/library/AwardFeature.astro';
 import Lightbox from '../../components/library/Lightbox.astro';
 import { academicDate } from '../../lib/content';
-import { artifacts, awards, conferenceById, paperById, paperPath } from '../../lib/library';
+import { awards, conferenceById } from '../../lib/library';
 import { pageLocale, pageUrl } from '../../lib/locale';
 import { translation } from '../../lib/translate';
 const locale = pageLocale(Astro.url.pathname);
@@ -19,25 +19,14 @@ const url = (route = '') => pageUrl(locale, route);
     <h1>{t('Honors & Awards')}</h1>
   </div>
   {awards.map((award) => {
-    const paper = paperById(award.publicationId)!;
     const conference = conferenceById(award.conferenceId)!;
-    const evidence = artifacts.filter((a) => a.awardId === award.id);
     return (
       <article class="award" id={award.id}>
-        <p class="eyebrow">{conference.acronym} · {academicDate(award.date, locale)}</p>
         <h2>{award.title[locale]}</h2>
-        <p class="page-deck">{award.summary[locale]}</p>
-        <dl class="record-facts">
-          <div><dt>{t('Certificate wording')}</dt><dd lang="en">{award.certificateWording}</dd></div>
-          <div><dt>{t('Conference')}</dt><dd><a href={`${url('conferences/')}#${conference.anchor}`}>{conference.officialName}</a></dd></div>
-          <div><dt>{t('Date')}</dt><dd>{academicDate(award.date, locale)}</dd></div>
-          <div><dt>{t('Location')}</dt><dd>{award.location[locale]}</dd></div>
-          <div><dt>{t('Paper ID')}</dt><dd>{paper.paperId}</dd></div>
-          <div><dt>{t('Awarded to')}</dt><dd>{award.recipients.join('; ')}</dd></div>
-          <div><dt>{t('Author role')}</dt><dd>{award.ownerRole[locale]}</dd></div>
-          <div><dt>{t('Paper')}</dt><dd lang="en"><a href={url(paperPath(paper))}>{paper.title} ↗</a></dd></div>
-        </dl>
-        {evidence.length > 0 && <div class="evidence-grid">{evidence.map((artifact) => <EvidenceImage artifact={artifact} eager={artifact.role === 'award-certificate'} />)}</div>}
+        <p class="award-meta">
+          <a href={`${url('conferences/')}#${conference.anchor}`}>{conference.officialName}</a> ({conference.acronym}) · {academicDate(award.date, locale)} · {award.location[locale]}
+        </p>
+        <AwardFeature award={award} eager />
       </article>
     );
   })}

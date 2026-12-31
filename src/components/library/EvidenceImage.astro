@@ -14,7 +14,7 @@ const t = translation(locale);
 const full = largest(artifact.image);
 ---
 
-<figure class="evidence" data-evidence={artifact.id} data-category={artifact.gallery}>
+<figure class:list={['evidence', { 'evidence-contain': artifact.fit === 'contain' || artifact.type !== 'photograph' }]} data-evidence={artifact.id} data-category={artifact.gallery}>
   <a
     class="evidence-open"
     href={assetUrl(full.path)}

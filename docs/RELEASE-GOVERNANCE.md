@@ -22,7 +22,8 @@ Four permissions are separate. Holding one gives none of the others.
 
 Files awaiting confirmation keep their record in `data/artifacts.json` but are not in
 `public/library/`; copies are held privately. To restore one, record the confirmation
-privately, copy its files back, set `sharing.status` to `established` and run
+privately, copy its files back, set `sharing.status` to `established` with a `basis`
+(`owner_declaration`, `owner_instruction` or `verified_permission`; neither a declaration nor an instruction is a third-party agreement) and run
 `scripts/sync_artifacts.py`. Removal does not erase copies already in Git history.
 
 ## To release
