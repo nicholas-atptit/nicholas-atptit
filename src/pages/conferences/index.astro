@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LibraryNav from '../../components/library/LibraryNav.astro';
+import DocumentCard from '../../components/library/DocumentCard.astro';
+import EvidenceImage from '../../components/library/EvidenceImage.astro';
+import Lightbox from '../../components/library/Lightbox.astro';
+import { presentationLabel } from '../../lib/content';
+import { awards, conferenceArtifacts, conferences, dateRange, isDocument, paperPath, publicPapers } from '../../lib/library';
+import { pageLocale, pageUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const url = (route = '') => pageUrl(locale, route);
+const ordered = [...conferences].sort((a, b) => b.startDate.localeCompare(a.startDate));
+---
+
+<Layout title={t('Conference archive')}>
+  <LibraryNav />
+  <div class="page-intro">
+    <p class="eyebrow">{t('CONFERENCE ARCHIVE')}</p>
+    <h1>{t('Conference archive')}</h1>
+    <p class="page-deck">{t('Conferences connected to the papers in this library. Authorship, presentation, attendance and awards are recorded separately.')}</p>
+  </div>
+  {ordered.map((conference) => {
+    const papers = publicPapers.filter((p) => p.conferenceId === conference.id);
+    const items = conferenceArtifacts(conference.id);
+    return (
+      <section class="conference" id={conference.anchor} aria-labelledby={`${conference.anchor}-title`}>
+        <p class="eyebrow">{dateRange(conference.startDate, conference.endDate, locale)} · {conference.city[locale]}</p>
+        <h2 id={`${conference.anchor}-title`}>{conference.acronym}</h2>
+        <p lang="en">{conference.officialName}</p>
+        {conference.venue && <p class="muted">{conference.venue[locale]}</p>}
+        {conference.officialUrl && <p><a href={conference.officialUrl}>{t('Official website ↗')}</a></p>}
+        {awards.filter((a) => a.conferenceId === conference.id).map((a) => (
+          <p class="record-award"><a href={`${url('awards/')}#${a.id}`}>{a.title[locale]} ↗</a></p>
+        ))}
+        <ul class="conference-papers">
+          {papers.map((paper) => (
+            <li>
+              <a lang="en" href={url(paperPath(paper))}>{paper.title}</a>
+              <span class="small muted">{t(paper.contributionRole)}{paper.presenter ? ` · ${t('Presenter')}: ${paper.presenter}` : ''}{presentationLabel(paper, locale) ? ` · ${presentationLabel(paper, locale)}` : ''}</span>
+            </li>
+          ))}
+        </ul>
+        {items.some(isDocument) && <div class="document-grid">{items.filter(isDocument).map((a) => <DocumentCard artifact={a} />)}</div>}
+        {items.some((a) => !isDocument(a)) && <div class="evidence-grid">{items.filter((a) => !isDocument(a)).map((a) => <EvidenceImage artifact={a} />)}</div>}
+      </section>
+    );
+  })}
+  <Lightbox />
+</Layout>

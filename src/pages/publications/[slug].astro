@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LibraryNav from '../../components/library/LibraryNav.astro';
+import DocumentCard from '../../components/library/DocumentCard.astro';
+import EvidenceImage from '../../components/library/EvidenceImage.astro';
+import Lightbox from '../../components/library/Lightbox.astro';
+import { contentFor, presentationLabel, publicationDisplayTitle } from '../../lib/content';
+import {
+  artifactsForPaper, awardsForPaper, bibtex, conferenceById, dateRange, isDocument, overviewFor, paperPath,
+  plainCitation, publicPapers,
+} from '../../lib/library';
+import { pageLocale, pageUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+
+export function getStaticPaths() {
+  return publicPapers.map((paper) => ({ params: { slug: paper.slug }, props: { paperId: paper.id } }));
+}
+interface Props {
+  paperId: string;
+}
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const url = (route = '') => pageUrl(locale, route);
+const content = contentFor(locale);
+const source = publicPapers.find((p) => p.id === Astro.props.paperId)!;
+const paper = content.publications.find((p) => p.id === Astro.props.paperId)!;
+const conference = conferenceById(source.conferenceId)!;
+const overview = overviewFor(source.id, locale);
+const awards = awardsForPaper(source.id);
+const artifacts = artifactsForPaper(source.id);
+const documents = artifacts.filter(isDocument);
+const images = artifacts.filter((a) => !isDocument(a));
+const manuscript = documents.some((a) => a.type === 'manuscript');
+const viTitle = publicationDisplayTitle(source, locale);
+const projects = content.projects.filter((p) => p.publicVisibility && source.relatedProjects.includes(p.id));
+const pillars = content.pillars.filter((p) => source.pillars.includes(p.id));
+const proceedings = {
+  tentative: t('Included in Tentative Proceedings'),
+  published: t('Published proceedings'),
+  unknown: t('Not yet verified'),
+} as Record<string, string>;
+const sections = overview && ([
+  [t('Research questions'), overview.researchQuestions],
+  [t('Methodology'), overview.methodology],
+  [t('Data scope'), overview.dataScope],
+  [t('Principal findings'), overview.findings],
+  [t('Scientific limitations'), overview.limitations],
+] as [string, string[]][]);
+const citation = plainCitation(source);
+const scholarly = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  name: source.title,
+  author: source.authors.map((name) => ({ '@type': 'Person', name })),
+  url: new URL(url(paperPath(source)), Astro.site).href,
+};
+---
+
+<Layout title={source.title} description={source.summary}>
+  <LibraryNav />
+  <article class="record" data-record={source.id}>
+    <header class="page-intro record-intro">
+      <p class="eyebrow">{conference.acronym} · {source.year}</p>
+      <h1 lang="en">{source.title}</h1>
+      {viTitle && <p class="record-translation">{viTitle}</p>}
+      <p class="record-authors">{source.authors.join('; ')}</p>
+      {awards.map((award) => (
+        <p class="record-award"><a href={`${url('awards/')}#${award.id}`}>{award.title[locale]} — {conference.acronym} ↗</a></p>
+      ))}
+    </header>
+
+    <section aria-labelledby="record-facts">
+      <h2 id="record-facts">{t('Bibliographic information')}</h2>
+      <dl class="record-facts">
+        <div><dt>{t('Conference')}</dt><dd><a href={`${url('conferences/')}#${conference.anchor}`}>{conference.officialName}</a></dd></div>
+        <div><dt>{t('Dates and place')}</dt><dd>{dateRange(conference.startDate, conference.endDate, locale)} · {conference.city[locale]}</dd></div>
+        <div><dt>{t('Author role')}</dt><dd>{t(source.contributionRole)}{source.authorNote && ` · ${t(source.authorNote)}`}</dd></div>
+        {source.paperId && <div><dt>{t('Paper ID')}</dt><dd>{source.paperId}</dd></div>}
+        <div><dt>{t('Acceptance')}</dt><dd>{paper.acceptanceDescription || t('Accepted')}</dd></div>
+        <div><dt>{t('Presentation')}</dt><dd>{presentationLabel(source, locale) || t('Not yet verified')}</dd></div>
+        {source.presenter && <div><dt>{t('Presenter')}</dt><dd>{source.presenter}</dd></div>}
+        <div><dt>{t('Proceedings')}</dt><dd>{proceedings[source.proceedingsStatus]}</dd></div>
+        <div><dt>{t('Final publication')}</dt><dd>{source.publicationStatus === 'published' ? t('Published') : t('Awaiting official publication metadata')}</dd></div>
+        {source.doi && <div><dt>DOI</dt><dd><a href={`https://doi.org/${source.doi}`}>{source.doi}</a></dd></div>}
+        {source.officialUrl && <div><dt>{t('Official record ↗')}</dt><dd><a href={source.officialUrl}>{source.officialUrl}</a></dd></div>}
+        {source.pageRange && <div><dt>{t('Pages')}</dt><dd>{source.pageRange}</dd></div>}
+      </dl>
+    </section>
+
+    {overview && (
+      <section aria-labelledby="record-overview">
+        <h2 id="record-overview">{t('Research overview')}</h2>
+        <p>{overview.motivation}</p>
+        {sections && sections.map(([heading, items]) => (
+          <div class="record-block">
+            <h3>{heading}</h3>
+            <ul>{items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+        <p class="small muted">{t('Summarised from the authors’ research materials; consult the paper for the full statement of results.')}</p>
+        <div class="tags">{paper.keywords.map((k) => <span>{k}</span>)}</div>
+      </section>
+    )}
+
+    <section aria-labelledby="record-materials">
+      <h2 id="record-materials">{t('Research materials')}</h2>
+      {!manuscript && !source.officialUrl && (
+        <p class="notice">{t('The full text is not hosted here. It will be linked once an official record or a shareable manuscript version is available.')}</p>
+      )}
+      <div class="document-grid">{documents.map((artifact) => <DocumentCard artifact={artifact} />)}</div>
+      {(source.resourceLinks.length > 0 || source.codeRepository) && (
+        <p class="publication-actions">
+          {source.codeRepository && <a href={source.codeRepository}>{t('Code ↗')}</a>}
+          {paper.resourceLinks.map((link) => <a href={link.url}>{link.label} ↗</a>)}
+        </p>
+      )}
+    </section>
+
+    <section aria-labelledby="record-citation">
+      <h2 id="record-citation">{t('Citation')}</h2>
+      <p class="citation-text" lang="en">{citation}</p>
+      <pre class="citation-bibtex" tabindex="0"><code>{bibtex(source)}</code></pre>
+      <p class="publication-actions">
+        <button type="button" class="copy-reference button secondary" data-reference={citation}
+          data-copied={t('Copied ✓')} data-success={t('Reference copied.')}
+          data-unavailable={t('Clipboard unavailable. Select and copy the reference below.')}
+          data-fallback-label={t('Citation to copy')}>{t('Copy citation')}</button>
+        <a class="button secondary" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/citations/${source.slug}.bib`} download>{t('Download BibTeX ↓')}</a>
+        <span class="copy-status" role="status"></span>
+      </p>
+    </section>
+
+    {images.length > 0 && (
+      <section aria-labelledby="record-evidence">
+        <h2 id="record-evidence">{t('Conference evidence')}</h2>
+        <div class="evidence-grid">{images.map((artifact) => <EvidenceImage artifact={artifact} />)}</div>
+      </section>
+    )}
+
+    {(projects.length > 0 || pillars.length > 0) && (
+      <section aria-labelledby="record-related">
+        <h2 id="record-related">{t('Related research')}</h2>
+        <ul>
+          {projects.map((p) => <li><a href={url(`projects/${p.slug}/`)}>{p.title} ↗</a></li>)}
+          {pillars.map((p) => <li><a href={url('research/pillars/')}>{p.id} · {p.title} ↗</a></li>)}
+        </ul>
+      </section>
+    )}
+    <script type="application/ld+json" set:html={JSON.stringify(scholarly).replace(/</g, '\u003c')} />
+  </article>
+  <Lightbox />
+</Layout>

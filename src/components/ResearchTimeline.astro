@@ -2,9 +2,11 @@
 import { contentFor, academicDate, monthYear } from '../lib/content';
 import { pageLocale, pageUrl } from '../lib/locale';
 import { translation } from '../lib/translate';
+import { awardsForPaper, paperPath } from '../lib/library';
 const locale = pageLocale(Astro.url.pathname);
 const translate = translation(locale);
 const url = (path = '') => pageUrl(locale, path);
+const awardNotes = (id: string) => awardsForPaper(id);
 const { publications, affiliations } = contentFor(locale);
 const presentations = publications.filter(p => p.publicVisibility && p.presentationDate && ['presented', 'scheduled'].includes(p.presentationStatus)).map(p => ({ kind: 'presentation' as const, date: String(p.presentationDate), p }));
 const memberships = affiliations.filter(a => a.startDate).map(a => ({ kind: 'affiliation' as const, date: String(a.startDate), a }));
@@ -12,6 +14,6 @@ const dates = [...presentations, ...memberships].sort((x, y) => x.date.localeCom
 ---
 <div class="recorded-timeline">
   {dates.map(item => item.kind === 'presentation'
-    ? <article class="agenda-item"><div><time class="mono" datetime={item.p.presentationDate!}>{academicDate(item.p.presentationDate!, locale)}</time><p class="small muted">{item.p.venueShort}</p></div><div><h3><a href={url(`publications/#${item.p.id}`)} lang="en">{item.p.title}</a></h3><p class="agenda-status">{translate(item.p.presentationStatus === 'presented' ? 'Presented' : 'Scheduled presentation')}</p></div></article>
+    ? <article class="agenda-item"><div><time class="mono" datetime={item.p.presentationDate!}>{academicDate(item.p.presentationDate!, locale)}</time><p class="small muted">{item.p.venueShort}</p></div><div><h3><a href={url(paperPath(item.p))} lang="en">{item.p.title}</a></h3><p class="agenda-status">{translate(item.p.presentationStatus === 'presented' ? 'Presented' : 'Scheduled presentation')}</p>{awardNotes(item.p.id).map(award => <p class="record-award"><a href={`${url('awards/')}#${award.id}`}>{award.title[locale]} ↗</a></p>)}</div></article>
     : <article class="agenda-item"><div><time class="mono" datetime={item.a.startDate!}>{monthYear(item.a.startDate!, locale)}</time><p class="small muted">PTIT</p></div><div><h3><a href={url('experience/#affiliations')}>{translate(item.a.title)} · {translate(item.a.organization)}</a></h3><p class="agenda-status">{translate('Current affiliation')}</p></div></article>)}
 </div>

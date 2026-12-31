@@ -1,0 +1,17 @@
+---
+import { pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const t = translation(pageLocale(Astro.url.pathname));
+---
+
+<dialog class="lightbox" aria-label={t('Image viewer')}>
+  <div class="lightbox-bar">
+    <button type="button" data-lightbox-previous aria-label={t('Previous image')}>←</button>
+    <button type="button" data-lightbox-next aria-label={t('Next image')}>→</button>
+    <button type="button" data-lightbox-zoom aria-pressed="false">{t('Zoom')}</button>
+    <a data-lightbox-file href="#main" target="_blank" rel="noopener">{t('Open image ↗')}</a>
+    <button type="button" data-lightbox-close autofocus>{t('Close')}</button>
+  </div>
+  <div class="lightbox-stage"></div>
+  <p class="lightbox-caption" aria-live="polite"></p>
+</dialog>

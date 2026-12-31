@@ -168,5 +168,5 @@ for (const [index, record] of localizedCanonical.publications.entries()) {
 }
 export const contentFor = (locale: Locale) => locale === 'vi' ? localizedCanonical : canonical;
 export function incompleteReference(p: (typeof publications)[number]) {
-  return `${p.title}. ${p.venue}, ${p.year}. ${p.contributionRole}. Accepted conference record.`;
+  return `${p.title}. ${p.authors.join(', ')}. ${p.venue}, ${p.year}. ${p.contributionRole}. Accepted conference record.`;
 }

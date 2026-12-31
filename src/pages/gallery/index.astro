@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LibraryNav from '../../components/library/LibraryNav.astro';
+import EvidenceImage from '../../components/library/EvidenceImage.astro';
+import Lightbox from '../../components/library/Lightbox.astro';
+import { artifacts, type GalleryCategory } from '../../lib/library';
+import { pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const labels: Record<GalleryCategory, string> = {
+  awards: t('Honors & Awards'),
+  certificates: t('Academic certificates'),
+  conference: t('Conference photographs'),
+  posters: t('Research posters'),
+  presentations: t('Presentation slides'),
+};
+const items = artifacts.filter((a) => a.gallery);
+const categories = (Object.keys(labels) as GalleryCategory[]).filter((c) => items.some((a) => a.gallery === c));
+---
+
+<Layout title={t('Academic gallery')} wide>
+  <LibraryNav />
+  <div class="page-intro">
+    <p class="eyebrow">{t('ACADEMIC EVIDENCE')}</p>
+    <h1>{t('Academic gallery')}</h1>
+    <p class="page-deck">{t('Photographs, certificates and research materials from the conference record. Images are cropped and tonally corrected only.')}</p>
+  </div>
+  <div class="gallery-filters" role="group" aria-label={t('Filter by category')} data-gallery-filters hidden>
+    <button type="button" data-category-filter="" aria-pressed="true">{t('All')}</button>
+    {categories.map((category) => <button type="button" data-category-filter={category} aria-pressed="false">{labels[category]}</button>)}
+  </div>
+  <div class="evidence-grid gallery-grid">
+    {items.map((artifact) => <EvidenceImage artifact={artifact} />)}
+  </div>
+  <Lightbox />
+</Layout>

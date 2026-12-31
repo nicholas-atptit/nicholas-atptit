@@ -5,12 +5,15 @@ import { readFileSync } from 'node:fs';
 
 const base = '/nicholas-atptit/';
 const projects = JSON.parse(readFileSync('data/projects.json', 'utf8')) as { id: string; slug: string; publicVisibility: boolean }[];
+const papers = JSON.parse(readFileSync('data/publications.json', 'utf8')) as { slug: string; publicVisibility: boolean }[];
 const routeNames = ['', 'about/', 'contact/', 'experience/', 'cv/', 'engineering/', 'engineering/lineage/', 'engineering/cv/',
-  'publications/', 'projects/', 'research/', 'research/agenda/', 'research/pillars/', 'research/statement/', 'research/tracks/',
-  ...projects.filter((project) => project.publicVisibility).map((project) => `projects/${project.slug}/`)];
+  'publications/', 'awards/', 'conferences/', 'gallery/', 'projects/', 'research/', 'research/agenda/', 'research/pillars/', 'research/statement/', 'research/tracks/',
+  ...projects.filter((project) => project.publicVisibility).map((project) => `projects/${project.slug}/`),
+  ...papers.filter((paper) => paper.publicVisibility).map((paper) => `publications/${paper.slug}/`)];
 const viewports = [[1920, 1080], [1440, 900], [1024, 768], [768, 1024], [390, 844], [360, 800]] as const;
 const majorRoutes = ['', 'research/', 'research/pillars/', 'research/tracks/', 'research/statement/', 'engineering/', 'publications/',
-  'projects/', 'projects/vnfinlake/', 'projects/marketlab-vn30/', 'cv/', 'engineering/cv/'];
+  'projects/', 'projects/vnfinlake/', 'projects/marketlab-vn30/', 'cv/', 'engineering/cv/', 'awards/', 'conferences/', 'gallery/',
+  'publications/fail-closed-event-registry/', 'publications/point-in-time-universe-benchmark/'];
 
 test('English and Vietnamese routes use reciprocal SEO metadata and the same project IDs', async ({ page, request }) => {
   test.setTimeout(120_000);

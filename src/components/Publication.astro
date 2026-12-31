@@ -1,5 +1,6 @@
 ---
 import { type publications, presentationLabel, incompleteReference, publicationDisplayTitle } from '../lib/content';
+import { awardsForPaper, paperPath } from '../lib/library';
 interface Props {
   paper: (typeof publications)[number];
   compact?: boolean;
@@ -37,16 +38,17 @@ const url = (path = '') => pageUrl(locale, path);
       {p.venueShort} <span> / {translate(p.contributionRole)}</span>
     </p>
     <h3>
-      <a itemprop="url" href={url(`publications/#${p.id}`)}><span itemprop="name" lang="en">{p.title}</span></a>
+      <a itemprop="url" href={url(paperPath(p))}><span itemprop="name" lang="en">{p.title}</span></a>
     </h3>
     {viTitle && <p class="small"><span class="muted">{translate('Vietnamese title translation')}</span> · {viTitle}</p>}
+    {awardsForPaper(p.id).map((award) => (
+      <p class="record-award"><a href={`${url('awards/')}#${award.id}`}>{award.title[locale]} ↗</a></p>
+    ))}
     <p class="pub-authors">
       {p.authors?.join('; ')}
     </p>
     <div class="pub-meta">
-      <span>
-        {presentationLabel(p, locale)}
-      </span>
+      {presentationLabel(p, locale) && <span>{presentationLabel(p, locale)}</span>}
       <span>
         {p.pillars.join(' · ')} {translate("/ Track")} {p.tracks.join(', ')}
       </span>
@@ -72,6 +74,7 @@ const url = (path = '') => pageUrl(locale, path);
               {translate("Copy reference")}
             </button>
 
+            <a href={url(paperPath(p))}>{translate('Research record ↗')}</a>
             {p.doi && <a href={`https://doi.org/${p.doi}`}>{translate("DOI ↗")}</a>}
             {p.officialUrl && <a href={p.officialUrl}>{translate("Official record ↗")}</a>}
             {p.authorizedPdf && <a href={p.authorizedPdf}>{translate("Paper PDF ↗")}</a>}

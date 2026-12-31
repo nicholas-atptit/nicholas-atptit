@@ -1,6 +1,6 @@
 ---
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
-import { projectRoutes, staticRoutes } from '../../lib/routes';
+import { paperRoutes, projectRoutes, staticRoutes } from '../../lib/routes';
 import type { ResearchProject } from '../../lib/content';
 
 export function getStaticPaths() {
@@ -13,17 +13,22 @@ export function getStaticPaths() {
       params: { path: `projects/${project.slug}` },
       props: { view: 'projects/[slug]', project },
     })),
+    ...paperRoutes.map((paper) => ({
+      params: { path: `publications/${paper.slug}` },
+      props: { view: 'publications/[slug]', paperId: paper.id },
+    })),
   ];
 }
 
-const views = import.meta.glob<{ default: AstroComponentFactory }>(['../*.astro', '../research/*.astro', '../engineering/*.astro', '../publications/*.astro', '../projects/*.astro', '../cv/*.astro'], { eager: true });
+const views = import.meta.glob<{ default: AstroComponentFactory }>(['../*.astro', '../research/*.astro', '../engineering/*.astro', '../publications/*.astro', '../projects/*.astro', '../cv/*.astro', '../awards/*.astro', '../conferences/*.astro', '../gallery/*.astro'], { eager: true });
 interface Props {
   view: string;
   project?: ResearchProject;
+  paperId?: string;
 }
-const { view, project } = Astro.props;
+const { view, project, paperId } = Astro.props;
 const module = views[`../${view}.astro`];
 if (!module) throw new Error(`Missing Vietnamese view for ${view}`);
 const View = module.default;
 ---
-<View project={project} />
+<View project={project} paperId={paperId} />

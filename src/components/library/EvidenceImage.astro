@@ -1,0 +1,38 @@
+---
+import { type Artifact, largest, srcset } from '../../lib/library';
+import { assetUrl, pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+interface Props {
+  artifact: Artifact;
+  sizes?: string;
+  eager?: boolean;
+  caption?: boolean;
+}
+const { artifact, sizes = '(max-width: 700px) 92vw, 560px', eager = false, caption = true } = Astro.props;
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const full = largest(artifact.image);
+---
+
+<figure class="evidence" data-evidence={artifact.id} data-category={artifact.gallery}>
+  <a
+    class="evidence-open"
+    href={assetUrl(full.path)}
+    data-lightbox
+    data-width={full.width}
+    data-caption={artifact.caption[locale]}
+    aria-label={`${t('View full size')}: ${artifact.title[locale]}`}
+  >
+    <img
+      src={assetUrl(artifact.image[0]!.path)}
+      srcset={srcset(artifact.image)}
+      sizes={sizes}
+      width={full.width}
+      height={full.height}
+      alt={artifact.alt[locale]}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </a>
+  {caption && <figcaption>{artifact.caption[locale]}</figcaption>}
+</figure>

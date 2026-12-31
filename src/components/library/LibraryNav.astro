@@ -1,0 +1,19 @@
+---
+import { pageLocale, pagePath, pageUrl } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const path = pagePath(Astro.url.pathname);
+const items = [
+  [t('Publications'), 'publications/'],
+  [t('Honors & Awards'), 'awards/'],
+  [t('Conference archive'), 'conferences/'],
+  [t('Academic gallery'), 'gallery/'],
+];
+---
+
+<nav class="library-nav" aria-label={t('Research library sections')}>
+  {items.map(([label, route]) => (
+    <a href={pageUrl(locale, route)} aria-current={path === route ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>

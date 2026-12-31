@@ -1,0 +1,63 @@
+---
+import { type Artifact, fileSize, largest, srcset } from '../../lib/library';
+import { assetUrl, pageLocale } from '../../lib/locale';
+import { translation } from '../../lib/translate';
+interface Props {
+  artifact: Artifact;
+}
+const { artifact } = Astro.props;
+const locale = pageLocale(Astro.url.pathname);
+const t = translation(locale);
+const href = assetUrl(artifact.path!);
+const preview = largest(artifact.image);
+const labels = {
+  poster: t('Research poster'),
+  presentation: t('Conference presentation'),
+  certificate: t('Certificate'),
+  manuscript: t('Paper'),
+  photograph: t('Photograph'),
+};
+const languages: Record<string, string> = { en: t('English'), vi: t('Vietnamese') };
+---
+
+<article class="document-card" data-document={artifact.id} data-type={artifact.type}>
+  <a
+    class="document-preview"
+    href={assetUrl(preview.path)}
+    data-lightbox
+    data-width={preview.width}
+    data-caption={artifact.caption[locale]}
+    aria-label={`${t('Preview')}: ${artifact.title[locale]}`}
+  >
+    <img
+      src={assetUrl(artifact.image[0]!.path)}
+      srcset={srcset(artifact.image)}
+      sizes="(max-width: 700px) 92vw, 340px"
+      width={preview.width}
+      height={preview.height}
+      alt={artifact.alt[locale]}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <div class="document-body">
+    <p class="eyebrow">{labels[artifact.type]}</p>
+    <h3>{artifact.title[locale]}</h3>
+    <p class="small muted">{artifact.caption[locale]}</p>
+    <p class="document-facts mono small">
+      PDF · {artifact.pages} {artifact.pages === 1 ? t('page') : t('pages')} · {fileSize(artifact.bytes!, locale)}
+      {artifact.language && ` · ${languages[artifact.language] ?? artifact.language}`}
+    </p>
+    <p class="document-actions">
+      <button type="button" class="button secondary" data-viewer={href} aria-expanded="false" hidden>
+        {t('Read here')}
+      </button>
+      <a class="button secondary" href={href} target="_blank" rel="noopener">{t('Open PDF ↗')}</a>
+      <a class="button secondary" href={href} download>{t('Download PDF ↓')}</a>
+    </p>
+  </div>
+  <div class="document-frame" hidden>
+    <button type="button" class="button secondary" data-fullscreen hidden>{t('Fullscreen')}</button>
+    <iframe title={artifact.title[locale]}></iframe>
+  </div>
+</article>

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Publication from '../../components/Publication.astro';
 import { contentFor, metrics } from '../../lib/content';
 import { pageLocale } from '../../lib/locale';
+import LibraryNav from '../../components/library/LibraryNav.astro';
 import { translation } from '../../lib/translate';
 const locale = pageLocale(Astro.url.pathname);
 const translate = translation(locale);
@@ -11,6 +12,7 @@ const { publications, pillars, tracks } = contentFor(locale);
 ---
 
 <Layout title={translate("Publications & conference records")}>
+  <LibraryNav />
   <div class="page-intro">
     <p class="eyebrow">{translate("PUBLICATIONS / RESEARCH RECORDS")}</p>
     <h1>

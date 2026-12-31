@@ -1,0 +1,424 @@
+[
+  {
+    "id": "poster-rivf-103",
+    "type": "poster",
+    "publicationId": "paper-04",
+    "conferenceId": "rivf-2026",
+    "title": {
+      "en": "RIVF 2026 poster: comparative benchmark",
+      "vi": "Poster RIVF 2026: so sánh các phương pháp dự báo"
+    },
+    "alt": {
+      "en": "Research poster for RIVF 2026 paper 103, showing the study design, results and limitations.",
+      "vi": "Poster nghiên cứu của bài số 103 tại RIVF 2026, trình bày thiết kế, kết quả và hạn chế."
+    },
+    "caption": {
+      "en": "Conference poster, paper 103. Student email addresses are removed from this public copy.",
+      "vi": "Poster hội nghị, bài số 103. Bản công khai đã lược bỏ địa chỉ email sinh viên."
+    },
+    "language": "en",
+    "path": "library/documents/rivf-2026-asean-benchmark-poster.pdf",
+    "image": [
+      {
+        "path": "library/images/rivf-2026-asean-benchmark-poster-preview.webp",
+        "width": 1200,
+        "height": 1697
+      },
+      {
+        "path": "library/images/rivf-2026-asean-benchmark-poster-full.webp",
+        "width": 2400,
+        "height": 3394
+      }
+    ],
+    "gallery": "posters",
+    "bytes": 434214,
+    "pages": 1
+  },
+  {
+    "id": "poster-rivf-167",
+    "type": "poster",
+    "publicationId": "paper-02",
+    "conferenceId": "rivf-2026",
+    "title": {
+      "en": "RIVF 2026 poster: point-in-time universe benchmark",
+      "vi": "Poster RIVF 2026: đánh giá vũ trụ cổ phiếu point-in-time"
+    },
+    "alt": {
+      "en": "Research poster for RIVF 2026 paper 167, showing the study design, results and limitations.",
+      "vi": "Poster nghiên cứu của bài số 167 tại RIVF 2026, trình bày thiết kế, kết quả và hạn chế."
+    },
+    "caption": {
+      "en": "Conference poster, paper 167. Student email addresses are removed from this public copy.",
+      "vi": "Poster hội nghị, bài số 167. Bản công khai đã lược bỏ địa chỉ email sinh viên."
+    },
+    "language": "en",
+    "path": "library/documents/rivf-2026-pit-universe-poster.pdf",
+    "image": [
+      {
+        "path": "library/images/rivf-2026-pit-universe-poster-preview.webp",
+        "width": 1200,
+        "height": 1697
+      },
+      {
+        "path": "library/images/rivf-2026-pit-universe-poster-full.webp",
+        "width": 2400,
+        "height": 3394
+      }
+    ],
+    "gallery": "posters",
+    "bytes": 465716,
+    "pages": 1
+  },
+  {
+    "id": "slides-cieci",
+    "type": "presentation",
+    "publicationId": "paper-01",
+    "conferenceId": "cieci-2026",
+    "title": {
+      "en": "CIECI & ICFBE 2026 presentation slides",
+      "vi": "Slide trình bày tại CIECI & ICFBE 2026"
+    },
+    "alt": {
+      "en": "Title slide: CIECI & ICFBE 2026 presentation slides.",
+      "vi": "Slide tiêu đề: Slide trình bày tại CIECI & ICFBE 2026."
+    },
+    "caption": {
+      "en": "Slides for the CIECI & ICFBE 2026 presentation.",
+      "vi": "Slide của phần trình bày tại CIECI & ICFBE 2026."
+    },
+    "language": "en",
+    "path": "library/documents/cieci-2026-asean-ranking-presentation.pdf",
+    "image": [
+      {
+        "path": "library/images/cieci-2026-asean-ranking-presentation-preview.webp",
+        "width": 1200,
+        "height": 675
+      }
+    ],
+    "gallery": "presentations",
+    "bytes": 1057586,
+    "pages": 20
+  },
+  {
+    "id": "slides-defi",
+    "type": "presentation",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "DEFI 2026 oral presentation slides",
+      "vi": "Slide trình bày miệng tại DEFI 2026"
+    },
+    "alt": {
+      "en": "Title slide: DEFI 2026 oral presentation slides.",
+      "vi": "Slide tiêu đề: Slide trình bày miệng tại DEFI 2026."
+    },
+    "caption": {
+      "en": "Oral presentation, paper 66. Student email addresses are removed from this public copy.",
+      "vi": "Phần trình bày miệng, bài số 66. Bản công khai đã lược bỏ địa chỉ email sinh viên."
+    },
+    "language": "en",
+    "path": "library/documents/defi-2026-event-registry-presentation.pdf",
+    "image": [
+      {
+        "path": "library/images/defi-2026-event-registry-presentation-preview.webp",
+        "width": 1200,
+        "height": 675
+      }
+    ],
+    "gallery": "presentations",
+    "bytes": 979372,
+    "pages": 20
+  },
+  {
+    "id": "certificate-rivf-participation",
+    "type": "certificate",
+    "publicationId": null,
+    "conferenceId": "rivf-2026",
+    "title": {
+      "en": "RIVF 2026 Certificate of Participation",
+      "vi": "Giấy chứng nhận tham dự RIVF 2026"
+    },
+    "alt": {
+      "en": "Certificate of Participation presented to Minh Quan Luong for RIVF 2026, VinUniversity, 18–20 December 2026.",
+      "vi": "Giấy chứng nhận tham dự trao cho Minh Quan Luong tại RIVF 2026, Đại học VinUni, 18–20/12/2026."
+    },
+    "caption": {
+      "en": "Certificate of participation (not an award), RIVF 2026.",
+      "vi": "Giấy chứng nhận tham dự (không phải giải thưởng), RIVF 2026."
+    },
+    "language": "en",
+    "path": "library/documents/rivf-2026-participation-certificate.pdf",
+    "image": [
+      {
+        "path": "library/images/rivf-2026-participation-certificate-480.webp",
+        "width": 480,
+        "height": 340
+      },
+      {
+        "path": "library/images/rivf-2026-participation-certificate-768.webp",
+        "width": 768,
+        "height": 543
+      },
+      {
+        "path": "library/images/rivf-2026-participation-certificate-1280.webp",
+        "width": 1280,
+        "height": 905
+      },
+      {
+        "path": "library/images/rivf-2026-participation-certificate-1920.webp",
+        "width": 1920,
+        "height": 1358
+      }
+    ],
+    "gallery": "certificates",
+    "bytes": 609756,
+    "pages": 1
+  },
+  {
+    "id": "award-featured",
+    "type": "photograph",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "Receiving the Best Paper Award",
+      "vi": "Nhận giải Bài báo xuất sắc nhất"
+    },
+    "alt": {
+      "en": "Luong Minh Quan holding the framed award and flowers on the DEFI 2026 stage.",
+      "vi": "Lương Minh Quân cầm khung giải thưởng và hoa trên sân khấu DEFI 2026."
+    },
+    "caption": {
+      "en": "Best Paper Award presentation, DEFI 2026, Da Nang.",
+      "vi": "Lễ trao giải Bài báo xuất sắc nhất, DEFI 2026, Đà Nẵng."
+    },
+    "image": [
+      {
+        "path": "library/images/defi-2026-best-paper-award-featured-480.webp",
+        "width": 480,
+        "height": 320
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-featured-768.webp",
+        "width": 768,
+        "height": 512
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-featured-885.webp",
+        "width": 885,
+        "height": 590
+      }
+    ],
+    "role": "award-featured"
+  },
+  {
+    "id": "award-featured-mobile",
+    "type": "photograph",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "Receiving the Best Paper Award (portrait crop)",
+      "vi": "Nhận giải (khung dọc)"
+    },
+    "alt": {
+      "en": "Luong Minh Quan holding the framed award on the DEFI 2026 stage.",
+      "vi": "Lương Minh Quân cầm khung giải thưởng trên sân khấu DEFI 2026."
+    },
+    "caption": {
+      "en": "Best Paper Award presentation, DEFI 2026.",
+      "vi": "Lễ trao giải, DEFI 2026."
+    },
+    "image": [
+      {
+        "path": "library/images/defi-2026-best-paper-award-ceremony-mobile-480.webp",
+        "width": 480,
+        "height": 600
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-ceremony-mobile-512.webp",
+        "width": 512,
+        "height": 640
+      }
+    ],
+    "role": "award-mobile"
+  },
+  {
+    "id": "award-certificate",
+    "type": "photograph",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "Best Paper Award certificate",
+      "vi": "Giấy chứng nhận Bài báo xuất sắc nhất"
+    },
+    "alt": {
+      "en": "DEFI 2026 Best Paper Award certificate awarded to Luong Minh Quan and Nguyen Thi Nguyet Ha, paper 66, Da Nang, 30 December 2026.",
+      "vi": "Giấy chứng nhận giải Bài báo xuất sắc nhất DEFI 2026 trao cho Luong Minh Quan và Nguyen Thi Nguyet Ha, bài số 66, Đà Nẵng, 30/12/2026."
+    },
+    "caption": {
+      "en": "Certificate, perspective-corrected from a photograph; a glare spot at lower left is left as photographed.",
+      "vi": "Giấy chứng nhận, đã hiệu chỉnh phối cảnh từ ảnh chụp; vệt lóa ở góc dưới bên trái được giữ nguyên."
+    },
+    "image": [
+      {
+        "path": "library/images/defi-2026-best-paper-award-certificate-480.webp",
+        "width": 480,
+        "height": 308
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-certificate-693.webp",
+        "width": 693,
+        "height": 445
+      }
+    ],
+    "gallery": "awards",
+    "awardId": "best-paper-award-defi-2026",
+    "role": "award-certificate"
+  },
+  {
+    "id": "award-ceremony",
+    "type": "photograph",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "Award ceremony",
+      "vi": "Lễ trao giải"
+    },
+    "alt": {
+      "en": "Two people on the DEFI 2026 stage, one holding the framed award and flowers, before the conference backdrop.",
+      "vi": "Hai người trên sân khấu DEFI 2026, một người cầm khung giải thưởng và hoa, phía sau là phông hội nghị."
+    },
+    "caption": {
+      "en": "Award ceremony on the conference stage, 30 December 2026.",
+      "vi": "Lễ trao giải trên sân khấu hội nghị, ngày 30/12/2026."
+    },
+    "image": [
+      {
+        "path": "library/images/defi-2026-best-paper-award-ceremony-480.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-ceremony-768.webp",
+        "width": 768,
+        "height": 432
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-ceremony-1156.webp",
+        "width": 1156,
+        "height": 650
+      }
+    ],
+    "gallery": "awards",
+    "awardId": "best-paper-award-defi-2026"
+  },
+  {
+    "id": "award-framed",
+    "type": "photograph",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "Framed award certificate",
+      "vi": "Giấy chứng nhận trong khung"
+    },
+    "alt": {
+      "en": "The framed DEFI 2026 Best Paper Award certificate, seen from the front.",
+      "vi": "Khung giấy chứng nhận giải Bài báo xuất sắc nhất DEFI 2026 nhìn chính diện."
+    },
+    "caption": {
+      "en": "Framed certificate, perspective-corrected.",
+      "vi": "Giấy chứng nhận trong khung, đã hiệu chỉnh phối cảnh."
+    },
+    "image": [
+      {
+        "path": "library/images/defi-2026-best-paper-award-framed-480.webp",
+        "width": 480,
+        "height": 337
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-framed-768.webp",
+        "width": 768,
+        "height": 539
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-framed-839.webp",
+        "width": 839,
+        "height": 589
+      }
+    ],
+    "gallery": "awards",
+    "awardId": "best-paper-award-defi-2026"
+  },
+  {
+    "id": "award-documentary",
+    "type": "photograph",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "Certificate as photographed",
+      "vi": "Ảnh chụp giấy chứng nhận"
+    },
+    "alt": {
+      "en": "A hand holding the framed Best Paper Award certificate over a tiled floor.",
+      "vi": "Bàn tay cầm khung giấy chứng nhận trên nền sàn gạch."
+    },
+    "caption": {
+      "en": "The original photograph of the certificate, with exposure and colour corrected.",
+      "vi": "Ảnh gốc của giấy chứng nhận, đã chỉnh sáng và cân bằng màu."
+    },
+    "image": [
+      {
+        "path": "library/images/defi-2026-best-paper-award-documentary-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-documentary-768.webp",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "path": "library/images/defi-2026-best-paper-award-documentary-960.webp",
+        "width": 960,
+        "height": 1280
+      }
+    ],
+    "gallery": "awards",
+    "awardId": "best-paper-award-defi-2026"
+  },
+  {
+    "id": "attendance-defi",
+    "type": "photograph",
+    "publicationId": "paper-05",
+    "conferenceId": "defi-2026",
+    "title": {
+      "en": "Certificate of Attendance, DEFI 2026",
+      "vi": "Giấy chứng nhận tham dự DEFI 2026"
+    },
+    "alt": {
+      "en": "Luong Minh Quan receiving a Certificate of Attendance in a session room, standing between two people.",
+      "vi": "Lương Minh Quân nhận giấy chứng nhận tham dự trong phòng hội thảo, đứng giữa hai người."
+    },
+    "caption": {
+      "en": "Receiving the Certificate of Attendance after the session. Email addresses on the projected slide are obscured.",
+      "vi": "Nhận giấy chứng nhận tham dự sau phiên trình bày. Địa chỉ email trên slide chiếu đã được làm mờ."
+    },
+    "image": [
+      {
+        "path": "library/images/defi-2026-attendance-certificate-ceremony-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "path": "library/images/defi-2026-attendance-certificate-ceremony-768.webp",
+        "width": 768,
+        "height": 576
+      },
+      {
+        "path": "library/images/defi-2026-attendance-certificate-ceremony-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ],
+    "gallery": "conference"
+  }
+]

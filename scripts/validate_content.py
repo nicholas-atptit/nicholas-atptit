@@ -243,7 +243,8 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
         if isinstance(authors, list) and type(position) is int:
             require(position <= len(authors), f"{where}: owner position outside author list")
             if position <= len(authors):
-                require(authors[position - 1] in {profile.get("name"), profile.get("nativeName")}, f"{where}: owner name does not match author position")
+                # Publications keep their printed name form; one RIVF paper prints the given name first.
+                require(authors[position - 1] in {profile.get("name"), profile.get("nativeName"), "Minh Quan Luong"}, f"{where}: owner name does not match author position")
         require(rec.get("correspondingAuthor") is None or type(rec.get("correspondingAuthor")) is bool, f"{where}: correspondingAuthor must be boolean or null")
         presentation = check_iso(rec.get("presentationDate"), f"{where}.presentationDate")
         published = check_iso(rec.get("publicationDate"), f"{where}.publicationDate")
@@ -272,7 +273,8 @@ def validate(data_dir: Path, as_of: date) -> tuple[list[str], dict[str, int]]:
     require(pubs.get("paper-05", {}).get("presentationStatus") != "presented" or as_of >= date(2026, 12, 30), "DEFI scheduled presentation cannot be counted completed before its date")
 
     # IEEE RIVF 2026: verified against the tentative proceedings archive (EDAS, released 2026-12-20).
-    rivf_expected = {"paper-04": ("871", 1, "First Author"), "paper-02": ("1084", 2, "Second Author")}
+    # V5.0: 871 and 1084 were proceedings page numbers; the authors' posters carry the paper numbers.
+    rivf_expected = {"paper-04": ("103", 1, "First Author"), "paper-02": ("167", 2, "Second Author")}
     for pid, (paper_id, position, role) in rivf_expected.items():
         rec = pubs.get(pid, {})
         where = f"publication {pid}"

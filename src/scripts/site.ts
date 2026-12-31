@@ -53,7 +53,7 @@ nav?.addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   if (!(e.target as HTMLElement).closest('.site-header')) closeMenu();
 });
-window.matchMedia('(min-width:851px)').addEventListener('change', (e) => {
+window.matchMedia('(min-width:1181px)').addEventListener('change', (e) => {
   if (e.matches) closeMenu();
 });
 
@@ -378,3 +378,104 @@ $$<HTMLButtonElement>('[data-gallery-close]').forEach((b) =>
 );
 
 panelGroup('[data-ml-stage]', '[data-ml-panel]', 'mlStage', 'mlPanel');
+
+// Research library: image lightbox, lazy document viewer and gallery filters.
+const lightbox = $<HTMLDialogElement>('dialog.lightbox');
+if (lightbox) {
+  // The image element exists only once opened, so the page never carries an image without a source.
+  const image = document.createElement('img');
+  const stage = $('.lightbox-stage', lightbox)!;
+  const caption = $('.lightbox-caption', lightbox)!;
+  const file = $<HTMLAnchorElement>('[data-lightbox-file]', lightbox)!;
+  const zoom = $<HTMLButtonElement>('[data-lightbox-zoom]', lightbox)!;
+  let group: HTMLAnchorElement[] = [];
+  let index = 0;
+  let opener: HTMLAnchorElement | undefined;
+  const setZoom = (on: boolean) => {
+    lightbox.classList.toggle('is-zoomed', on);
+    zoom.setAttribute('aria-pressed', String(on));
+    image.style.width = on ? `${group[index]?.dataset.width}px` : '';
+  };
+  const show = (next: number) => {
+    index = (next + group.length) % group.length;
+    const link = group[index]!;
+    image.src = link.href;
+    if (!image.isConnected) stage.append(image);
+    image.alt = $<HTMLImageElement>('img', link)?.alt ?? '';
+    caption.textContent = link.dataset.caption ?? '';
+    file.href = link.href;
+    setZoom(false);
+    // Zoom is offered only when the file is larger than the space it is shown in.
+    const offerZoom = () => (zoom.hidden = image.naturalWidth <= image.clientWidth + 1);
+    zoom.hidden = false;
+    image.onload = () => lightbox.open && offerZoom();
+  };
+  $$<HTMLAnchorElement>('a[data-lightbox]').forEach((link) =>
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      group = $$<HTMLAnchorElement>('a[data-lightbox]').filter((a) => a.getClientRects().length > 0);
+      opener = link;
+      $$<HTMLButtonElement>('[data-lightbox-previous],[data-lightbox-next]', lightbox).forEach((b) => (b.hidden = group.length < 2));
+      show(group.indexOf(link));
+      lightbox.showModal();
+      if (image.complete && image.naturalWidth) zoom.hidden = image.naturalWidth <= image.clientWidth + 1;
+    }),
+  );
+  $('[data-lightbox-previous]', lightbox)?.addEventListener('click', () => show(index - 1));
+  $('[data-lightbox-next]', lightbox)?.addEventListener('click', () => show(index + 1));
+  $('[data-lightbox-close]', lightbox)?.addEventListener('click', () => lightbox.close());
+  zoom.addEventListener('click', () => setZoom(!lightbox.classList.contains('is-zoomed')));
+  lightbox.addEventListener('keydown', (event) => {
+    if (lightbox.classList.contains('is-zoomed') || group.length < 2) return;
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
+  });
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => opener?.focus());
+}
+
+// The embedded reader is offered only where the browser has a built-in PDF viewer.
+const inlinePdf = (navigator as Navigator & { pdfViewerEnabled?: boolean }).pdfViewerEnabled === true;
+$$<HTMLButtonElement>('[data-viewer]').forEach((button) => {
+  if (!inlinePdf) return;
+  button.hidden = false;
+  const card = button.closest('.document-card')!;
+  const frame = $<HTMLElement>('.document-frame', card)!;
+  const viewer = $<HTMLIFrameElement>('iframe', frame)!;
+  const fullscreen = $<HTMLButtonElement>('[data-fullscreen]', frame)!;
+  button.addEventListener('click', () => {
+    const open = frame.hidden;
+    if (open && !viewer.src) viewer.src = button.dataset.viewer!;
+    frame.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  });
+  if (document.fullscreenEnabled) {
+    fullscreen.hidden = false;
+    fullscreen.addEventListener('click', () => void viewer.requestFullscreen());
+  }
+});
+
+const galleryFilters = $<HTMLElement>('[data-gallery-filters]');
+if (galleryFilters) {
+  galleryFilters.hidden = false;
+  const buttons = $$<HTMLButtonElement>('[data-category-filter]', galleryFilters);
+  const apply = (category: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.categoryFilter === category)));
+    $$<HTMLElement>('.gallery-grid .evidence').forEach((f) => (f.hidden = Boolean(category) && f.dataset.category !== category));
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const category = b.dataset.categoryFilter ?? '';
+      apply(category);
+      const params = new URLSearchParams(location.search);
+      if (category) params.set('category', category);
+      else params.delete('category');
+      updateQuery(params);
+    }),
+  );
+  const initial = new URLSearchParams(location.search).get('category') ?? '';
+  if (buttons.some((b) => b.dataset.categoryFilter === initial)) apply(initial);
+}

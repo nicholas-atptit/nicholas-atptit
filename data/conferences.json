@@ -1,0 +1,70 @@
+[
+  {
+    "id": "cieci-2026",
+    "anchor": "cieci-2026",
+    "acronym": "CIECI & ICFBE 2026",
+    "officialName": "The 2026 Joint International Conference on Economic Integration and Enterprise Resilience",
+    "startDate": "2026-10-22",
+    "endDate": "2026-10-23",
+    "venue": {
+      "en": "VNU University of Economics and Business",
+      "vi": "Trường Đại học Kinh tế, ĐHQG Hà Nội"
+    },
+    "city": {
+      "en": "Hanoi, Vietnam",
+      "vi": "Hà Nội, Việt Nam"
+    },
+    "officialUrl": "https://icfbe.president.ac.id/2026/index.html"
+  },
+  {
+    "id": "sedbm-2026",
+    "anchor": "sedbm-2026",
+    "acronym": "SEDBM 2026",
+    "officialName": "The 9th International Conference on Sustainable Economic Development and Business Management",
+    "startDate": "2026-11-12",
+    "endDate": "2026-11-14",
+    "venue": {
+      "en": "Academy of Finance",
+      "vi": "Học viện Tài chính"
+    },
+    "city": {
+      "en": "Hanoi, Vietnam",
+      "vi": "Hà Nội, Việt Nam"
+    },
+    "officialUrl": "https://sedbm.hvtc.edu.vn/"
+  },
+  {
+    "id": "rivf-2026",
+    "anchor": "rivf-2026",
+    "acronym": "RIVF 2026",
+    "officialName": "The 20th International Conference on Computing and Communication Technologies",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-20",
+    "venue": {
+      "en": "VinUniversity",
+      "vi": "Đại học VinUni"
+    },
+    "city": {
+      "en": "Hanoi, Vietnam",
+      "vi": "Hà Nội, Việt Nam"
+    },
+    "officialUrl": "https://rivf2026.org/"
+  },
+  {
+    "id": "defi-2026",
+    "anchor": "defi-2026",
+    "acronym": "DEFI 2026",
+    "officialName": "International Conference on the Digital Economy and Fintech Innovation",
+    "startDate": "2026-12-30",
+    "endDate": "2026-12-30",
+    "venue": {
+      "en": "Vietnam-Korea University of Information and Communication Technology (VKU)",
+      "vi": "Trường Đại học CNTT và Truyền thông Việt - Hàn (VKU)"
+    },
+    "city": {
+      "en": "Da Nang, Vietnam",
+      "vi": "Đà Nẵng, Việt Nam"
+    },
+    "officialUrl": "https://defi.vku.udn.vn/"
+  }
+]

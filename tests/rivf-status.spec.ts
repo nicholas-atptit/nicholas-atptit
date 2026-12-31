@@ -21,7 +21,7 @@ for (const { base, status } of LOCALES) {
       await expect(card).not.toContainText(/Published in IEEE Xplore|Scopus|Scheduled|Đã lên lịch/);
       await expect(card.locator('a[href^="https://doi.org/"]')).toHaveCount(0);
     }
-    // Both RIVF records are individually presented; the unrelated DEFI paper remains scheduled.
-    await expect(page.locator('#paper-05 .pub-meta')).toContainText(base.endsWith('/vi/') ? 'Đã lên lịch trình bày' : 'Presentation scheduled');
+    // Both RIVF records are individually presented; the DEFI paper was presented on December 30, 2026.
+    await expect(page.locator('#paper-05 .pub-meta')).toContainText(base.endsWith('/vi/') ? 'Đã trình bày' : 'Presented');
   });
 }

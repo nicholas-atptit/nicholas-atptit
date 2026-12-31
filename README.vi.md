@@ -14,6 +14,16 @@ Tính toàn vẹn dữ liệu theo thời điểm, độ tin cậy của dự b�
 
 Biến dữ liệu thành bằng chứng.
 
+## Thành tích học thuật nổi bật
+
+<a href="https://nicholas-atptit.github.io/nicholas-atptit/vi/awards/#best-paper-award-defi-2026"><img src="public/library/images/defi-2026-best-paper-award-featured-480.webp" alt="Lương Minh Quân cầm khung giải thưởng và hoa trên sân khấu DEFI 2026." width="480"></a>
+
+**Giải Bài báo xuất sắc nhất — DEFI 2026** · Đà Nẵng, Việt Nam · 30/12/2026
+
+*When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets* — Luong Minh Quan; Nguyen Thi Nguyet Ha. Tác giả thứ nhất; trực tiếp nhận giải trên sân khấu.
+
+[Chi tiết giải thưởng](https://nicholas-atptit.github.io/nicholas-atptit/vi/awards/) · [Hồ sơ nghiên cứu](https://nicholas-atptit.github.io/nicholas-atptit/vi/publications/fail-closed-event-registry/) · [Thư viện nghiên cứu](https://nicholas-atptit.github.io/nicholas-atptit/vi/publications/) · [Lưu trữ hội nghị](https://nicholas-atptit.github.io/nicholas-atptit/vi/conferences/) · [Thư viện minh chứng](https://nicholas-atptit.github.io/nicholas-atptit/vi/gallery/)
+
 ## Giới thiệu
 
 Tôi là sinh viên ngành Kỹ thuật dữ liệu và Tài chính – Ngân hàng, đồng thời phát triển phần mềm phục vụ nghiên cứu tại giao điểm của khoa học dữ liệu, học máy, kinh tế lượng tài chính và tài chính định lượng.
@@ -129,7 +139,7 @@ Các quan hệ dự báo học được ở một thị trường hay điều ki
 
 *Nhan đề tiếng Việt:* Xếp hạng lợi suất vượt trội theo lát cắt ngang tại các thị trường cổ phiếu ASEAN: khả năng dự báo, tính không đồng nhất và giá trị gia tăng hạn chế của học máy
 
-
+Luong Minh Quan; Nguyen Nguyet Ha
 
 CIECI 2026, University of Economics and Business, Vietnam National University, Hanoi · 2026 · Tác giả thứ nhất · Đã được chấp nhận.
 
@@ -139,7 +149,7 @@ CIECI 2026, University of Economics and Business, Vietnam National University, H
 
 *Nhan đề tiếng Việt:* Danh mục thành phần hiện tại có làm sai lệch bằng chứng dự báo cổ phiếu? Đối chuẩn theo thời điểm trên năm thị trường ASEAN
 
-
+Hoang Dinh Tuan Anh; Minh Quan Luong; Minh Duc Pham; Dao Thi Thuy Quynh
 
 RIVF 2026, VinUniversity · 2026 · Tác giả thứ hai · Đã được chấp nhận.
 
@@ -153,7 +163,7 @@ RIVF 2026, VinUniversity · 2026 · Tác giả thứ hai · Đã được chấp
 
 *Nhan đề tiếng Việt:* Khi nào dự báo chiều biến động đáng tin cậy? Nghiên cứu hồi cứu về sự phụ thuộc vào điều kiện thị trường của nhóm cổ phiếu VN30
 
-
+Nguyễn Nguyệt Hà; Lương Minh Quân
 
 SEDBM 2026, Academy of Finance · 2026 · Đồng chủ trì và tác giả liên hệ · Đã được chấp nhận.
 
@@ -161,7 +171,7 @@ SEDBM 2026, Academy of Finance · 2026 · Đồng chủ trì và tác giả liê
 
 *Nhan đề tiếng Việt:* Khả năng dự báo lợi suất vượt trội theo lát cắt ngang tại các thị trường cổ phiếu ASEAN: so sánh học máy với các phương pháp truyền thống
 
-
+Luong Minh Quan; Nguyen Nguyet Ha
 
 RIVF 2026, VinUniversity · 2026 · Tác giả thứ nhất · Đã được chấp nhận.
 
@@ -175,7 +185,7 @@ Luong Minh Quan; Nguyen Thi Nguyet Ha
 
 2026 International Conference on Digital Economy and Fintech Innovation (DEFI 2026) · 2026 · Tác giả thứ nhất · Đã được chấp nhận trình bày miệng.
 
-Đã lên lịch trình bày · 30/12/2026 · Đà Nẵng, Việt Nam.
+Đã trình bày tại hội nghị · 30/12/2026 · Đà Nẵng, Việt Nam.
 
 ## Danh mục nghiên cứu và kỹ thuật
 

@@ -134,6 +134,8 @@ def generate_readme(root, data, messages):
     rows.extend(['', t(profile['academicDirection']), '', '## Liên hệ', ''])
     rows.extend(f'- [{t(link["label"])}]({link["url"]})' for link in data['links'])
     rows.extend(['', '![Biến dữ liệu thành bằng chứng](assets/github/footer-vi.svg)', ''])
+    from profile_awards import insert_distinction
+    insert_distinction(rows, root, site.removesuffix('vi/'), 'vi')
     (root / 'README.vi.md').write_text('\n'.join(rows), encoding='utf-8', newline='\n')
 
 

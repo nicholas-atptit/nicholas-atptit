@@ -1,8 +1,11 @@
 [
   {
-    "authors": null,
+    "authors": [
+      "Luong Minh Quan",
+      "Nguyen Nguyet Ha"
+    ],
     "ownerAuthorPosition": 1,
-    "correspondingAuthor": null,
+    "correspondingAuthor": true,
     "contributionRole": "First Author",
     "type": "conference",
     "conferenceType": "international conference",
@@ -41,17 +44,31 @@
     "relatedProjects": [
       "asean-data-audit"
     ],
-    "resourceLinks": []
+    "resourceLinks": [],
+    "slug": "asean-excess-return-ranking",
+    "conferenceId": "cieci-2026",
+    "bibtexAuthors": [
+      "Luong, Minh Quan",
+      "Nguyen, Nguyet Ha"
+    ],
+    "authorNote": "Co-first author (equal contribution)",
+    "pageRange": null,
+    "presenter": null
   },
   {
-    "authors": null,
+    "authors": [
+      "Hoang Dinh Tuan Anh",
+      "Minh Quan Luong",
+      "Minh Duc Pham",
+      "Dao Thi Thuy Quynh"
+    ],
     "ownerAuthorPosition": 2,
     "correspondingAuthor": null,
     "contributionRole": "Second Author",
     "type": "conference",
     "conferenceType": "international conference",
     "year": 2026,
-    "paperId": "1084",
+    "paperId": "167",
     "acceptanceStatus": "accepted",
     "presentationStatus": "presented",
     "proceedingsStatus": "tentative",
@@ -69,7 +86,7 @@
     "venue": "RIVF 2026, VinUniversity",
     "venueShort": "RIVF 2026",
     "presentationSchedule": "December 18–20, 2026",
-    "summary": "Examined survivorship and selection bias in historical equity-forecasting evaluations by contrasting current-constituent universes with point-in-time benchmarks across five ASEAN markets, assessing how dataset construction affects reported model performance.",
+    "summary": "Examined the look-ahead bias introduced when today's index constituents are projected backward, by contrasting current-constituent universes with point-in-time membership across five ASEAN markets and assessing how this dataset-construction choice affects predictive loss and forecast coverage.",
     "keywords": [
       "Survivorship bias",
       "Universe-selection bias",
@@ -101,17 +118,31 @@
     ],
     "presentationLocation": "VinUniversity, Hanoi, Vietnam",
     "proceedingsReleaseDate": "2026-12-20",
-    "lastVerifiedDate": "2026-12-22"
+    "lastVerifiedDate": "2026-12-22",
+    "slug": "point-in-time-universe-benchmark",
+    "conferenceId": "rivf-2026",
+    "bibtexAuthors": [
+      "Hoang, Dinh Tuan Anh",
+      "Luong, Minh Quan",
+      "Pham, Minh Duc",
+      "Dao, Thi Thuy Quynh"
+    ],
+    "pageRange": null,
+    "presenter": null,
+    "authorNote": null
   },
   {
-    "authors": null,
-    "ownerAuthorPosition": null,
+    "authors": [
+      "Nguyễn Nguyệt Hà",
+      "Lương Minh Quân"
+    ],
+    "ownerAuthorPosition": 2,
     "correspondingAuthor": true,
     "contributionRole": "Co-lead & Corresponding Author",
     "type": "conference",
     "conferenceType": "international conference",
     "year": 2026,
-    "paperId": null,
+    "paperId": "12",
     "acceptanceStatus": "accepted",
     "presentationStatus": "unconfirmed",
     "proceedingsStatus": "unknown",
@@ -145,17 +176,29 @@
     "relatedProjects": [
       "vn30-benchmark"
     ],
-    "resourceLinks": []
+    "resourceLinks": [],
+    "slug": "vn30-market-condition-dependence",
+    "conferenceId": "sedbm-2026",
+    "bibtexAuthors": [
+      "Nguyễn, Nguyệt Hà",
+      "Lương, Minh Quân"
+    ],
+    "pageRange": null,
+    "presenter": null,
+    "authorNote": null
   },
   {
-    "authors": null,
+    "authors": [
+      "Luong Minh Quan",
+      "Nguyen Nguyet Ha"
+    ],
     "ownerAuthorPosition": 1,
     "correspondingAuthor": null,
     "contributionRole": "First Author",
     "type": "conference",
     "conferenceType": "international conference",
     "year": 2026,
-    "paperId": "871",
+    "paperId": "103",
     "acceptanceStatus": "accepted",
     "presentationStatus": "presented",
     "proceedingsStatus": "tentative",
@@ -165,7 +208,7 @@
     "doi": null,
     "officialUrl": null,
     "abstract": null,
-    "codeRepository": null,
+    "codeRepository": "https://github.com/nicholas-atptit/Cross-Sectional-Excess-Return-Predictability-in-ASEAN-Equity-Markets",
     "authorizedPdf": null,
     "publicVisibility": true,
     "id": "paper-04",
@@ -194,7 +237,16 @@
     "resourceLinks": [],
     "presentationLocation": "VinUniversity, Hanoi, Vietnam",
     "proceedingsReleaseDate": "2026-12-20",
-    "lastVerifiedDate": "2026-12-22"
+    "lastVerifiedDate": "2026-12-22",
+    "slug": "asean-comparative-forecasting-benchmark",
+    "conferenceId": "rivf-2026",
+    "bibtexAuthors": [
+      "Luong, Minh Quan",
+      "Nguyen, Nguyet Ha"
+    ],
+    "pageRange": null,
+    "presenter": null,
+    "authorNote": null
   },
   {
     "authors": [
@@ -209,7 +261,7 @@
     "year": 2026,
     "paperId": "66",
     "acceptanceStatus": "accepted",
-    "presentationStatus": "scheduled",
+    "presentationStatus": "presented",
     "proceedingsStatus": "unknown",
     "publicationStatus": "accepted",
     "presentationDate": "2026-12-30",
@@ -224,7 +276,7 @@
     "title": "When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets",
     "venue": "2026 International Conference on Digital Economy and Fintech Innovation (DEFI 2026)",
     "venueShort": "DEFI 2026",
-    "presentationSchedule": "December 30, 2026 · Da Nang, Vietnam",
+    "presentationSchedule": "December 30, 2026",
     "presentationLocation": "Da Nang, Vietnam",
     "acceptanceDescription": "Accepted for oral presentation",
     "summary": "Research on a fail-closed point-in-time financial event registry, distinguishing unavailable disclosures from verified zero-event observations and making temporal evidence requirements explicit.",
@@ -247,6 +299,15 @@
     "relatedProjects": [
       "event-registry"
     ],
-    "resourceLinks": []
+    "resourceLinks": [],
+    "slug": "fail-closed-event-registry",
+    "conferenceId": "defi-2026",
+    "bibtexAuthors": [
+      "Luong, Minh Quan",
+      "Nguyen, Thi Nguyet Ha"
+    ],
+    "presenter": "Luong Minh Quan",
+    "pageRange": null,
+    "authorNote": null
   }
 ]

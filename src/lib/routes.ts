@@ -1,4 +1,4 @@
-import { projects } from './content';
+import { projects, publications } from './content';
 
 export const staticRoutes = {
   '': 'index',
@@ -10,6 +10,9 @@ export const staticRoutes = {
   'engineering/lineage/': 'engineering/lineage',
   'engineering/cv/': 'engineering/cv',
   'publications/': 'publications/index',
+  'awards/': 'awards/index',
+  'conferences/': 'conferences/index',
+  'gallery/': 'gallery/index',
   'projects/': 'projects/index',
   'projects/vnfinlake/': 'projects/vnfinlake',
   'research/': 'research/index',
@@ -20,4 +23,9 @@ export const staticRoutes = {
 } as const;
 
 export const projectRoutes = projects.filter((project) => project.publicVisibility && project.id !== 'vnfinlake');
-export const publicRoutes = [...Object.keys(staticRoutes), ...projectRoutes.map((project) => `projects/${project.slug}/`)];
+export const paperRoutes = publications.filter((paper) => paper.publicVisibility);
+export const publicRoutes = [
+  ...Object.keys(staticRoutes),
+  ...projectRoutes.map((project) => `projects/${project.slug}/`),
+  ...paperRoutes.map((paper) => `publications/${paper.slug}/`),
+];

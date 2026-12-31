@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import EducationCoursework from '../../components/EducationCoursework.astro';
 import { contentFor, presentationLabel, metrics, monthYear } from '../../lib/content';
 import { pageLocale, pageUrl, pdfUrl } from '../../lib/locale';
+import { awards, conferenceById, paperById, paperPath } from '../../lib/library';
 import { translation } from '../../lib/translate';
 const locale = pageLocale(Astro.url.pathname);
 const translate = translation(locale);
@@ -50,6 +51,16 @@ const { profile, identity, education, experience, affiliations, publications, pr
       <p>
         {translate('{accepted} accepted conference records in 2026, including {first} first-authored records.').replace('{accepted}', String(metrics.accepted)).replace('{first}', String(metrics.firstAuthor))}
       </p>
+    </section>
+    <section class="cv-awards">
+      <h2>{translate("Honors & Awards")}</h2>
+      {awards.map((award) => (
+        <div class="cv-entry">
+          <h3>{award.title[locale]}, {conferenceById(award.conferenceId)!.acronym} — {monthYear(award.date.slice(0, 7), locale)}</h3>
+          <p>{translate("First author of the award-winning paper, co-authored with Nguyen Thi Nguyet Ha.")}</p>
+          <p lang="en"><a href={url(paperPath(paperById(award.publicationId)!))}>{paperById(award.publicationId)!.title}</a></p>
+        </div>
+      ))}
     </section>
     <section>
       <h2>{translate("Education")}</h2>
@@ -114,7 +125,7 @@ const { profile, identity, education, experience, affiliations, publications, pr
             <p>
               <strong>{p.venue}</strong> · {p.year} · {translate(p.contributionRole)}
             </p>
-            <p>{p.authors?.join('; ')}</p>
+            <p>{p.authors?.join('; ')}{p.authorNote && ` · ${translate(p.authorNote)}`}</p>
             <p>
               {p.acceptanceDescription || translate('Accepted')}. {presentationLabel(p, locale)}
             </p>

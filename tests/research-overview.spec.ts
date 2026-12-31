@@ -25,8 +25,8 @@ test('research schedule shows confirmed schedule without implying completed pres
     // Dated entries in order: the DS Lab affiliation start (month precision) and the DEFI presentation.
     await expect(timeline.locator('time')).toHaveText(['December 2026', 'December 30, 2026']);
     expect(await timeline.locator('time').evaluateAll(items => items.map(item => item.getAttribute('datetime')))).toEqual(['2026-12', '2026-12-30']);
-    await expect(timeline.locator('.agenda-status')).toHaveText(['Current affiliation', 'Scheduled presentation']);
-    expect(await timeline.locator('h3 a').evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual(['/nicholas-atptit/experience/#affiliations', '/nicholas-atptit/publications/#paper-05']);
+    await expect(timeline.locator('.agenda-status')).toHaveText(['Current affiliation', 'Presented']);
+    expect(await timeline.locator('h3 a').evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual(['/nicholas-atptit/experience/#affiliations', '/nicholas-atptit/publications/fail-closed-event-registry/']);
     const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(contentWidth).toBeLessThanOrEqual(width + 1);
     const audit = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

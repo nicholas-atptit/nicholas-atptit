@@ -1,0 +1,332 @@
+{
+  "paper-01": {
+    "en": {
+      "motivation": "Forecasts of absolute price direction can be driven by common market movement and may not show which stocks do better than their national peers. This study therefore examines ranking of excess returns within each of five ASEAN markets, and tests predictive content separately from the added value of machine learning.",
+      "researchQuestions": [
+        "Are market-relative returns rankable out of sample?",
+        "Does pooled machine learning add reliable value over strong baselines?",
+        "How does performance vary across markets, horizons, seeds and folds?",
+        "Which saved ensemble components contribute materially?"
+      ],
+      "methodology": [
+        "Targets are 20- and 40-session adjusted-price returns, demeaned by the equal-weight return of eligible same-market stocks and ranked within groups.",
+        "Nine price-derived signals are used, with nine baselines, five pooled candidates and four ensemble ablations.",
+        "Validation uses four expanding purged folds and five seeds; the primary metric is Spearman Rank IC, averaged within each market and then equally across markets.",
+        "Inference relies on circular moving-block bootstraps with Benjamini-Hochberg correction within declared test families."
+      ],
+      "dataScope": [
+        "Indonesia, Malaysia, Thailand, Vietnam and the Philippines, using June 2026 index constituents observed backward through time (139 securities).",
+        "Source panels contain 288,482 rows; target construction yields 568,604 stock-horizon rows in 21,264 groups.",
+        "Primary inference uses 220 market-date-horizon observations."
+      ],
+      "findings": [
+        "The selected pooled LightGBM rank-regression candidate reaches equal-market Rank IC 0.067091 (95% CI [0.037979, 0.095370]); historical mean excess return reaches 0.064585 ([0.028033, 0.100642]).",
+        "Their paired difference is 0.002507 (95% CI [-0.027990, 0.033441], BH-adjusted p = 0.869026): incremental ML superiority is not supported, and equivalence is not established.",
+        "The candidate wins 1/5 markets, 3/10 market-horizon cells, 4/5 seeds and 3/4 folds, so cross-market and horizon uniformity is not supported.",
+        "Ablation evidence is partial and descriptive only: removing LightGBM rank regression or LambdaRank lowers the ensemble's Rank IC, while removing pooled ridge or pairwise logistic improves it."
+      ],
+      "limitations": [
+        "Candidate and baseline selection uses evaluation results, so the paired comparison is developmental rather than an untouched confirmation.",
+        "Retrospective use of current constituents creates survivorship exposure, and the close-as-adjusted treatment for Vietnam and the Philippines was not independently verified.",
+        "Only nine adjusted-price signals are modelled; fundamentals, liquidity, news and macro variables are absent.",
+        "No extensive block-length sensitivity analysis is available.",
+        "Evaluation is ranking-based, so no profitability, deployment or causal claim follows."
+      ]
+    },
+    "vi": {
+      "motivation": "Dự báo chiều biến động giá tuyệt đối có thể bị chi phối bởi biến động chung của thị trường và chưa cho biết cổ phiếu nào vượt trội so với các cổ phiếu cùng thị trường. Vì vậy, nghiên cứu xem xét việc xếp hạng lợi suất vượt trội trong nội bộ từng thị trường ở năm nước ASEAN, đồng thời tách bạch nội dung dự báo với giá trị tăng thêm của học máy.",
+      "researchQuestions": [
+        "Lợi suất tương đối so với thị trường có thể xếp hạng được ngoài mẫu hay không?",
+        "Học máy gộp dữ liệu có mang lại giá trị tăng thêm đáng tin cậy so với các mô hình cơ sở mạnh hay không?",
+        "Hiệu năng thay đổi thế nào giữa các thị trường, kỳ hạn, seed và fold?",
+        "Những thành phần nào đã lưu trong mô hình kết hợp (ensemble) có đóng góp đáng kể?"
+      ],
+      "methodology": [
+        "Biến mục tiêu là lợi suất giá điều chỉnh sau 20 và 40 phiên, trừ đi lợi suất bình quân đồng trọng số của các cổ phiếu đủ điều kiện cùng thị trường rồi xếp hạng trong từng nhóm.",
+        "Sử dụng chín tín hiệu dẫn xuất từ giá, với chín mô hình cơ sở, năm ứng viên gộp và bốn thử nghiệm loại bỏ thành phần (ablation).",
+        "Kiểm định bằng bốn fold mở rộng có purging và năm seed; thước đo chính là Spearman Rank IC, lấy trung bình trong từng thị trường rồi bình quân đồng trọng số giữa các thị trường.",
+        "Suy diễn thống kê dựa trên bootstrap khối trượt vòng, có hiệu chỉnh Benjamini-Hochberg trong các họ kiểm định đã khai báo."
+      ],
+      "dataScope": [
+        "Indonesia, Malaysia, Thái Lan, Việt Nam và Philippines, dùng danh sách cổ phiếu thành phần chỉ số tại tháng Sáu năm 2026 rồi quan sát ngược về quá khứ (139 cổ phiếu).",
+        "Dữ liệu nguồn gồm 288,482 dòng; bước tạo biến mục tiêu cho ra 568,604 dòng cổ phiếu-kỳ hạn trong 21,264 nhóm.",
+        "Suy diễn chính sử dụng 220 quan sát theo thị trường-ngày-kỳ hạn."
+      ],
+      "findings": [
+        "Ứng viên được chọn là LightGBM hồi quy thứ hạng gộp đạt Rank IC đồng trọng số thị trường 0.067091 (95% CI [0.037979, 0.095370]); trung bình lợi suất vượt trội lịch sử đạt 0.064585 ([0.028033, 0.100642]).",
+        "Chênh lệch ghép cặp là 0.002507 (95% CI [-0.027990, 0.033441], p hiệu chỉnh BH = 0.869026): ưu thế tăng thêm của học máy không được ủng hộ, và sự tương đương cũng chưa được xác lập.",
+        "Ứng viên chỉ thắng ở 1/5 thị trường, 3/10 ô thị trường-kỳ hạn, 4/5 seed và 3/4 fold; do đó tính đồng nhất giữa các thị trường và kỳ hạn không được ủng hộ.",
+        "Bằng chứng ablation chỉ mang tính một phần và mô tả: loại LightGBM hồi quy thứ hạng hoặc LambdaRank làm Rank IC của mô hình kết hợp giảm, còn loại pooled ridge hoặc pairwise logistic làm nó cải thiện."
+      ],
+      "limitations": [
+        "Việc chọn ứng viên và mô hình cơ sở dùng chính kết quả đánh giá, nên so sánh ghép cặp mang tính phát triển, chưa phải xác nhận trên dữ liệu chưa từng sử dụng.",
+        "Áp dụng danh sách thành phần hiện tại cho quá khứ tạo ra rủi ro thiên lệch sống sót; giả định coi giá đóng cửa là giá điều chỉnh đối với Việt Nam và Philippines chưa được kiểm chứng độc lập.",
+        "Chỉ mô hình hóa chín tín hiệu từ giá điều chỉnh; không có dữ liệu cơ bản, thanh khoản, tin tức và biến vĩ mô.",
+        "Chưa có phân tích độ nhạy đầy đủ theo độ dài khối.",
+        "Đánh giá dựa trên xếp hạng nên không suy ra được kết luận về khả năng sinh lời, triển khai hay quan hệ nhân quả."
+      ]
+    }
+  },
+  "paper-02": {
+    "en": {
+      "motivation": "Applying today's index roster to earlier years brings future membership information into a backtest, even when every predictor is properly lagged. The study asks how this universe-construction choice affects probabilistic forecasting evidence across five ASEAN index universes under a fixed modelling protocol.",
+      "researchQuestions": [
+        "Does the backward-applied current roster produce a supported difference in out-of-sample Brier loss relative to point-in-time (PIT) membership?",
+        "How does the comparison change under common support, alternative aggregation, model family and bootstrap scope?",
+        "Does the current-universe convention change operational prediction coverage even when the predictive-loss contrast is unsupported?"
+      ],
+      "methodology": [
+        "Three separately trained universes are compared: PIT membership, the 2026 roster applied backward, and a date-specific PIT-current intersection control.",
+        "A historical class-probability baseline, logistic regression, random forest and LightGBM predict next-session open-to-close direction in a same-market rolling-origin design using nine lagged variables.",
+        "The primary metric is Brier loss, tested with a preregistered paired moving-block bootstrap (block length 20, 10,000 replications) and Benjamini-Hochberg correction.",
+        "Exact common-support matching is used as a diagnostic, and prediction coverage is reported separately from loss."
+      ],
+      "dataScope": [
+        "IDX30, SET50, VN30, PSEI and FBM KLCI; reconstruction windows begin in 2016-2019 depending on the market and end in early July 2026.",
+        "Per model, the out-of-sample forecasts number 102,763 (PIT), 96,088 (current) and 85,948 (intersection).",
+        "Source-audited membership intervals and a frozen, checksum-verified analytical release."
+      ],
+      "findings": [
+        "None of the four current-minus-PIT Brier differences is supported under the confirmatory specification; this non-rejection does not establish equivalence.",
+        "Equal-market prediction coverage is 0.986784 for PIT and 0.952321 for the backward-current arm, a shortfall of 3.45 percentage points concentrated in PSEI and FBM KLCI.",
+        "Common-support matching moves the loss differences in a negative direction for three of four models, showing that evaluated security-date composition matters; the full-minus-common gap is not causal.",
+        "The authors conclude that PIT reconstruction is methodologically necessary even when the measured loss correction is small or statistically unsupported."
+      ],
+      "limitations": [
+        "Coverage is limited to five headline indices with unequal forecast-ready histories and a compact nine-feature set.",
+        "No equivalence test is performed.",
+        "Readiness is gated on the PIT roster, excluding 13 of 22 PSEI intervals from both arms; PSEI current-arm attribution relies on the time profile rather than listing records.",
+        "No portfolio, transaction-cost, market-impact or causal analysis of membership effects is included, and residual provider or identifier errors may remain."
+      ]
+    },
+    "vi": {
+      "motivation": "Áp dụng danh sách thành phần chỉ số hiện nay cho các năm trước đó sẽ đưa thông tin thành viên của tương lai vào kiểm định quá khứ, ngay cả khi mọi biến dự báo đều được lấy trễ đúng cách. Nghiên cứu xem xét lựa chọn cách xây dựng vũ trụ cổ phiếu này ảnh hưởng thế nào đến bằng chứng dự báo xác suất trên năm vũ trụ chỉ số ASEAN dưới một quy trình mô hình hóa cố định.",
+      "researchQuestions": [
+        "Việc áp dụng hồi tố danh sách hiện tại có tạo ra khác biệt Brier loss ngoài mẫu được bằng chứng ủng hộ so với thành phần point-in-time (PIT) hay không?",
+        "Kết quả so sánh thay đổi thế nào khi xét tập hỗ trợ chung (common support), cách tổng hợp khác, họ mô hình và phạm vi bootstrap?",
+        "Quy ước dùng vũ trụ hiện tại có làm thay đổi độ phủ dự báo trong vận hành ngay cả khi chênh lệch tổn thất dự báo không được ủng hộ hay không?"
+      ],
+      "methodology": [
+        "So sánh ba vũ trụ được huấn luyện riêng: thành phần PIT, danh sách năm 2026 áp dụng hồi tố và nhóm đối chứng là giao PIT-hiện tại theo từng ngày.",
+        "Bốn mô hình gồm mô hình cơ sở xác suất lớp lịch sử, hồi quy logistic, random forest và LightGBM dự báo chiều giá mở cửa đến đóng cửa của phiên kế tiếp, theo thiết kế rolling-origin trong cùng thị trường với chín biến trễ.",
+        "Thước đo chính là Brier loss, kiểm định bằng bootstrap khối trượt ghép cặp đã đăng ký trước (độ dài khối 20, 10,000 lần lặp) kèm hiệu chỉnh Benjamini-Hochberg.",
+        "Ghép khớp chính xác trên tập hỗ trợ chung được dùng để chẩn đoán; độ phủ dự báo được báo cáo tách biệt với tổn thất."
+      ],
+      "dataScope": [
+        "IDX30, SET50, VN30, PSEI và FBM KLCI; giai đoạn tái dựng bắt đầu trong khoảng 2016-2019 tùy thị trường và kết thúc đầu tháng Bảy năm 2026.",
+        "Tính trên mỗi mô hình, số dự báo ngoài mẫu là 102,763 (PIT), 96,088 (hiện tại) và 85,948 (giao).",
+        "Các khoảng thành viên được kiểm tra nguồn gốc và một bản phát hành phân tích đóng băng, đã xác minh checksum."
+      ],
+      "findings": [
+        "Không có khác biệt Brier nào (hiện tại trừ PIT) trong bốn mô hình được ủng hộ theo đặc tả xác nhận; việc không bác bỏ này không xác lập sự tương đương.",
+        "Độ phủ dự báo đồng trọng số thị trường là 0.986784 với PIT và 0.952321 với nhánh hồi tố, thấp hơn 3.45 điểm phần trăm, tập trung ở PSEI và FBM KLCI.",
+        "Ghép khớp trên tập hỗ trợ chung làm chênh lệch tổn thất dịch theo hướng âm ở ba trong bốn mô hình, cho thấy thành phần các cặp cổ phiếu-ngày được đánh giá có ảnh hưởng; khoảng cách giữa tập đầy đủ và tập chung không mang ý nghĩa nhân quả.",
+        "Nhóm tác giả kết luận rằng tái dựng PIT là cần thiết về mặt phương pháp ngay cả khi mức hiệu chỉnh tổn thất đo được là nhỏ hoặc không được ủng hộ về thống kê."
+      ],
+      "limitations": [
+        "Phạm vi giới hạn ở năm chỉ số chính, lịch sử đủ điều kiện dự báo không đồng đều và bộ chín đặc trưng gọn.",
+        "Không thực hiện kiểm định tương đương.",
+        "Điều kiện sẵn sàng được xét theo danh sách PIT, khiến 13 trong 22 khoảng của PSEI bị loại khỏi cả hai nhánh; việc quy nguyên nhân cho nhánh hiện tại của PSEI dựa trên phân bố theo thời gian chứ không dựa trên hồ sơ niêm yết.",
+        "Không có phân tích danh mục, chi phí giao dịch, tác động thị trường hay nhận diện nhân quả của hiệu ứng thành viên; sai sót còn sót từ nhà cung cấp dữ liệu hoặc mã định danh vẫn có thể tồn tại."
+      ]
+    }
+  },
+  "paper-03": {
+    "en": {
+      "motivation": "A single accuracy figure can hide differences between market environments and can blur the line between classifying direction correctly and producing good probability forecasts. The paper therefore examines, in one market (Vietnam's VN30 panel), whether a fixed logistic forecasting design behaves differently across statistically reconstructed market conditions.",
+      "researchQuestions": [
+        "RQ1: Does adding condition information reduce natural-log loss relative to the paired condition-blind forecast?",
+        "RQ2: Does threshold accuracy vary across the reconstructed conditions C1, C2 and C3?",
+        "RQ3: How well does a model trained in one condition transfer to another?",
+        "RQ4 (exploratory): Do distances between development-fitted condition centroids describe the transfer pattern?"
+      ],
+      "methodology": [
+        "L2-regularized logistic regressions predict the direction of the stored Close at 20- and 40-session horizons, with a fixed 0.50 classification threshold.",
+        "Conditions come from K-means (K=3) on lagged date-level panel features, fitted on development dates only; they are statistical strata, not validated economic regimes.",
+        "Chronological split: 2022-2023 development, 2024 validation and 2025 onward for retrospective evaluation, with boundary-crossing labels purged.",
+        "A condition-aware model is compared with a condition-blind one on identical observations, and source-normalized transfer-retention ratios are computed.",
+        "Uncertainty uses a 999-replicate moving-block bootstrap over blocks of 40 consecutive origin dates."
+      ],
+      "dataScope": [
+        "30 VN30 securities with 39,873 daily rows from 2021-01-04 to 2026-07-01 (locked local KBS/Vnstock panel).",
+        "The panel is unbalanced: VPL begins on 2025-05-13.",
+        "Targets use the stored Close field only; corporate-action adjustment could not be verified."
+      ],
+      "findings": [
+        "Result figures are not reproduced here: publication rights for results derived from the third-party price data have not been confirmed.",
+        "The paper reports its comparisons as descriptive and exploratory, and does not claim a reliable improvement, a transfer penalty or a gain."
+      ],
+      "limitations": [
+        "A single VN30 panel; no result for other ASEAN markets, and survivorship and unequal listing histories may affect the sample.",
+        "The evaluation window had been inspected earlier in the project, so the analysis is exploratory rather than untouched confirmation.",
+        "Bootstrap intervals hold fitted models and condition assignments fixed and omit selection, training and clustering uncertainty.",
+        "Support was insufficient for C2- and C3-source transfer models.",
+        "Provider rights and publication rights for the derived results had not been independently verified."
+      ]
+    },
+    "vi": {
+      "motivation": "Một con số độ chính xác tổng hợp có thể che khuất khác biệt giữa các môi trường thị trường, đồng thời làm lẫn lộn việc phân loại đúng chiều biến động với chất lượng của dự báo xác suất. Do đó, bài báo xem xét trên một thị trường duy nhất (bộ dữ liệu VN30 của Việt Nam) liệu một thiết kế dự báo logistic cố định có hoạt động khác nhau giữa các điều kiện thị trường được tái dựng bằng phương pháp thống kê hay không.",
+      "researchQuestions": [
+        "RQ1: Việc bổ sung thông tin điều kiện thị trường có làm giảm log loss (logarit tự nhiên) so với dự báo ghép cặp không dùng thông tin này hay không?",
+        "RQ2: Độ chính xác theo ngưỡng phân loại có khác nhau giữa các điều kiện tái dựng C1, C2 và C3 hay không?",
+        "RQ3: Mô hình huấn luyện trong một điều kiện chuyển giao sang điều kiện khác tốt đến mức nào?",
+        "RQ4 (khám phá): Khoảng cách giữa các tâm cụm điều kiện ước lượng trên giai đoạn phát triển có mô tả được dạng chuyển giao hay không?"
+      ],
+      "methodology": [
+        "Hồi quy logistic có hiệu chỉnh L2 dự báo chiều biến động của giá Close được lưu ở tầm dự báo 20 và 40 phiên, với ngưỡng phân loại cố định 0.50.",
+        "Điều kiện thị trường được xác định bằng K-means (K=3) trên các đặc trưng trễ cấp ngày của toàn bộ dữ liệu, chỉ ước lượng trên giai đoạn phát triển; đây là các tầng thống kê, không phải chế độ kinh tế đã được kiểm định.",
+        "Phân chia theo thời gian: 2022-2023 để phát triển, 2024 để xác thực và từ 2025 để đánh giá hồi cứu, có loại bỏ (purge) các nhãn vượt qua ranh giới giai đoạn.",
+        "So sánh mô hình có và không có thông tin điều kiện trên cùng các quan sát, và tính tỷ số duy trì chuyển giao chuẩn hóa theo nguồn.",
+        "Độ bất định được đánh giá bằng moving-block bootstrap với 999 lần lặp, mỗi khối gồm 40 ngày gốc liên tiếp."
+      ],
+      "dataScope": [
+        "30 cổ phiếu VN30 với 39,873 dòng dữ liệu ngày, từ 2021-01-04 đến 2026-07-01 (bộ dữ liệu KBS/Vnstock cục bộ đã khóa).",
+        "Bộ dữ liệu không cân bằng: VPL bắt đầu từ 2025-05-13.",
+        "Biến mục tiêu chỉ dùng trường Close được lưu; chưa xác minh được việc điều chỉnh theo sự kiện doanh nghiệp."
+      ],
+      "findings": [
+        "Số liệu kết quả không được đăng lại tại đây: quyền công bố kết quả dẫn xuất từ dữ liệu giá của bên thứ ba chưa được xác nhận.",
+        "Bài báo trình bày các so sánh mang tính mô tả và khám phá, không khẳng định có cải thiện đáng tin cậy, cũng không khẳng định suy giảm hay cải thiện khi chuyển giao."
+      ],
+      "limitations": [
+        "Chỉ một bộ dữ liệu VN30; không có kết quả cho các thị trường ASEAN khác, và thiên lệch sống sót cùng lịch sử niêm yết không đều có thể ảnh hưởng đến mẫu.",
+        "Giai đoạn đánh giá đã từng được xem xét trước đó trong dự án, nên phân tích mang tính khám phá chứ không phải xác nhận trên dữ liệu chưa từng chạm tới.",
+        "Khoảng bootstrap giữ cố định mô hình và phép gán điều kiện, không tính đến độ bất định do lựa chọn, huấn luyện và phân cụm.",
+        "Không đủ dữ liệu cho các mô hình chuyển giao có nguồn C2 và C3.",
+        "Quyền của nhà cung cấp dữ liệu và quyền công bố kết quả dẫn xuất chưa được xác minh độc lập."
+      ]
+    }
+  },
+  "paper-04": {
+    "en": {
+      "motivation": "A model can appear successful at predicting market direction without identifying the stocks that outperform their national peers. This work builds a comparative benchmark across five ASEAN markets to ask whether market-relative ordering is predictable, and whether pooled machine learning improves on strong, target-aligned simple rules.",
+      "researchQuestions": [
+        "Are future market-relative returns predictably rankable out of sample?",
+        "Does pooled machine learning provide reliable incremental value over strong baselines?",
+        "How heterogeneous is performance across markets, horizons, seeds and folds?"
+      ],
+      "methodology": [
+        "Future 20- and 40-session returns are demeaned within market and converted to percentile ranks, then scored with date-level Spearman Rank IC.",
+        "Nine predeclared baselines are compared with five pooled candidates; four leave-one-component-out ensemble variants serve as exploratory ablation.",
+        "Four expanding purged folds and five seeds are used, with equal-market aggregation and hyperparameters frozen before outer evaluation.",
+        "Paired and against-zero moving-block bootstrap tests use Benjamini-Hochberg families, with a sensitivity check at block lengths L=1,2,3,4."
+      ],
+      "dataScope": [
+        "Indonesia, Malaysia, Thailand, Vietnam and the Philippines: June 2026 current constituents applied backward (139 securities).",
+        "Source panels contain 288,482 rows, giving 568,604 stock-horizon target rows in 21,264 groups.",
+        "Primary inference is based on 220 groups; the Philippine sample starts only in 2021."
+      ],
+      "findings": [
+        "Equal-market Rank IC is 0.067091 (95% CI [0.038721, 0.096189]) for pooled LightGBM rank regression and 0.064585 ([0.028859, 0.101449]) for historical mean excess return, indicating modest ordering information.",
+        "The paired difference of 0.002507 (95% CI [-0.027990, 0.033441], BH-adjusted p = 0.869026) does not support ML superiority and does not establish equivalence.",
+        "Performance is heterogeneous: the candidate leads in one of five markets and three of ten market-horizon cells.",
+        "Both macro conclusions persist across L=1-4, while some local test decisions depend on block length."
+      ],
+      "limitations": [
+        "The selected pair is chosen and compared on the same outer evidence, so the comparison is not an untouched confirmation.",
+        "Retrospective constituents create survivorship and historical-membership bias whose sign and magnitude cannot be established here.",
+        "Corporate-action adjustment for Vietnam and the Philippines rests on documented assumptions rather than independent certification.",
+        "Only nine price-derived signals are used, and no transaction-costed strategy is evaluated, so no profitability or deployment claim is supported."
+      ]
+    },
+    "vi": {
+      "motivation": "Một mô hình có thể trông như dự báo đúng chiều thị trường mà vẫn không nhận diện được cổ phiếu nào vượt trội so với các cổ phiếu cùng quốc gia. Nghiên cứu xây dựng một bộ đánh giá so sánh trên năm thị trường ASEAN nhằm trả lời liệu thứ hạng tương đối so với thị trường có dự báo được hay không, và học máy gộp dữ liệu có tốt hơn các quy tắc đơn giản mạnh, phù hợp với biến mục tiêu hay không.",
+      "researchQuestions": [
+        "Lợi suất tương đối so với thị trường trong tương lai có thể xếp hạng được ngoài mẫu hay không?",
+        "Học máy gộp dữ liệu có mang lại giá trị tăng thêm đáng tin cậy so với các mô hình cơ sở mạnh hay không?",
+        "Hiệu năng không đồng nhất đến mức nào giữa các thị trường, kỳ hạn, seed và fold?"
+      ],
+      "methodology": [
+        "Lợi suất sau 20 và 40 phiên được khử trung bình theo thị trường, chuyển thành thứ hạng phân vị và đánh giá bằng Spearman Rank IC theo ngày.",
+        "So sánh chín mô hình cơ sở khai báo trước với năm ứng viên gộp; bốn biến thể ensemble loại bỏ từng thành phần dùng cho ablation khám phá.",
+        "Sử dụng bốn fold mở rộng có purging và năm seed, tổng hợp đồng trọng số giữa các thị trường, siêu tham số được cố định trước đánh giá ngoài.",
+        "Kiểm định ghép cặp và kiểm định so với giá trị không bằng bootstrap khối trượt, hiệu chỉnh theo các họ Benjamini-Hochberg, kèm phân tích độ nhạy với độ dài khối L=1,2,3,4."
+      ],
+      "dataScope": [
+        "Indonesia, Malaysia, Thái Lan, Việt Nam và Philippines: danh sách thành phần tại tháng Sáu năm 2026 được áp dụng ngược về quá khứ (139 cổ phiếu).",
+        "Dữ liệu nguồn gồm 288,482 dòng, tạo ra 568,604 dòng mục tiêu cổ phiếu-kỳ hạn trong 21,264 nhóm.",
+        "Suy diễn chính dựa trên 220 nhóm; mẫu Philippines chỉ bắt đầu từ năm 2021."
+      ],
+      "findings": [
+        "Rank IC đồng trọng số thị trường là 0.067091 (95% CI [0.038721, 0.096189]) đối với LightGBM hồi quy thứ hạng gộp và 0.064585 ([0.028859, 0.101449]) đối với trung bình lợi suất vượt trội lịch sử, cho thấy thông tin xếp hạng ở mức khiêm tốn.",
+        "Chênh lệch ghép cặp 0.002507 (95% CI [-0.027990, 0.033441], p hiệu chỉnh BH = 0.869026) không ủng hộ ưu thế của học máy và cũng không xác lập sự tương đương.",
+        "Hiệu năng không đồng nhất: ứng viên chỉ dẫn đầu ở một trong năm thị trường và ba trong mười ô thị trường-kỳ hạn.",
+        "Hai kết luận ở cấp vĩ mô giữ nguyên với L=1-4, trong khi một số quyết định kiểm định cục bộ phụ thuộc vào độ dài khối."
+      ],
+      "limitations": [
+        "Cặp mô hình được chọn và được so sánh trên cùng một bằng chứng đánh giá ngoài, nên đây chưa phải xác nhận trên tập giữ lại chưa từng sử dụng.",
+        "Danh sách thành phần áp dụng hồi tố gây thiên lệch sống sót và thiên lệch thành viên lịch sử; chiều và độ lớn của sai lệch chưa thể xác định trong nghiên cứu này.",
+        "Việc điều chỉnh theo sự kiện doanh nghiệp đối với Việt Nam và Philippines dựa trên giả định có ghi nhận, chưa được chứng nhận độc lập.",
+        "Chỉ dùng chín tín hiệu dẫn xuất từ giá và không đánh giá chiến lược có tính chi phí giao dịch, nên không hỗ trợ kết luận về khả năng sinh lời hay triển khai."
+      ]
+    }
+  },
+  "paper-05": {
+    "en": {
+      "motivation": "An empty disclosure search can mean either that no qualifying event was disclosed or that the search failed to expose it. The presentation argues that complete price histories do not show that disclosure coverage is complete, so the event list needs its own audit before any return estimation.",
+      "researchQuestions": [
+        "RQ1: Can every source record, cluster identity and disposition be reconciled?",
+        "RQ2: What do vote reconstruction and human annotation establish about classification reliability?",
+        "RQ3: Which coverage and technical predicates are supported, and which evidence failures block authorization?"
+      ],
+      "methodology": [
+        "A fail-closed, point-in-time event registry with a security-window denominator fixed before retrieval success is known, keeping unresolved source states.",
+        "A seven-step workflow from scope definition and disclosure collection through reconciliation, classification and quality assurance to technical eligibility and global authorization.",
+        "A strict vote rule assigns a class only when at least 3 of 4 votes agree, on a separate QA packet.",
+        "Technical computability is assessed separately from global authorization, which requires all six gates to hold (a design decision, not a test)."
+      ],
+      "dataScope": [
+        "Four ASEAN equity markets (Indonesia, Malaysia, Thailand, Vietnam): 248 securities × 6 windows = 1,488 security-window cells.",
+        "Windows cover 2021–2025 plus a partial 2026 (January 1 – June 1).",
+        "The universe is a fixed historical union, not contemporaneous index membership.",
+        "Diagnostic case study: no abnormal returns are estimated and national shock incidence is not compared."
+      ],
+      "findings": [
+        "After removing 163 out-of-window Malaysian records, the corrected registry holds 41,168 source records and 39,341 cluster identities; these are disclosure records and identities, not validated economic events.",
+        "In the 600-record QA packet, strict voting reduced declared primary labels from 29 to 25; Fleiss κ = 0.760 measures consistency across passes, not accuracy.",
+        "Human review found 47 contrasts with registry primary flags (26 no, 21 unsure); none has been finally adjudicated and no canonical label was changed.",
+        "Of 771 cells recorded as terminal, 369 are substantiated by retained endpoint evidence.",
+        "44 rows are technically computable but none is authorized, as all six global conditions fail."
+      ],
+      "limitations": [
+        "The fixed union retains 717 unresolved cells; keeping them makes selection visible but does not correct it.",
+        "There is no complete independent human reference; blinding and independence of the review are not established.",
+        "Parent links, calendars and recall evidence are incomplete.",
+        "The current evidence supports no return, recovery, trading or causal conclusion."
+      ]
+    },
+    "vi": {
+      "motivation": "Một kết quả tìm kiếm công bố thông tin trống có thể nghĩa là không có sự kiện đủ điều kiện nào được công bố, hoặc việc tìm kiếm đã không làm lộ ra sự kiện đó. Bài trình bày lập luận rằng lịch sử giá đầy đủ không chứng minh độ phủ công bố thông tin là đầy đủ, nên danh sách sự kiện cần được kiểm toán riêng trước khi ước lượng lợi suất.",
+      "researchQuestions": [
+        "RQ1: Có thể đối chiếu mọi bản ghi nguồn, định danh cụm và trạng thái xử lý hay không?",
+        "RQ2: Việc tái dựng kết quả bỏ phiếu và gán nhãn thủ công xác lập được điều gì về độ tin cậy phân loại?",
+        "RQ3: Những điều kiện về độ phủ và kỹ thuật nào được bằng chứng hỗ trợ, và những thiếu hụt bằng chứng nào ngăn việc cấp phép sử dụng?"
+      ],
+      "methodology": [
+        "Sổ đăng ký sự kiện point-in-time theo nguyên tắc fail-closed, cố định mẫu số chứng khoán - cửa sổ trước khi biết việc truy xuất có thành công hay không và giữ lại các trạng thái nguồn chưa xác định.",
+        "Quy trình bảy bước, từ xác định phạm vi và thu thập công bố thông tin, qua đối chiếu, phân loại và kiểm soát chất lượng, đến đánh giá đủ điều kiện kỹ thuật và cấp phép toàn cục.",
+        "Quy tắc bỏ phiếu chặt chỉ gán lớp khi ít nhất 3 trong 4 phiếu đồng ý, áp dụng trên một gói QA riêng.",
+        "Khả năng tính toán kỹ thuật được đánh giá tách biệt với cấp phép toàn cục, vốn đòi hỏi cả sáu cổng điều kiện đều đạt (đây là quyết định thiết kế, không phải một kiểm định)."
+      ],
+      "dataScope": [
+        "Bốn thị trường cổ phiếu ASEAN (Indonesia, Malaysia, Thái Lan, Việt Nam): 248 chứng khoán × 6 cửa sổ = 1,488 ô chứng khoán - cửa sổ.",
+        "Các cửa sổ gồm 2021–2025 và một phần năm 2026 (từ đầu tháng Một đến ngày 1 tháng Sáu).",
+        "Tập chứng khoán là hợp lịch sử cố định, không phải thành phần chỉ số tại từng thời điểm.",
+        "Nghiên cứu tình huống mang tính chẩn đoán: không ước lượng lợi suất bất thường và không so sánh tần suất cú sốc giữa các quốc gia."
+      ],
+      "findings": [
+        "Sau khi loại 163 bản ghi Malaysia nằm ngoài cửa sổ, sổ đăng ký đã hiệu chỉnh có 41,168 bản ghi nguồn và 39,341 định danh cụm; đây là bản ghi và định danh công bố thông tin, không phải sự kiện kinh tế đã được xác thực.",
+        "Trong gói QA 600 bản ghi, bỏ phiếu chặt làm giảm số nhãn chính được khai báo từ 29 xuống 25; Fleiss κ = 0.760 đo tính nhất quán giữa các lượt, không phải độ chính xác.",
+        "Rà soát thủ công phát hiện 47 trường hợp khác biệt so với cờ sự kiện chính trong sổ đăng ký (26 trả lời không, 21 không chắc chắn); chưa trường hợp nào được phân xử cuối cùng và không nhãn chuẩn nào bị thay đổi.",
+        "Trong 771 ô được ghi nhận là đã kết thúc truy xuất (terminal), 369 ô được chứng minh bằng bằng chứng điểm cuối (endpoint) còn lưu giữ.",
+        "Có 44 dòng tính toán được về mặt kỹ thuật nhưng không dòng nào được cấp phép, do cả sáu điều kiện toàn cục đều không đạt."
+      ],
+      "limitations": [
+        "Hợp cố định còn 717 ô chưa xác định; việc giữ lại chúng làm lộ rõ sự chọn lọc nhưng không hiệu chỉnh được nó.",
+        "Chưa có bộ tham chiếu thủ công độc lập và đầy đủ; tính mù và tính độc lập của việc rà soát chưa được xác lập.",
+        "Liên kết bản ghi gốc, lịch giao dịch và bằng chứng về độ bao phủ (recall) còn chưa đầy đủ.",
+        "Bằng chứng hiện tại không hỗ trợ kết luận nào về lợi suất, phục hồi, giao dịch hay nhân quả."
+      ]
+    }
+  }
+}

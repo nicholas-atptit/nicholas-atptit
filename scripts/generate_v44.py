@@ -99,7 +99,7 @@ def render_readme(root,data,engineering):
     for pillar in data['research_pillars']:md += [f'**{pillar["id"]} — {pillar["title"]}:** {pillar["question"]}','']
     md += [f'[Scientific tracks and methods]({site}research/tracks/) · [Research agenda]({site}research/agenda/) · [Research statement]({site}research/statement/)','','## Publications','',f'**{accepted} accepted conference research records in 2026; {first} first-author accepted records.**','', 'Acceptance, presentation and proceedings publication are separate milestones.','']
     for pub in pubs:
-        md += [f'### [{pub["title"]}]({site}publications/#{pub["id"]})','', '; '.join(pub['authors'] or []), '',f'{pub["venue"]} · {pub["year"]} · {pub["contributionRole"]}. '+pub.get('acceptanceDescription','Accepted')+'.','']
+        md += [f'### [{pub["title"]}]({site}publications/{pub["slug"]}/)','', '; '.join(pub['authors'] or []), '',f'{pub["venue"]} · {pub["year"]} · {pub["contributionRole"]}. '+pub.get('acceptanceDescription','Accepted')+'.','']
         if pub['presentationStatus']=='presented':md+=[' · '.join(presented_parts(pub))+'.','']
         elif pub['presentationStatus']=='scheduled':md+=['Presentation scheduled'+(': '+str(pub.get('presentationDate') or pub.get('presentationSchedule')) if pub.get('presentationDate') or pub.get('presentationSchedule') else '')+'.','']
         for link in pub.get('resourceLinks',[]):md += [f'[{link["label"]}]({link["url"]})','']
@@ -128,4 +128,6 @@ def render_readme(root,data,engineering):
     for a in data['affiliations']:md += [f'**{a["title"]} — {a["organization"]}** · {a["period"]}. {a["description"]}','']
     for c in data['certifications']:md += ['- '+c['qualification']+(f' ({c["year"]})' if c.get('year') else '')]
     md += ['',f'[Complete academic background, technical toolkit and research framework]({site}cv/)','','![Turning data into evidence](assets/github/footer.svg)','']
+    from profile_awards import insert_distinction
+    insert_distinction(md, root, site, 'en')
     (root/'README.md').write_text('\n'.join(md),encoding='utf-8',newline='\n')

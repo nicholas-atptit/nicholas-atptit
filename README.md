@@ -14,6 +14,16 @@ Point-in-Time Data Integrity, Forecast Reliability, and Cross-Market Generalizat
 
 Turning data into evidence.
 
+## Selected academic distinction
+
+<a href="https://nicholas-atptit.github.io/nicholas-atptit/awards/#best-paper-award-defi-2026"><img src="public/library/images/defi-2026-best-paper-award-featured-480.webp" alt="Luong Minh Quan holding the framed award and flowers on the DEFI 2026 stage." width="480"></a>
+
+**Best Paper Award — DEFI 2026** · Da Nang, Vietnam · December 30, 2026
+
+*When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets* — Luong Minh Quan; Nguyen Thi Nguyet Ha. First author; received the award on stage.
+
+[Award and certificate](https://nicholas-atptit.github.io/nicholas-atptit/awards/) · [Research record](https://nicholas-atptit.github.io/nicholas-atptit/publications/fail-closed-event-registry/) · [Research library](https://nicholas-atptit.github.io/nicholas-atptit/publications/) · [Conference archive](https://nicholas-atptit.github.io/nicholas-atptit/conferences/) · [Academic gallery](https://nicholas-atptit.github.io/nicholas-atptit/gallery/)
+
 ## About
 
 I am a Data Engineering and Banking and Finance undergraduate, and a research-oriented developer working at the intersection of Data Science, Machine Learning, Financial Econometrics, and Quantitative Finance.
@@ -102,17 +112,17 @@ How can financial machine learning systems produce temporally valid, reproducibl
 
 Acceptance, presentation and proceedings publication are separate milestones.
 
-### [Cross-Sectional Excess-Return Ranking Across ASEAN Equity Markets: Predictability, Heterogeneity, and the Limited Incremental Value of Machine Learning](https://nicholas-atptit.github.io/nicholas-atptit/publications/#paper-01)
+### [Cross-Sectional Excess-Return Ranking Across ASEAN Equity Markets: Predictability, Heterogeneity, and the Limited Incremental Value of Machine Learning](https://nicholas-atptit.github.io/nicholas-atptit/publications/asean-excess-return-ranking/)
 
-
+Luong Minh Quan; Nguyen Nguyet Ha
 
 CIECI 2026, University of Economics and Business, Vietnam National University, Hanoi · 2026 · First Author. Accepted.
 
 Presented.
 
-### [Do Current-Constituent Universes Distort Equity Forecasting Evidence? A Point-in-Time Benchmark Across Five ASEAN Markets](https://nicholas-atptit.github.io/nicholas-atptit/publications/#paper-02)
+### [Do Current-Constituent Universes Distort Equity Forecasting Evidence? A Point-in-Time Benchmark Across Five ASEAN Markets](https://nicholas-atptit.github.io/nicholas-atptit/publications/point-in-time-universe-benchmark/)
 
-
+Hoang Dinh Tuan Anh; Minh Quan Luong; Minh Duc Pham; Dao Thi Thuy Quynh
 
 RIVF 2026, VinUniversity · 2026 · Second Author. Accepted.
 
@@ -122,27 +132,27 @@ Presented · December 18–20, 2026 · VinUniversity, Hanoi, Vietnam · Included
 
 [Reproducibility documentation](https://github.com/nicholas-atptit/Point-in-Time-Benchmark-Across-Five-ASEAN-Markets/blob/main/docs/REPRODUCIBILITY.md)
 
-### [When Do Directional Forecasts Hold Up? A Retrospective VN30 Study of Market-Condition Dependence](https://nicholas-atptit.github.io/nicholas-atptit/publications/#paper-03)
+### [When Do Directional Forecasts Hold Up? A Retrospective VN30 Study of Market-Condition Dependence](https://nicholas-atptit.github.io/nicholas-atptit/publications/vn30-market-condition-dependence/)
 
-
+Nguyễn Nguyệt Hà; Lương Minh Quân
 
 SEDBM 2026, Academy of Finance · 2026 · Co-lead & Corresponding Author. Accepted.
 
-### [Cross-Sectional Excess-Return Predictability in ASEAN Equity Markets: A Comparative Benchmark of Machine Learning and Traditional Methods](https://nicholas-atptit.github.io/nicholas-atptit/publications/#paper-04)
+### [Cross-Sectional Excess-Return Predictability in ASEAN Equity Markets: A Comparative Benchmark of Machine Learning and Traditional Methods](https://nicholas-atptit.github.io/nicholas-atptit/publications/asean-comparative-forecasting-benchmark/)
 
-
+Luong Minh Quan; Nguyen Nguyet Ha
 
 RIVF 2026, VinUniversity · 2026 · First Author. Accepted.
 
 Presented · December 18–20, 2026 · VinUniversity, Hanoi, Vietnam · Included in Tentative Proceedings.
 
-### [When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets](https://nicholas-atptit.github.io/nicholas-atptit/publications/#paper-05)
+### [When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets](https://nicholas-atptit.github.io/nicholas-atptit/publications/fail-closed-event-registry/)
 
 Luong Minh Quan; Nguyen Thi Nguyet Ha
 
 2026 International Conference on Digital Economy and Fintech Innovation (DEFI 2026) · 2026 · First Author. Accepted for oral presentation.
 
-Presentation scheduled: 2026-12-30.
+Presented · December 30, 2026 · Da Nang, Vietnam.
 
 ## Research and engineering catalog
 

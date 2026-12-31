@@ -1,0 +1,29 @@
+[
+  {
+    "id": "best-paper-award-defi-2026",
+    "title": {
+      "en": "Best Paper Award",
+      "vi": "Giải Bài báo xuất sắc nhất"
+    },
+    "certificateWording": "Best Paper Award",
+    "conferenceId": "defi-2026",
+    "publicationId": "paper-05",
+    "date": "2026-12-30",
+    "location": {
+      "en": "Da Nang, Vietnam",
+      "vi": "Đà Nẵng, Việt Nam"
+    },
+    "recipients": [
+      "Luong Minh Quan",
+      "Nguyen Thi Nguyet Ha"
+    ],
+    "ownerRole": {
+      "en": "First author; received the award on stage",
+      "vi": "Tác giả thứ nhất; trực tiếp nhận giải trên sân khấu"
+    },
+    "summary": {
+      "en": "Best Paper Award at DEFI 2026 for “When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets”, co-authored by Luong Minh Quan and Nguyen Thi Nguyet Ha.",
+      "vi": "Giải Bài báo xuất sắc nhất tại Hội nghị DEFI 2026 dành cho công trình “When Missing Disclosures Are Not Zero Events: A Fail-Closed Point-in-Time Event Registry for Four ASEAN Equity Markets” của Lương Minh Quân và Nguyễn Thị Nguyệt Hà."
+    }
+  }
+]

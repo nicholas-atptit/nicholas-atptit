@@ -29,6 +29,7 @@ const nav = [
   ['Research', 'research/'],
   ['Engineering', 'engineering/'],
   ['Publications', 'publications/'],
+  ['Honors', 'awards/'],
   ['Projects', 'projects/'],
   ['Experience', 'experience/'],
 ];
@@ -195,6 +196,8 @@ const person = {
           {links.map((l) => (
             <a href={l.url}>{l.label} ↗</a>
           ))}
+          <a href={url('conferences/')}>{t('Conference archive')}</a>
+          <a href={url('gallery/')}>{t('Academic gallery')}</a>
           <a href={url('research/statement/')}>{t('Research statement')}</a>
         </div>
         <span class="mono">{profileDate}</span>
